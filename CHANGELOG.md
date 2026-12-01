@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.1 - 2026-12-01
+
+### Changed
+
+- **Built with Kore 2.5.1, konfetti 1.1.2, Kreate 5.6.3 and Gradle 9.9.3.** The build tools, Kore and konfetti are
+  the newest released ones; the API of `kollect-core` is unchanged from 1.1.0.
+- **The pipeline runs on kotlin-workflow 1.1.4** and takes the distribution of Gradle with a longer timeout and three
+  attempts.
+
+### Fixed
+
+- **The KDoc links what it names.** The limit builders name `ValidationException` in its package
+  `com.davils.kore.core.validation.report`, `Temporality.Delta` points at `MetricExporter` instead of an internal
+  type, and `jobMonitor` no longer links a parameter it does not have.
+
 ## 1.1.0 - 2026-11-26
 
 ### Fixed
