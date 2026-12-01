@@ -30,7 +30,7 @@ public enum class Temporality {
     Cumulative,
 
     /**
-     * Since the last export; what a [DeltaConverter] produces.
+     * Since the last export; what a [com.davils.kollect.core.export.MetricExporter] sends with delta temporality.
      *
      * @since 1.0.0
      */

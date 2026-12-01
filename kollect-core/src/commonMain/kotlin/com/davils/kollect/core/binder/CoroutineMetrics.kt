@@ -56,7 +56,7 @@ public fun CoroutineDispatcher.metered(registry: MeterRegistry, name: String): M
 }
 
 /**
- * Creates a [JobMonitor] that reports into [registry], labelled `monitor=`[name]: the up-down counter
+ * Creates a [JobMonitor] that reports into this registry, labelled `monitor=`[name]: the up-down counter
  * `coroutine.jobs.active` and the counter `coroutine.jobs.ended` with the label `outcome`.
  *
  * @receiver the registry.

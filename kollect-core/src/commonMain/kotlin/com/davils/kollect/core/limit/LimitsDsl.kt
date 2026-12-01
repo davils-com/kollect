@@ -22,8 +22,8 @@ package com.davils.kollect.core.limit
  * @param base the limits every property starts from; [RegistryLimits.Default] by default.
  * @param configure sets the limits that differ from [base].
  * @return the limits.
- * @throws com.davils.kore.core.validation.ValidationException if a limit is below 1, not positive or above its hard
- *   ceiling.
+ * @throws com.davils.kore.core.validation.report.ValidationException if a limit is below 1, not positive or above its
+ *   hard ceiling.
  * @since 1.0.0
  */
 public fun registryLimits(
@@ -42,7 +42,7 @@ public fun registryLimits(
  * @param base the limits every property starts from; [ExpositionLimits.Default] by default.
  * @param configure sets the limits that differ from [base].
  * @return the limits.
- * @throws com.davils.kore.core.validation.ValidationException if a limit is below 1 or above its hard ceiling.
+ * @throws com.davils.kore.core.validation.report.ValidationException if a limit is below 1 or above its hard ceiling.
  * @since 1.0.0
  */
 public fun expositionLimits(
@@ -61,8 +61,8 @@ public fun expositionLimits(
  * @param base the limits every property starts from; [ExportLimits.Default] by default.
  * @param configure sets the limits that differ from [base].
  * @return the limits.
- * @throws com.davils.kore.core.validation.ValidationException if a limit is below 1, not positive or above its hard
- *   ceiling.
+ * @throws com.davils.kore.core.validation.report.ValidationException if a limit is below 1, not positive or above its
+ *   hard ceiling.
  * @since 1.0.0
  */
 public fun exportLimits(
@@ -81,8 +81,8 @@ public fun exportLimits(
  * @param base the limits every property starts from; [IngestLimits.Default] by default.
  * @param configure sets the limits that differ from [base].
  * @return the limits.
- * @throws com.davils.kore.core.validation.ValidationException if a limit is below 1, not positive or above its hard
- *   ceiling.
+ * @throws com.davils.kore.core.validation.report.ValidationException if a limit is below 1, not positive or above its
+ *   hard ceiling.
  * @since 1.0.0
  */
 public fun ingestLimits(
@@ -101,8 +101,8 @@ public fun ingestLimits(
  * @param base the limits every property starts from; [HealthLimits.Default] by default.
  * @param configure sets the limits that differ from [base].
  * @return the limits.
- * @throws com.davils.kore.core.validation.ValidationException if a limit is below 1, not positive or above its hard
- *   ceiling.
+ * @throws com.davils.kore.core.validation.report.ValidationException if a limit is below 1, not positive or above its
+ *   hard ceiling.
  * @since 1.0.0
  */
 public fun healthLimits(
