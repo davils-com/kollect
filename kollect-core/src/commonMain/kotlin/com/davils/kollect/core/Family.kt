@@ -33,17 +33,15 @@ import com.davils.kollect.core.meter.Descriptor
  * @since 1.0.0
  */
 public class Family<out M> internal constructor(
-    descriptor: Descriptor?,
-    internal val core: FamilyCore<M>?,
-    internal val noop: M,
-) {
     /**
      * What describes the family, or null if its declaration was refused.
      *
      * @since 1.0.0
      */
-    public val descriptor: Descriptor? = descriptor
-
+    public val descriptor: Descriptor?,
+    internal val core: FamilyCore<M>?,
+    internal val noop: M,
+) {
     /**
      * The number of series the family holds, its overflow series included.
      *

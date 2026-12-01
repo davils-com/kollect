@@ -24,17 +24,14 @@ import com.davils.kore.core.annotation.DavilsDsl
  * Describes a histogram or a timer while it is declared: what a family has, its bucket bounds and whether it takes
  * negative values.
  *
+ * @property bounds the bucket bounds; at most [com.davils.kollect.core.limit.RegistryLimits.maximumBuckets] of them.
  * @since 1.0.0
  */
 @DavilsDsl
-public class HistogramBuilder internal constructor(unit: MeasureUnit, bounds: ExplicitBounds) : FamilyBuilder(unit) {
-    /**
-     * The bucket bounds; at most [com.davils.kollect.core.limit.RegistryLimits.maximumBuckets] of them.
-     *
-     * @since 1.0.0
-     */
-    public var bounds: ExplicitBounds = bounds
-
+public class HistogramBuilder internal constructor(
+    unit: MeasureUnit,
+    public var bounds: ExplicitBounds,
+) : FamilyBuilder(unit) {
     /**
      * Whether the histogram takes negative values; false by default, so a negative value is rejected and counted.
      * A timer never takes negative durations.

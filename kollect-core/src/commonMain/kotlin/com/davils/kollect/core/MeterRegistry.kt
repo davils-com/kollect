@@ -76,7 +76,7 @@ import kotlin.time.TimeSource
  */
 public class MeterRegistry internal constructor(
     clock: Clock,
-    timeSource: TimeSource.WithComparableMarks,
+    internal val timeSource: TimeSource.WithComparableMarks,
     builder: MeterRegistryBuilder,
 ) {
     /**
@@ -85,8 +85,6 @@ public class MeterRegistry internal constructor(
      * @since 1.0.0
      */
     public val limits: RegistryLimits = builder.limits
-
-    internal val timeSource: TimeSource.WithComparableMarks = timeSource
 
     private val rejections: Rejections = Rejections()
     private val context: RegistryContext = RegistryContext(
@@ -252,7 +250,7 @@ public class MeterRegistry internal constructor(
     ): Registration<Family<StateSet<E>>> {
         val builder = FamilyBuilder(MeasureUnit.NONE).apply(configure)
         val request = requestOf(name = name, kind = MeterKind.StateSet, builder = builder, states = states)
-        return core.declare(request, NoopStateSet<E>()) { StateCell<E>(initial).let { cell -> Created(cell, cell) } }
+        return core.declare(request, NoopStateSet()) { StateCell<E>(initial).let { cell -> Created(cell, cell) } }
     }
 
     /**

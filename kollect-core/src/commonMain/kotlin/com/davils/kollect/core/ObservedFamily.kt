@@ -28,16 +28,14 @@ import com.davils.kollect.core.meter.Descriptor
  * @since 1.0.0
  */
 public class ObservedFamily internal constructor(
-    descriptor: Descriptor?,
-    internal val onClose: () -> Unit,
-) : AutoCloseable {
     /**
      * What describes the family, or null if its declaration was refused.
      *
      * @since 1.0.0
      */
-    public val descriptor: Descriptor? = descriptor
-
+    public val descriptor: Descriptor?,
+    internal val onClose: () -> Unit,
+) : AutoCloseable {
     /**
      * Removes the family from its registry and stops calling its callback; closing it again does nothing.
      *

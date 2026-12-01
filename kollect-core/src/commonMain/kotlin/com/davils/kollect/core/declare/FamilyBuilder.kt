@@ -25,10 +25,11 @@ import com.davils.kore.core.annotation.DavilsDsl
  * The registry validates what the builder holds when the declaration runs and refuses an invalid declaration with
  * [com.davils.kollect.core.Refusal.Invalid].
  *
+ * @property unit the unit of the values.
  * @since 1.0.0
  */
 @DavilsDsl
-public open class FamilyBuilder internal constructor(unit: MeasureUnit) {
+public open class FamilyBuilder internal constructor(public var unit: MeasureUnit) {
     /**
      * What the family measures, in words; empty by default. It may not hold control characters and is bounded by
      * [com.davils.kollect.core.limit.RegistryLimits.maximumDescriptionLength].
@@ -36,13 +37,6 @@ public open class FamilyBuilder internal constructor(unit: MeasureUnit) {
      * @since 1.0.0
      */
     public var description: String = ""
-
-    /**
-     * The unit of the values.
-     *
-     * @since 1.0.0
-     */
-    public var unit: MeasureUnit = unit
 
     internal var keys: List<String> = emptyList()
         private set
