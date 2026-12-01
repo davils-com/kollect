@@ -67,10 +67,17 @@ internal class Checker(private val limits: RegistryLimits) {
     )
 
     private fun claimsOf(request: Request, descriptor: Descriptor): List<String> {
-        val own = listOf(PrometheusNaming.familyName(descriptor)) + PrometheusNaming.sampleNames(descriptor)
-        if (request.variant != Variant.LongTask) return own.distinct()
-        val active = activeDescriptorOf(descriptor)
-        return (own + PrometheusNaming.familyName(active) + PrometheusNaming.sampleNames(active)).distinct()
+        val isLongTask = request.variant == Variant.LongTask
+        val claims = buildList {
+            addClaimsOf(descriptor)
+            if (isLongTask) addClaimsOf(activeDescriptorOf(descriptor))
+        }
+        return claims.distinct()
+    }
+
+    private fun MutableList<String>.addClaimsOf(descriptor: Descriptor) {
+        add(PrometheusNaming.familyName(descriptor))
+        addAll(PrometheusNaming.sampleNames(descriptor))
     }
 
     private fun textProblemOf(request: Request): String? = listOfNotNull(
