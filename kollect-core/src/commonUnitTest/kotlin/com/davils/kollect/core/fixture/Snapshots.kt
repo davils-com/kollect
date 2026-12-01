@@ -66,11 +66,6 @@ internal fun MeterRegistry.gauges(name: String): List<Double> = snapshot().gauge
 
 internal fun MeterRegistry.histogramPoint(name: String): HistogramPoint = snapshot().histogramOf(name)
 
-internal fun MetricsSnapshot.histogramNamed(name: String): HistogramPoint {
-    val points = familyNamed(name)?.points.orEmpty()
-    return points.single() as HistogramPoint
-}
-
 internal fun List<Point>.labelValues(): List<List<String>> = map { point -> point.labels.values }
 
 internal fun List<Point>.firstLabels(): List<String> = map { point -> point.labels.values.first() }

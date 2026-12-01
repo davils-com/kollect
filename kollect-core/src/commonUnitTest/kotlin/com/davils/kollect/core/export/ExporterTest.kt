@@ -26,7 +26,6 @@ import com.davils.kollect.core.otlp.Resource
 import com.davils.kollect.core.otlp.resource
 import com.davils.kollect.core.snapshot.Temporality
 import com.davils.konfetti.core.bus.Entropy
-import io.kotest.common.ExperimentalKotest
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.shouldBe
@@ -78,7 +77,6 @@ private suspend fun withScope(block: suspend CoroutineScope.() -> Unit) {
     }
 }
 
-@OptIn(ExperimentalKotest::class)
 class ExporterTest : FunSpec({
     coroutineTestScope = true
 

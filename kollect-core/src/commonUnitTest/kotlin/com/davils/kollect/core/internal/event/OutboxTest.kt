@@ -20,7 +20,6 @@ import com.davils.kollect.core.event.MetricTopics
 import com.davils.kollect.core.event.RegistryEvent
 import com.davils.kollect.core.name.MetricName
 import com.davils.konfetti.testing.testEventBus
-import io.kotest.common.ExperimentalKotest
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.longs.shouldBeGreaterThan
 import io.kotest.matchers.shouldBe
@@ -30,7 +29,6 @@ import kotlinx.coroutines.cancel
 
 private const val MANY: Int = 1_100
 
-@OptIn(ExperimentalKotest::class)
 class OutboxTest : FunSpec({
     coroutineTestScope = true
 

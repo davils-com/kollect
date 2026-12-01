@@ -23,7 +23,6 @@ import com.davils.kollect.core.fixture.sums
 import com.davils.kollect.core.fixture.testRegistry
 import com.davils.konfetti.core.TopicKey
 import com.davils.konfetti.testing.testEventBus
-import io.kotest.common.ExperimentalKotest
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.engine.coroutines.testScheduler
 import io.kotest.matchers.collections.shouldBeEmpty
@@ -35,7 +34,6 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
@@ -48,7 +46,6 @@ private const val PUBLISHED: String = "konfetti.topic.published"
 
 private val orders: TopicKey<OrderPlaced> = TopicKey(ORDERS)
 
-@OptIn(ExperimentalKotest::class, ExperimentalCoroutinesApi::class)
 class BinderTest : FunSpec({
     coroutineTestScope = true
 

@@ -23,26 +23,23 @@ import com.davils.kollect.core.fixture.testRegistry
 import com.davils.kollect.core.internal.binder.BusReader
 import com.davils.konfetti.testing.testEventBus
 import io.kotest.assertions.throwables.shouldThrow
-import io.kotest.common.ExperimentalKotest
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeSameInstanceAs
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.Runnable
 import kotlinx.coroutines.cancel
 import kotlin.coroutines.EmptyCoroutineContext
 import kotlin.time.Duration.Companion.seconds
 
-@OptIn(ExperimentalKotest::class)
 class BinderEdgeTest : FunSpec({
     coroutineTestScope = true
 
     test("a refused dispatch is counted and rethrown") {
         val registry = testRegistry()
         val dispatcher = RefusingDispatcher.metered(registry, "refusing")
-        shouldThrow<IllegalStateException> { dispatcher.dispatch(EmptyCoroutineContext, Runnable { }) }
+        shouldThrow<IllegalStateException> { dispatcher.dispatch(EmptyCoroutineContext) { } }
         dispatcher.isDispatchNeeded(EmptyCoroutineContext) shouldBe true
         registry.sums("coroutine.dispatcher.refused") shouldContainExactly listOf(1.0)
     }

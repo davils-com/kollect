@@ -27,7 +27,6 @@ import com.davils.kollect.core.health.rule.Undetermined
 import com.davils.kollect.core.limit.healthLimits
 import com.davils.kollect.core.orThrow
 import io.kotest.assertions.throwables.shouldThrow
-import io.kotest.common.ExperimentalKotest
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.nulls.shouldBeNull
@@ -54,7 +53,6 @@ private fun ProbeResponse.text(): String = body.copyBytes().decodeToString()
 
 private fun HealthReport.statusOf(path: String): HealthStatus? = member(path)?.status
 
-@OptIn(ExperimentalKotest::class)
 class HealthTest : FunSpec({
     coroutineTestScope = true
 

@@ -24,7 +24,6 @@ import com.davils.kollect.core.health.rule.Statistic
 import com.davils.kollect.core.health.rule.Undetermined
 import com.davils.kollect.core.internal.health.BuildState
 import com.davils.kollect.core.limit.healthLimits
-import io.kotest.common.ExperimentalKotest
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import kotlin.time.Duration.Companion.minutes
@@ -36,7 +35,6 @@ private const val ERRORS: String = "app.errors"
 private const val LOW: Double = 10.0
 private const val CRITICAL: Double = 1.0
 
-@OptIn(ExperimentalKotest::class)
 class HealthEdgeTest : FunSpec({
     coroutineTestScope = true
 

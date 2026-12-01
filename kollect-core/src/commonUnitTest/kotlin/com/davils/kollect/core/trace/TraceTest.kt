@@ -59,8 +59,8 @@ class TraceTest : FunSpec({
         val span = broken.metered(registry).start("work")
         span.attribute(key = "a", value = "b")
         span.end(SpanOutcome.Ok)
-        Tracer.None.start("work").end(SpanOutcome.Ok)
-        Tracer.None.traced("work") { span2 -> span2.attribute(key = "a", value = "b") }
+        Tracer.start("work").end(SpanOutcome.Ok)
+        Tracer.traced("work") { span2 -> span2.attribute(key = "a", value = "b") }
         SpanOutcome.Error.label shouldBe "error"
     }
 })

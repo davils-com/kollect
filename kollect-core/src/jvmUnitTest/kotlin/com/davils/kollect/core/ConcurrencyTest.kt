@@ -30,6 +30,7 @@ import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
+import kotlinx.coroutines.runInterruptible
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
@@ -75,7 +76,7 @@ class ConcurrencyTest : FunSpec({
             previous = point.count
             pool.shutdown()
         }
-        pool.awaitTermination(WAIT_SECONDS, TimeUnit.SECONDS)
+        runInterruptible { pool.awaitTermination(WAIT_SECONDS, TimeUnit.SECONDS) }
         val final = registry.snapshot().latency()
         final.count shouldBe (THREADS * RECORDS).toLong()
         final.bucketCounts.sum() shouldBe final.count
@@ -91,7 +92,7 @@ class ConcurrencyTest : FunSpec({
             release.await()
         }
         val writer = thread { histogram.record(1.0) }
-        inFlight.await()
+        runInterruptible { inFlight.await() }
         histogram.afterStart = null
         val stalled = registry.snapshot()
         stalled.unreadable.single().reason shouldBe Unreadability.Stalled
@@ -99,7 +100,7 @@ class ConcurrencyTest : FunSpec({
         val again = registry.snapshot()
         again.unreadable.single().reason shouldBe Unreadability.Stalled
         release.countDown()
-        writer.join()
+        runInterruptible { writer.join() }
         histogram.record(2.0)
         val caughtUp = registry.snapshot()
         caughtUp.unreadable.shouldBeEmpty()

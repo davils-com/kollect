@@ -34,7 +34,6 @@ import com.davils.kollect.core.snapshot.Point
 import com.davils.kollect.core.snapshot.StateSetPoint
 import com.davils.kollect.core.snapshot.SumPoint
 import com.davils.kollect.core.snapshot.Temporality
-import io.kotest.common.ExperimentalKotest
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.shouldBe
@@ -92,7 +91,6 @@ private suspend fun reasonsOf(statistic: Statistic, point: Point): List<ReasonCo
     return node.reasonsFor(point)
 }
 
-@OptIn(ExperimentalKotest::class)
 class ThresholdNodeTest : FunSpec({
     coroutineTestScope = true
 

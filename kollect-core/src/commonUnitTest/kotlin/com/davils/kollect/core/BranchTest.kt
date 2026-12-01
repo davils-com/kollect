@@ -39,7 +39,6 @@ import com.davils.kollect.core.meter.ObservationSink
 import com.davils.kollect.core.otlp.encodeOtlp
 import com.davils.kollect.core.otlp.resource
 import io.kotest.assertions.throwables.shouldThrow
-import io.kotest.common.ExperimentalKotest
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.ints.shouldBeGreaterThan
@@ -52,7 +51,6 @@ private const val CONTINUE: Int = 100
 private const val MANY: Int = 20
 private const val FAMILIES: Int = 3
 
-@OptIn(ExperimentalKotest::class)
 class BranchTest : FunSpec({
     coroutineTestScope = true
 

@@ -28,7 +28,6 @@ import com.davils.kollect.core.name.MetricName
 import com.davils.kollect.core.snapshot.Unreadability
 import com.davils.konfetti.core.EventBus
 import com.davils.konfetti.testing.testEventBus
-import io.kotest.common.ExperimentalKotest
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.longs.shouldBeGreaterThan
@@ -36,13 +35,13 @@ import io.kotest.matchers.shouldBe
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
-import kotlin.coroutines.coroutineContext
+import kotlinx.coroutines.currentCoroutineContext
 
 private const val REQUESTS: String = "http.requests"
 private const val PUBLISHED: Long = 7L
 
 private suspend fun withBus(block: suspend (EventBus) -> Unit) {
-    val scope = CoroutineScope(coroutineContext + Job())
+    val scope = CoroutineScope(currentCoroutineContext() + Job())
     try {
         block(testEventBus(scope))
     } finally {
@@ -50,7 +49,6 @@ private suspend fun withBus(block: suspend (EventBus) -> Unit) {
     }
 }
 
-@OptIn(ExperimentalKotest::class)
 class EventTest : FunSpec({
     coroutineTestScope = true
 
