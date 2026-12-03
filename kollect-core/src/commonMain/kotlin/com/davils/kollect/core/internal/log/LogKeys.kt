@@ -61,9 +61,10 @@ internal const val MEMBERS_KEY: String = "kollect.health.members"
 internal const val REASONS_KEY: String = "kollect.health.reasons"
 
 internal const val FORMAT_KEY: String = "kollect.exposition.format"
+internal const val PROBLEMS_KEY: String = "kollect.exposition.problems"
+internal const val REFUSED_FAMILIES_KEY: String = "kollect.exposition.refused_families"
 
 internal const val BINDER_KEY: String = "kollect.binder"
 internal const val DISPATCHER_KEY: String = "kollect.binder.dispatcher"
 internal const val MONITOR_KEY: String = "kollect.binder.monitor"
-internal const val OPERATION_KEY: String = "kollect.binder.operation"
 internal const val OUTCOME_KEY: String = "kollect.binder.outcome"

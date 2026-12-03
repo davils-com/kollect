@@ -38,6 +38,7 @@ import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.shouldBe
+import io.kotest.matchers.string.shouldNotContain
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
@@ -49,9 +50,11 @@ import kotlin.coroutines.EmptyCoroutineContext
 
 private const val BOUND: String = "A binder was bound to the registry"
 private const val BINDER: String = "kollect.binder"
-private const val OPERATION: String = "kollect.binder.operation"
 private const val WORK: String = "work"
 private const val BROKEN: String = "broken"
+private const val SPANS: Int = 3
+private const val TRACER_FAILED: String = "A tracer could not start a span; its later failures are not logged"
+private const val SPAN_FAILED: String = "A span of a tracer failed; later failures of its spans are not logged"
 private const val BUS_FAMILIES: Long = 16L
 
 private fun loggedRegistry(logger: RecordingLogger): MeterRegistry = testRegistry { logging = loggingTo(logger) }
@@ -59,11 +62,11 @@ private fun loggedRegistry(logger: RecordingLogger): MeterRegistry = testRegistr
 class BinderLoggingTest : FunSpec({
     coroutineTestScope = true
 
-    test("the bus binder is written when it is bound and when it is closed") {
+    test("the bus binder is written when it is bound and once when it is closed") {
         val logger = RecordingLogger()
         val scope = CoroutineScope(coroutineContext + Job())
         val registry = loggedRegistry(logger)
-        registry.bindBusMetrics(testEventBus(scope)).use { }
+        registry.bindBusMetrics(testEventBus(scope)).use { binding -> binding.close() }
         val bound = logger.single(BOUND)
         bound.line shouldBe "Info kollect.binders: $BOUND"
         bound.text(BINDER) shouldBe "bus"
@@ -102,24 +105,34 @@ class BinderLoggingTest : FunSpec({
         failing.cancel()
     }
 
-    test("a failing tracer or span is a warning with the operation and the type of the hook") {
+    test("a tracer whose family is refused is not written as bound") {
+        val logger = RecordingLogger()
+        val registry = loggedRegistry(logger)
+        registry.gauge("span.duration")
+        shouldThrow<IllegalStateException> { RecordingTracer().metered(registry) }
+        logger.of(BOUND).size shouldBe 0
+    }
+
+    test("a failing tracer and its failing spans are each written once, without the operation") {
         val logger = RecordingLogger()
         val registry = loggedRegistry(logger)
         val broken = object : Tracer {
             override fun start(operation: String, kind: SpanKind): Span = error(BROKEN)
         }
-        val fallback = broken.metered(registry).start(WORK)
-        fallback.end(SpanOutcome.Ok)
+        val fallback = broken.metered(registry)
+        fallback.start(WORK).end(SpanOutcome.Ok)
+        fallback.start(WORK)
         val recording = RecordingTracer().metered(registry)
-        val failing = recording.start(WORK)
-        failing.attribute(key = "a", value = "b")
+        repeat(SPANS) { recording.start(WORK).attribute(key = "a", value = "b") }
         logger.of(BOUND).map { record -> record.text(BINDER) } shouldContainExactly listOf("tracer", "tracer")
-        val tracer = logger.single("A tracer could not start a span")
+        val tracer = logger.single(TRACER_FAILED)
         tracer.level shouldBe LogLevel.Warn
-        tracer.text(OPERATION) shouldBe WORK
         tracer.text("error.type") shouldBe "IllegalStateException"
-        val span = logger.single("A span of a tracer failed")
+        val span = logger.single(SPAN_FAILED)
         span.level shouldBe LogLevel.Warn
-        span.text(OPERATION) shouldBe WORK
+        val failures = logger.of(TRACER_FAILED) + logger.of(SPAN_FAILED)
+        failures.forEach { record ->
+            record.fields.values.forEach { value -> value.toString() shouldNotContain WORK }
+        }
     }
 })

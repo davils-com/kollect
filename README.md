@@ -123,11 +123,11 @@ to. Records go to children of the logger, so each category gets its own level in
 | Logger | Records |
 |---|---|
 | `<logger>.registry` | Created (Debug), closed (Info), families declared and removed (Debug), refused declarations (Warn, Info once closed), families that overflow (Warn, once), unreadable families and failing filters (Warn), rejected measurements and events (Warn, one record per snapshot with the counts per reason), snapshots (Trace) |
-| `<logger>.binders` | Binders bound and closed (Info), refused dispatches, failing tracers and spans (Warn), ended jobs (Trace, Debug when failed) |
+| `<logger>.binders` | Binders bound and closed (Info), refused dispatches (Warn), the first failure of a tracer and of its spans (Warn), ended jobs (Trace, Debug when failed) |
 | `<logger>.export` | Started (Info), encoded snapshots and deliveries (Debug), partial deliveries, failing transports, observers and entropy and an entropy other than the secure default (Warn), retries (Info), drops (Warn, Info when a newer snapshot replaced them), flush timeouts (Warn), shutdowns (Info, Warn when points were dropped) |
 | `<logger>.ingest` | Created and accepted requests (Debug), partially accepted and refused requests (Warn, with the counts per reason), forgotten and expired sources (Info) |
 | `<logger>.health` | Built and evaluated (Debug), status changes (Info to Up, Warn to Degraded, Error to Down), members that are not up (Debug), failing and slow indicators (Warn) |
-| `<logger>.exposition` | Written expositions (Debug), families left out (Warn), expositions refused by a limit (Warn) |
+| `<logger>.exposition` | Written expositions (Debug), one record for the families left out, with their count per problem and the first eight names (Warn), expositions refused by a limit (Warn) |
 
 Messages are constant sentences; the details are fields. Failures follow OpenTelemetry with `error.type` and status
 codes with `http.response.status_code`; the rest start with `kollect.`, such as `kollect.metric.name`,
@@ -135,12 +135,14 @@ codes with `http.response.status_code`; the rest start with `kollect.`, such as 
 `kollect.health.status`.
 
 Nothing is logged per measurement, per series or per point: meters, snapshots and the OTLP and exposition loops only
-count, and one record per snapshot, request, exposition or export cycle carries the counts. A disabled level costs
-one level check and allocates nothing. The registry writes its records after it releases its locks and keeps at most
-1,024 of them between two writes; the rest are counted in one warning. Label values are never logged, and ingestion
-sources only on opt-in. A logger that throws is contained and counted in `loggingFailures` of every component, and the
-registry reports it in its own family `kollect.logging.failures`. The prefix `kheck.logging` is silenced by default,
-so a registry that carries the telemetry of kheck never logs about it; `unsilence("kheck.logging")` turns that off.
+count, and one record per snapshot, request, exposition or export cycle carries the counts. A disabled level costs one
+level check and allocates nothing. The registry writes its records after it releases its locks and keeps at most 1,024
+of them between two writes; the rest are counted in one warning. Label values are never logged, and ingestion sources
+only on opt-in; span operations are label values and are never logged either. A request, a declaration or a refused
+dispatch writes at most one record; limit a storm of them with the sampling of kheck. A logger that throws is
+contained and counted in `loggingFailures` of every component, and the registry reports it in its own family
+`kollect.logging.failures`. The prefix `kheck.logging` is silenced by default, so a registry that carries the
+telemetry of kheck never logs about it; `unsilence("kheck.logging")` turns that off.
 
 ## Security
 

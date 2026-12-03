@@ -65,10 +65,11 @@ public fun Tracer.metered(registry: MeterRegistry, bounds: ExplicitBounds = Expl
         labelKeys("operation", "outcome")
         this.bounds = bounds
     }
+    val timers = family.orThrow()
     registry.binders.bound(TRACER_BINDER, families = 1)
     return MeteredTracer(
         delegate = this,
-        family = family.orThrow(),
+        family = timers,
         timeSource = registry.timeSource,
         log = registry.binders,
     )

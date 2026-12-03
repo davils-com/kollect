@@ -62,7 +62,7 @@ class LoggingCostTest : FunSpec({
             repeat(calls) { attempt ->
                 binders.jobEnded(monitor = "imports", outcome = "completed")
                 binders.refused("io")
-                binders.spanFailed(span = cause, operation = "work", cause = cause)
+                binders.spanFailed(span = cause, cause = cause)
                 export.exported(points = POINTS, requests = 1)
                 export.delivered(points = POINTS, rejectedPoints = 0L)
                 export.retrying(attempt = attempt, delay = tick)

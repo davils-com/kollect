@@ -29,17 +29,19 @@ internal class MeteredTracer(
     private val delegate: Tracer,
     private val family: Family<Timer>,
     private val timeSource: TimeSource,
-    private val log: BinderLog,
+    log: BinderLog,
 ) : Tracer {
+    private val failures: TraceFailures = TraceFailures(log)
+
     override fun start(operation: String, kind: SpanKind): Span {
         val started = isolated { delegate.start(operation, kind) }
-        started.onFailure { cause -> log.tracerFailed(delegate, operation, cause) }
+        started.onFailure { cause -> failures.tracerFailed(delegate, cause) }
         return MeteredSpan(
             delegate = started.getOrNull() ?: NoopSpan,
             operation = operation,
             family = family,
             started = timeSource.markNow(),
-            log = log,
+            failures = failures,
         )
     }
 }

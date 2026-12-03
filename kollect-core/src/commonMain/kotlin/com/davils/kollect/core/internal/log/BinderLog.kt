@@ -23,8 +23,8 @@ private const val BOUND: String = "A binder was bound to the registry"
 private const val CLOSED: String = "A binder was closed"
 private const val REFUSED: String = "A metered dispatcher could not dispatch a task"
 private const val JOB_ENDED: String = "A watched job ended"
-private const val TRACER_FAILED: String = "A tracer could not start a span"
-private const val SPAN_FAILED: String = "A span of a tracer failed"
+private const val TRACER_FAILED: String = "A tracer could not start a span; its later failures are not logged"
+private const val SPAN_FAILED: String = "A span of a tracer failed; later failures of its spans are not logged"
 private const val COLLECTION_FAILED: String = "The duration of a garbage collection could not be recorded"
 
 internal const val BUS_BINDER: String = "bus"
@@ -69,17 +69,15 @@ internal class BinderLog(private val writer: LogWriter) {
         }
     }
 
-    fun tracerFailed(tracer: Any, operation: String, cause: Throwable) {
+    fun tracerFailed(tracer: Any, cause: Throwable) {
         writer.write(binders, LogLevel.Warn) {
-            field(name = OPERATION_KEY, value = operation)
             hookFailure(tracer, cause, writer.settings)
             TRACER_FAILED
         }
     }
 
-    fun spanFailed(span: Any, operation: String, cause: Throwable) {
+    fun spanFailed(span: Any, cause: Throwable) {
         writer.write(binders, LogLevel.Warn) {
-            field(name = OPERATION_KEY, value = operation)
             hookFailure(span, cause, writer.settings)
             SPAN_FAILED
         }
