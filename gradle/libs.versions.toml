@@ -1,20 +1,27 @@
 [versions]
+# build
 kotlin = "2.4.21"
 kreate = "5.6.3"
+
+# davils
 kore = "2.5.2"
 konfetti = "1.1.3"
+
+# kotlinx
 coroutines = "1.11.0"
 
-# classpath patches to fix vulnerabilities
+# classpath patches to fix vulnerabilities, read by kollect.tool-classpaths through findVersion
+#noinspection UnusedVersionCatalogEntry
 tooling-jackson = "2.23.0"
+#noinspection UnusedVersionCatalogEntry
 tooling-bouncycastle = "1.87"
 
 [libraries]
-# kore
+# kore: the foundation; kore-testing is added to every test suite by kollect.testing through findLibrary
 kore-core = { module = "com.davils:kore-core", version.ref = "kore" }
 kore-testing = { module = "com.davils:kore-testing", version.ref = "kore" }
 
-# konfetti
+# konfetti: the event bus behind the bus binder and the registry and health events
 konfetti-core = { module = "com.davils:konfetti-core", version.ref = "konfetti" }
 konfetti-testing = { module = "com.davils:konfetti-testing", version.ref = "konfetti" }
 
@@ -26,6 +33,7 @@ kotlin-gradle-plugin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", v
 kreate-gradle-plugin = { module = "com.davils.kreate:com.davils.kreate.gradle.plugin", version.ref = "kreate" }
 
 [bundles]
+# everything build-logic puts on its classpath
 build-logic = [
     "kotlin-gradle-plugin",
     "kreate-gradle-plugin"
