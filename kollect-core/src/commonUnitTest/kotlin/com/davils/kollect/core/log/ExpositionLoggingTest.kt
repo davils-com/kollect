@@ -21,9 +21,11 @@ import com.davils.kollect.core.exposition.ExpositionFormat
 import com.davils.kollect.core.exposition.ExpositionResult
 import com.davils.kollect.core.exposition.exposition
 import com.davils.kollect.core.fixture.RecordingLogger
+import com.davils.kollect.core.fixture.counts
 import com.davils.kollect.core.fixture.loggingTo
 import com.davils.kollect.core.fixture.number
 import com.davils.kollect.core.fixture.text
+import com.davils.kollect.core.fixture.texts
 import com.davils.kollect.core.limit.expositionLimits
 import com.davils.kollect.core.meter.Descriptor
 import com.davils.kollect.core.meter.MeasureUnit
@@ -45,7 +47,10 @@ private const val SMALL: Int = 10
 private const val QUEUE_SIZE: String = "queue.size"
 private const val COLLIDING: String = "queue_size"
 private const val FORMAT: String = "kollect.exposition.format"
-private const val FAMILY_REFUSED: String = "An exposition left out a family it could not write"
+private const val FAMILIES_REFUSED: String = "An exposition left out families it could not write"
+private const val PAIRS: Int = 20
+private const val COUNT: String = "kollect.count"
+private const val SHOWN_NAMES: Int = 8
 
 private fun gauge(name: String): FamilySnapshot {
     val at = Instant.fromEpochSeconds(SNAPSHOT_SECONDS)
@@ -60,28 +65,31 @@ private fun gauge(name: String): FamilySnapshot {
     return FamilySnapshot(descriptor, Temporality.Cumulative, listOf(point))
 }
 
-private fun snapshotOf(vararg names: String): MetricsSnapshot =
+private fun snapshotOf(vararg names: String): MetricsSnapshot = snapshotOf(names.asList())
+
+private fun snapshotOf(names: List<String>): MetricsSnapshot =
     MetricsSnapshot(Instant.fromEpochSeconds(SNAPSHOT_SECONDS), names.map(::gauge))
 
 class ExpositionLoggingTest : FunSpec({
-    test("a written exposition is written to the child exposition with a warning per refused family") {
+    test("a written exposition is written to the child exposition with one warning for the families it left out") {
         val logger = RecordingLogger()
         val exposition = exposition { logging = loggingTo(logger) }
         val result = exposition.write(ExpositionFormat.PrometheusText, snapshotOf(QUEUE_SIZE, COLLIDING))
         val bytes = result.shouldBeInstanceOf<ExpositionResult.Written>().payload.size
         logger.lines shouldContainExactly listOf(
             "Debug kollect.exposition: An exposition was written",
-            "Warn kollect.exposition: $FAMILY_REFUSED",
+            "Warn kollect.exposition: $FAMILIES_REFUSED",
         )
         val written = logger.single("An exposition was written")
         written.text(FORMAT) shouldBe "PrometheusText"
         written.number("kollect.families") shouldBe 1L
         written.number("kollect.series") shouldBe 1L
         written.number("kollect.bytes") shouldBe bytes.toLong()
-        written.number("kollect.count") shouldBe 1L
-        val refused = logger.single(FAMILY_REFUSED)
-        refused.text("kollect.metric.name") shouldBe COLLIDING
-        refused.text("kollect.problem") shouldBe "NameCollision"
+        written.number(COUNT) shouldBe 1L
+        val refused = logger.single(FAMILIES_REFUSED)
+        refused.number(COUNT) shouldBe 1L
+        refused.counts("kollect.exposition.problems") shouldBe mapOf("NameCollision" to 1L)
+        refused.texts("kollect.exposition.refused_families") shouldContainExactly listOf(COLLIDING)
         exposition.loggingFailures shouldBe 0L
     }
 
@@ -89,7 +97,17 @@ class ExpositionLoggingTest : FunSpec({
         val logger = RecordingLogger()
         val exposition = exposition { logging = loggingTo(logger) { silence(COLLIDING) } }
         exposition.write(ExpositionFormat.OpenMetrics, snapshotOf(QUEUE_SIZE, COLLIDING))
-        logger.of(FAMILY_REFUSED).size shouldBe 0
+        logger.of(FAMILIES_REFUSED).size shouldBe 0
+    }
+
+    test("many refused families are one warning that names only the first of them") {
+        val logger = RecordingLogger()
+        val exposition = exposition { logging = loggingTo(logger) }
+        val names = (0 until PAIRS).flatMap { index -> listOf("q$index.size", "q${index}_size") }
+        exposition.write(ExpositionFormat.PrometheusText, snapshotOf(names))
+        val refused = logger.single(FAMILIES_REFUSED)
+        refused.number(COUNT) shouldBe PAIRS.toLong()
+        refused.texts("kollect.exposition.refused_families").size shouldBe SHOWN_NAMES
     }
 
     test("an exposition refused by a limit is a warning that names the limit") {

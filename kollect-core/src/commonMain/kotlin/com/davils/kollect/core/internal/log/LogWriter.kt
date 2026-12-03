@@ -44,6 +44,14 @@ internal class LogWriter(val settings: MetricLogging) {
         }
     }
 
+    fun isEnabled(logger: Logger, level: LogLevel): Boolean {
+        val enabled = isolated { logger.isEnabled(level) }
+        return enabled.getOrElse {
+            failures.add(1L)
+            false
+        }
+    }
+
     fun isSilenced(family: String): Boolean = silenced.any { prefix -> isWithin(family, prefix) }
 
     inline fun write(logger: Logger, level: LogLevel, crossinline event: LogEventBuilder.() -> String) {
