@@ -20,6 +20,7 @@ tooling-bouncycastle = "1.87"
 [libraries]
 # kore: the foundation; kore-testing is added to every test suite by kollect.testing through findLibrary
 kore-core = { module = "com.davils:kore-core", version.ref = "kore" }
+#noinspection UnusedVersionCatalogEntry
 kore-testing = { module = "com.davils:kore-testing", version.ref = "kore" }
 
 # kheck: the logging API only; kheck-core and kheck-testing depend on kollect-core themselves
