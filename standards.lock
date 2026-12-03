@@ -127,8 +127,8 @@
         },
         {
             "id": "rfc:8259",
-            "reviewedOn": "2026-11-21",
-            "note": "The internal JSON writer of the health probes escapes quotes, backslashes and control characters.",
+            "reviewedOn": "2026-12-03",
+            "note": "Reviewed again on 2026-12-03: erratum 9095, held for document update, removes the note on a charset parameter from the media type registration of section 11; the health probes write application/health+json without a charset, so it changes nothing kollect writes.",
             "snapshot": {
                 "title": "The JavaScript Object Notation (JSON) Data Interchange Format",
                 "status": "INTERNET STANDARD",
@@ -152,7 +152,7 @@
                     "8438": "HELD",
                     "8622": "REJECTED",
                     "8874": "REJECTED",
-                    "9095": "REPORTED"
+                    "9095": "HELD"
                 }
             }
         },
