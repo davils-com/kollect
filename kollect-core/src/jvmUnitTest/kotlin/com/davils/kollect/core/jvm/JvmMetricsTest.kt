@@ -24,6 +24,7 @@ import com.davils.kollect.core.snapshot.FamilySnapshot
 import com.davils.kollect.core.snapshot.HistogramPoint
 import com.davils.kollect.core.snapshot.MetricsSnapshot
 import com.davils.kollect.core.snapshot.Point
+import io.kotest.assertions.throwables.shouldNotThrowAny
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldContainAll
@@ -60,6 +61,12 @@ class JvmMetricsTest : FunSpec({
         }
         registry.snapshot().names() shouldContainAll listOf(GC_DURATION)
         PlatformReadings.subscribeToCollections { _, _, _ -> }()
+    }
+
+    test("a binding closed twice stops listening once") {
+        val registry = meterRegistry()
+        shouldNotThrowAny { registry.bindJvmMetrics().use { metrics -> metrics.close() } }
+        registry.snapshot().names() shouldContainAll listOf(GC_DURATION)
     }
 
     test("records collections and skips readings that are missing") {

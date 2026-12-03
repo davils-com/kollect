@@ -20,6 +20,8 @@ import com.davils.kollect.core.ObservedFamily
 import com.davils.kollect.core.Registration
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.collection.immutableList
+import kotlin.concurrent.atomics.AtomicBoolean
+import kotlin.concurrent.atomics.ExperimentalAtomicApi
 
 /**
  * The JVM metrics [bindJvmMetrics] registered: observed families read while a snapshot is taken, and a listener of
@@ -29,11 +31,13 @@ import com.davils.kore.core.collection.immutableList
  *
  * @since 1.0.0
  */
-@OptIn(DavilsInternal::class)
+@OptIn(DavilsInternal::class, ExperimentalAtomicApi::class)
 public class JvmMetrics internal constructor(
     registrations: List<Registration<ObservedFamily>>,
     private val onClose: () -> Unit,
 ) : AutoCloseable {
+    private val closed: AtomicBoolean = AtomicBoolean(false)
+
     /**
      * The registration of every observed family.
      *
@@ -42,11 +46,12 @@ public class JvmMetrics internal constructor(
     public val registrations: List<Registration<ObservedFamily>> = registrations.immutableList()
 
     /**
-     * Removes the families and stops listening to garbage collections.
+     * Removes the families and stops listening to garbage collections; a second call does nothing.
      *
      * @since 1.0.0
      */
     override fun close() {
+        if (!closed.compareAndSet(expectedValue = false, newValue = true)) return
         registrations.forEach { registration -> registration.family.close() }
         onClose()
     }

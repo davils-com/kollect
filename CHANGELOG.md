@@ -39,6 +39,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   of the JVM binder run inside `isolated` of Kore 2.6.0, which turns such a cancellation into an
   `IllegalStateException` with the cancellation as its cause. Before, such a cancellation passed through `contained`
   and could end a snapshot, an export cycle or a declaration in silence, as if the caller had been cancelled.
+- **A binding of the JVM metrics can be closed twice.** The second `close()` of `JvmMetrics` removed the listener of
+  garbage collections again and threw a `ListenerNotFoundException`; `JvmMetrics` and `BusMetrics` now ignore a
+  second call.
 
 ## 1.1.2 - 2026-12-01
 
