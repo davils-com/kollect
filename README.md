@@ -95,16 +95,6 @@ val exporter = metricExporter(
 )
 ```
 
-The guides explain every part:
-
-| Guide | What it covers |
-|---|---|
-| [docs/metrics.md](docs/metrics.md) | The registry, names and units, meters, labels and cardinality, filters, snapshots and the binders |
-| [docs/exposition.md](docs/exposition.md) | Prometheus 0.0.4 and OpenMetrics 1.0, content negotiation, redaction and the report of refused families |
-| [docs/otlp.md](docs/otlp.md) | OTLP export with retries and exact accounting, and the ingestion of OTLP requests from clients |
-| [docs/health.md](docs/health.md) | Indicators, threshold and state rules, groups and the probes for liveness and readiness |
-| [docs/integration.md](docs/integration.md) | Wiring kollect into Ktor, a servlet container and a browser application |
-
 ## Security
 
 kollect assumes that label values, OTLP requests, `Accept` headers and the text of failures may come from an
