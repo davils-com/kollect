@@ -11,12 +11,13 @@ infrastructure, with security and correctness first.
 
 | Module | Artifact | Purpose |
 |---|---|---|
-| `kollect-core` | `com.davils:kollect-core` | The library: registry, meters, filters, snapshots, Prometheus and OpenMetrics exposition, OTLP encoding and ingestion, the export pipeline, health, tracing, events and the binders |
+| `kollect-core` | `com.davils:kollect-core` | The library: registry, meters, filters, snapshots, Prometheus and OpenMetrics exposition, OTLP encoding and ingestion, the export pipeline, health, tracing, events, logging and the binders |
 | `build-logic` | - | One convention plugin per concern, composed by `kollect.kotlin-library` for the module and `kollect.root` for the root project; they hold nothing but `plugins { }` and `kreate { }` |
 
-`kollect-core` builds on `com.davils:kore-core`, `com.davils:konfetti-core` and `kotlinx-coroutines-core`. The code is
-ported from the metrics library of an internal Davils project and hardened on the way. kollect is one module on
-purpose: it speaks no HTTP, so every feature works on every target, and there is no split into client and server.
+`kollect-core` builds on `com.davils:kore-core`, `com.davils:konfetti-core`, `com.davils:kheck-api` and
+`kotlinx-coroutines-core`. The code is ported from the metrics library of an internal Davils project and hardened on
+the way. kollect is one module on purpose: it speaks no HTTP, so every feature works on every target, and there is no
+split into client and server.
 
 The root package is `com.davils.kollect.core` and the Java module has the same name. It is declared in
 `kollect-core/src/jvmMain/java/module-info.java`, which exports only packages with public API, never an `internal`
@@ -78,8 +79,24 @@ baseline, for main and test sources alike. Build scripts and `build-logic` follo
   experimental API never appears in a public signature.
 - **Nothing global.** No mutable singletons, no static configuration, no global registry, no global caches, no threads
   or timers of the library's own.
-- **No logging.** kollect has no logger, no log observer and no log types. Telemetry runs only through its own meters,
-  the `ExportObserver` and the events on konfetti topics; an application maps them to its own logs.
+- **Logging through kheck-api only.** Every component logs to the kheck `Logger` of its `logging` setting, a
+  `MetricLogging` that defaults to `MetricLogging.None`; binders and the metered tracer log through their registry.
+  - kollect depends on `kheck-api` alone, never on `kheck-core` or `kheck-testing`: both depend on a released
+    `kollect-core`. Tests use the `RecordingLogger` fixture.
+  - The internal `log` classes of `internal/log` are the only callers of the logger. They make their child loggers
+    once per component.
+  - Every call goes through the inline functions of kheck, so a disabled level never builds a record. Every call runs
+    inside `writer.write` or `writer.writeAbout`, which contain and count the failures of the logger.
+  - Nothing is logged on a hot path: recording, series lookup, observations, dispatches and spans that succeed and the
+    loops over points of a snapshot, an exposition or an OTLP request only count. One record per snapshot, request,
+    exposition or export cycle carries the counts.
+  - The logger never runs under a lock. The registry buffers its records, bounded, and writes them once its locks are
+    released.
+  - Messages are constant sentences and never interpolated. Field keys come from `LogKeys.kt`; enums are written by
+    name. Text from callers, such as family names, appears only as a field value.
+  - Label values are never logged. Ingestion sources and the messages of failures appear only on opt-in.
+  - A new observation or a new failure of foreign code gets its log record and a test of its level, logger and fields.
+  - `LoggingCostTest` keeps the disabled path free of allocations.
 - **No HTTP.** kollect produces and consumes bytes with a content type and HTTP status codes. Routes, servers, clients
   and TLS belong to the application. No HTTP library, no Ktor, no SNMP.
 
@@ -129,8 +146,9 @@ from configuration and the text of failures. kollect is built so that a mistake 
 - **Secrets never leak.** Labels whose key looks sensitive are written as `****` in every exposition by default. A
   resource carries only attributes the application set; kollect detects nothing about the host.
 - **Foreign code is contained.** Filters, observed callbacks, health indicators, tracers, transports, observers and the
-  entropy run inside `contained` or `attempted` of Kore. Their failure becomes a refusal, an unreadable family, a Down
-  member or a counted failure, never an exception in the caller.
+  entropy run inside `isolated` of Kore when they do not suspend and inside `attempted` when they do, never inside
+  `contained`, which lets a foreign `CancellationException` through. Their failure becomes a refusal, an unreadable
+  family, a Down member or a counted failure, never an exception in the caller.
 - **Randomness is secure by default.** The jitter of retries comes from the `Entropy` of konfetti, which defaults to
   `SecureEntropy` of Kore.
 - **Hide what Java must not reach.** The runtime lives in `internal` packages that `module-info.java` never exports.
@@ -174,7 +192,8 @@ from configuration and the text of failures. kollect is built so that a mistake 
   | `kollect.license-header` | The license header check |
 
 - Dependencies are declared in `gradle/libs.versions.toml`. Libraries of JetBrains, Kore and konfetti may be added
-  when they are needed; every other dependency needs the approval of a maintainer.
+  when they are needed, and `kheck-api` is the one logging dependency; every other dependency needs the approval of a
+  maintainer.
 - Only `repo.davils.com` serves `com.davils`, through `exclusiveContent`; nothing is resolved from `mavenLocal()`.
 - After a dependency changes, refresh the locks and the verification metadata in one run and review what changed:
 

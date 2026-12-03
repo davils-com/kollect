@@ -8,7 +8,7 @@ under the [Apache License 2.0](LICENSE).
 
 | Module | Artifact | What it holds |
 |---|---|---|
-| `kollect-core` | `com.davils:kollect-core` | The registry and its meters, filters, snapshots, Prometheus and OpenMetrics exposition, OTLP encoding and ingestion, the export pipeline, health, tracing, events on konfetti topics and the binders for konfetti, coroutines and the JVM |
+| `kollect-core` | `com.davils:kollect-core` | The registry and its meters, filters, snapshots, Prometheus and OpenMetrics exposition, OTLP encoding and ingestion, the export pipeline, health, tracing, events on konfetti topics, logging to kheck and the binders for konfetti, coroutines and the JVM |
 
 kollect is a Kotlin Multiplatform library for `jvm` and `wasmJs`, written for Kotlin 2.4 or newer. On the JVM it
 requires JDK 25; `kollect-core` is the named Java module `com.davils.kollect.core`. On Wasm it is tested under Node.js.
@@ -95,13 +95,60 @@ val exporter = metricExporter(
 )
 ```
 
+## Logging
+
+kollect writes what happens to its registry, exporters, ingestions, health registries and expositions as structured
+records to a [kheck](https://github.com/davils-com/kheck) logger. `kollect-core` depends on `com.davils:kheck-api`
+alone; the application takes the logger from its own kheck engine. Without a `logging` setting nothing is logged.
+
+```kotlin
+val metricLogs = metricLogging {
+    logger = logging.logger("kollect")
+    failures = FailureLogging.Type  // Type, or Full for the message and the stack
+    areSourcesLogged = false        // opt-in: kollect.ingest.source
+    silence("app.audit")            // never log the records about these families
+}
+
+val registry = meterRegistry { logging = metricLogs }
+val health = healthRegistry(registry) {
+    logging = metricLogs
+    indicator("database") { database.ping() }
+}
+```
+
+`MeterRegistryBuilder`, `ExporterBuilder`, `OtlpIngestionBuilder`, `HealthRegistryBuilder` and `ExpositionBuilder`
+each take a `logging` setting. The binders and the metered tracer write to the logger of the registry they are bound
+to. Records go to children of the logger, so each category gets its own level in the configuration of kheck:
+
+| Logger | Records |
+|---|---|
+| `<logger>.registry` | Created (Debug), closed (Info), families declared and removed (Debug), refused declarations (Warn, Info once closed), families that overflow (Warn, once), unreadable families and failing filters (Warn), rejected measurements and events (Warn, one record per snapshot with the counts per reason), snapshots (Trace) |
+| `<logger>.binders` | Binders bound and closed (Info), refused dispatches, failing tracers and spans (Warn), ended jobs (Trace, Debug when failed) |
+| `<logger>.export` | Started (Info), encoded snapshots and deliveries (Debug), partial deliveries, failing transports, observers and entropy and an entropy other than the secure default (Warn), retries (Info), drops (Warn, Info when a newer snapshot replaced them), flush timeouts (Warn), shutdowns (Info, Warn when points were dropped) |
+| `<logger>.ingest` | Created and accepted requests (Debug), partially accepted and refused requests (Warn, with the counts per reason), forgotten and expired sources (Info) |
+| `<logger>.health` | Built and evaluated (Debug), status changes (Info to Up, Warn to Degraded, Error to Down), members that are not up (Debug), failing and slow indicators (Warn) |
+| `<logger>.exposition` | Written expositions (Debug), families left out (Warn), expositions refused by a limit (Warn) |
+
+Messages are constant sentences; the details are fields. Failures follow OpenTelemetry with `error.type` and status
+codes with `http.response.status_code`; the rest start with `kollect.`, such as `kollect.metric.name`,
+`kollect.refusal`, `kollect.rejections`, `kollect.export.drop_reason`, `kollect.ingest.verdict` and
+`kollect.health.status`.
+
+Nothing is logged per measurement, per series or per point: meters, snapshots and the OTLP and exposition loops only
+count, and one record per snapshot, request, exposition or export cycle carries the counts. A disabled level costs
+one level check and allocates nothing. The registry writes its records after it releases its locks and keeps at most
+1,024 of them between two writes; the rest are counted in one warning. Label values are never logged, and ingestion
+sources only on opt-in. A logger that throws is contained and counted in `loggingFailures` of every component, and the
+registry reports it in its own family `kollect.logging.failures`. The prefix `kheck.logging` is silenced by default,
+so a registry that carries the telemetry of kheck never logs about it; `unsilence("kheck.logging")` turns that off.
+
 ## Security
 
-kollect assumes that label values, OTLP requests, `Accept` headers and the text of failures may come from an
-attacker. Every structure is bounded by a limits class with hard ceilings, hostile bytes are decoded within a work
-budget, every source of ingested metrics is fenced into its own series, sensitive labels are redacted, foreign code
-runs contained, and health fails closed. [SECURITY.md](SECURITY.md) describes the threat model and how to report a
-vulnerability.
+kollect assumes that label values, OTLP requests, `Accept` headers and the text of failures may come from an attacker.
+Every structure is bounded by a limits class with hard ceilings, hostile bytes are decoded within a work budget, every
+source of ingested metrics is fenced into its own series, sensitive labels are redacted, foreign code runs contained,
+health fails closed, and logs carry no label values and no text from callers in their messages.
+[SECURITY.md](SECURITY.md) describes the threat model and how to report a vulnerability.
 
 ## Building
 

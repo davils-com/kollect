@@ -33,8 +33,8 @@ that an attacker controls:
 - the **failures** that filters, callbacks, indicators, tracers and transports throw, including their messages.
 
 The sinks that must stay safe are the Prometheus and OpenMetrics expositions, the OTLP payloads, the health probes,
-`toString` output and exception messages, the series of other sources in an ingestion, and the availability of the
-registry, the ingestion and the exporter.
+`toString` output and exception messages, the log records written to kheck, the series of other sources in an
+ingestion, and the availability of the registry, the ingestion and the exporter.
 
 kollect defends against this attacker with limits that are checked before any work, a protobuf reader that checks every
 length before it allocates and charges every step to a work budget, a source label that only the application sets,
@@ -64,7 +64,9 @@ kollect speaks no HTTP, so these belong to the application:
   pending. Nothing disappears silently.
 - A series of one ingestion source never carries the points of another, and a counter of a source never decreases
   because one of its instances falls silent.
-- A failing filter, callback, indicator, tracer, observer or transport never disturbs the registry or its callers.
+- A failing filter, callback, indicator, tracer, observer, transport or logger never disturbs the registry or its
+  callers.
+- Log records carry text from callers only as field values, never in a message, and never carry label values.
 - Health is Down when kollect cannot tell, unless a rule loosens it to Degraded.
 
 ## Scope
