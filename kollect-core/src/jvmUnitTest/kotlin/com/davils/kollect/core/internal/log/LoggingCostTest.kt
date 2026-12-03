@@ -37,12 +37,12 @@ private const val RECORDS_PER_CALL: Long = 11L
 private const val POINTS: Long = 10L
 private const val SERIES: Int = 3
 
-private fun allocatedBy(calls: Int, run: (Int) -> Unit): Long {
+private fun allocatedBy(run: (Int) -> Unit): Long {
     val bean = ManagementFactory.getThreadMXBean() as AllocationBean
     val thread = Thread.currentThread().threadId()
     run(WARM_UP)
     val before = bean.getThreadAllocatedBytes(thread)
-    run(calls)
+    run(CALLS)
     return bean.getThreadAllocatedBytes(thread) - before
 }
 
@@ -73,7 +73,7 @@ class LoggingCostTest : FunSpec({
                 ingest.expired(1L)
             }
         }
-        val allocated = allocatedBy(CALLS) { calls ->
+        val allocated = allocatedBy { calls ->
             logger.checks = 0L
             run(calls)
         }
@@ -86,7 +86,7 @@ class LoggingCostTest : FunSpec({
         val logger = DisabledLogger()
         val registry = testRegistry { logging = loggingTo(logger) }
         val counter = registry.counterOf("app.requests", "method").with("GET")
-        val allocated = allocatedBy(CALLS) { calls ->
+        val allocated = allocatedBy { calls ->
             logger.checks = 0L
             repeat(calls) { counter.increment() }
         }

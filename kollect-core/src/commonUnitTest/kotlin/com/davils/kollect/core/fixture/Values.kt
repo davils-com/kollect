@@ -24,7 +24,7 @@ internal fun checkValue(equal: Pair<Any, Any>, vararg different: Any) {
     val (value, same) = equal
     value shouldBe same
     value.hashCode() shouldBe same.hashCode()
-    value.equals("other") shouldBe false
+    (value == "other") shouldBe false
     value.toString().shouldNotBeEmpty()
     different.forEach { other ->
         value shouldNotBe other

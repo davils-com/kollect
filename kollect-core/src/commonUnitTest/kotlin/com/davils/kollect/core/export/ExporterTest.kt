@@ -127,7 +127,7 @@ class ExporterTest : FunSpec({
             exhausted.flush(LONG).dropped shouldBe mapOf(DropReason.RetriesExhausted to 1L)
             val rejected = exporterOf(ScriptedTransport(listOf(Delivery.Rejected)))
             rejected.flush(LONG).dropped shouldBe mapOf(DropReason.Rejected to 1L)
-            val throwing = exporterOf(Transport { error("down") })
+            val throwing = exporterOf(transport = { error("down") })
             throwing.flush(INTERVAL).isBalanced() shouldBe true
         }
     }

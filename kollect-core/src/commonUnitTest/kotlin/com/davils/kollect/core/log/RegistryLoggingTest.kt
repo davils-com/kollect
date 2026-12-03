@@ -117,7 +117,7 @@ class RegistryLoggingTest : FunSpec({
             registry.close()
             registry.counter(AFTER_CLOSE)
 
-            val refusals = logger.of(REFUSED).associate { record -> record.text(METRIC_NAME) to record }
+            val refusals = logger.of(REFUSED).associateBy { record -> record.text(METRIC_NAME) }
             refusals.getValue(BAD_NAME).text(REFUSAL) shouldBe "invalid"
             refusals.getValue(BAD_NAME).level shouldBe LogLevel.Warn
             (refusals.getValue(BAD_NAME).text("kollect.problem") != null) shouldBe true

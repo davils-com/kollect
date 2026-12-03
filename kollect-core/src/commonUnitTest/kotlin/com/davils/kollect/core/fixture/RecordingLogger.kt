@@ -64,10 +64,6 @@ internal class RecordingLogger private constructor(
     fun single(message: String): LoggedRecord = records.single { record -> record.message == message }
 
     fun of(message: String): List<LoggedRecord> = records.filter { record -> record.message == message }
-
-    fun clear() {
-        journal.value = emptyList()
-    }
 }
 
 internal fun loggingTo(logger: Logger, configure: MetricLoggingBuilder.() -> Unit = {}): MetricLogging = metricLogging {
