@@ -131,7 +131,7 @@ class IngestLoggingTest : FunSpec({
         forgot.text(SOURCE) shouldBe TENANT
     }
 
-    test("sources whose series all expired are written once") {
+    test("sources that no longer hold series are written once") {
         val logger = RecordingLogger()
         val clock = testClock()
         val ingestion = ingestionOf(logger, clock)
@@ -139,7 +139,7 @@ class IngestLoggingTest : FunSpec({
         clock.advanceBy(IngestLimits.Default.instanceExpiry + IngestLimits.Default.seriesExpiry + 1.minutes)
         ingestion.snapshot()
         ingestion.snapshot()
-        val expired = logger.single("An ingestion dropped sources whose series all expired")
+        val expired = logger.single("An ingestion dropped sources that no longer hold series")
         expired.level shouldBe LogLevel.Info
         expired.number("kollect.ingest.sources") shouldBe 1L
     }

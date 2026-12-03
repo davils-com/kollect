@@ -27,7 +27,7 @@ private const val ACCEPTED: String = "An ingestion accepted a request"
 private const val PARTIALLY_ACCEPTED: String = "An ingestion accepted a request and rejected some of its points"
 private const val REFUSED: String = "An ingestion refused a request"
 private const val FORGOT: String = "An ingestion forgot a source"
-private const val EXPIRED: String = "An ingestion dropped sources whose series all expired"
+private const val EXPIRED: String = "An ingestion dropped sources that no longer hold series"
 
 internal class IngestLog(val writer: LogWriter) {
     private val ingest: Logger = writer.child("ingest")
