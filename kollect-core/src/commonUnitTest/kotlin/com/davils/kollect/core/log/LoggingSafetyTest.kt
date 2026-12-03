@@ -17,6 +17,7 @@
 package com.davils.kollect.core.log
 
 import com.davils.kheck.api.Logger
+import com.davils.kheck.api.LoggerName
 import com.davils.kollect.core.MetricViolationCodes
 import com.davils.kollect.core.export.Delivery
 import com.davils.kollect.core.export.metricExporter
@@ -59,6 +60,7 @@ import kotlin.time.Duration.Companion.hours
 
 private const val REQUESTS: String = "app.requests"
 private const val BROKEN: String = "broken"
+private const val KHECK_PREFIX: String = "kheck.logging"
 private const val METRIC_NAME: String = "kollect.metric.name"
 
 private val failures: List<() -> Throwable> = listOf(
@@ -75,13 +77,13 @@ class LoggingSafetyTest : FunSpec({
     coroutineTestScope = true
 
     test("the settings hold valid prefixes up to their limit and silence kheck by default") {
-        MetricLogging.None.silenced shouldBe setOf("kheck.logging")
+        MetricLogging.None.silenced shouldBe setOf(KHECK_PREFIX)
         val full = metricLogging { repeat(MetricLogging.MAXIMUM_SILENCED - 1) { index -> silence("app.p$index") } }
         full.silenced.size shouldBe MetricLogging.MAXIMUM_SILENCED
         violationOf { repeat(MetricLogging.MAXIMUM_SILENCED) { index -> silence("app.p$index") } } shouldBe
             MetricViolationCodes.ABOVE_HARD_LIMIT
         violationOf { silence("not a name") } shouldBe MetricViolationCodes.INVALID_NAME
-        metricLogging { unsilence("kheck.logging") }.silenced shouldBe emptySet()
+        metricLogging { unsilence(KHECK_PREFIX) }.silenced shouldBe emptySet()
     }
 
     test("the settings compare by every part and show no secrets") {
@@ -95,6 +97,17 @@ class LoggingSafetyTest : FunSpec({
         )
         loggingTo(logger) { silence(REQUESTS) }.toString() shouldBe
             "MetricLogging(logger=kollect, failures=Type, areSourcesLogged=false, silenced=2)"
+        val nameless = object : Logger by logger {
+            override val name: LoggerName get() = error(BROKEN)
+        }
+        loggingTo(nameless).toString() shouldBe
+            "MetricLogging(logger=?, failures=Type, areSourcesLogged=false, silenced=1)"
+    }
+
+    test("the silenced prefixes cannot be changed once validated") {
+        val silenced = metricLogging { silence(REQUESTS) }.silenced
+        shouldThrow<UnsupportedOperationException> { (silenced as MutableSet<String>).add("app.other") }
+        silenced shouldBe setOf(KHECK_PREFIX, REQUESTS)
     }
 
     test("a closed builder refuses every change") {

@@ -19,6 +19,7 @@ package com.davils.kollect.core.log
 import com.davils.kheck.api.Logger
 import com.davils.kollect.core.MetricViolationCodes
 import com.davils.kollect.core.name.MetricName
+import com.davils.kore.core.failure.isolated
 import com.davils.kore.core.validation.Validatable
 import com.davils.kore.core.validation.ValidationScope
 
@@ -50,6 +51,9 @@ public class MetricLogging internal constructor(
 ) : Validatable {
     private val fields: List<Any>
         get() = listOf(logger, failures, areSourcesLogged, silenced)
+
+    private val loggerName: String
+        get() = isolated { logger.name.toString() }.getOrDefault(UNNAMED)
 
     /**
      * Checks the silenced prefixes and their count.
@@ -94,7 +98,7 @@ public class MetricLogging internal constructor(
      * @since 1.2.0
      */
     override fun toString(): String =
-        "MetricLogging(logger=${logger.name}, failures=$failures, areSourcesLogged=$areSourcesLogged, " +
+        "MetricLogging(logger=$loggerName, failures=$failures, areSourcesLogged=$areSourcesLogged, " +
             "silenced=${silenced.size})"
 
     /**
@@ -104,6 +108,8 @@ public class MetricLogging internal constructor(
      */
     public companion object {
         internal const val KHECK_PREFIX: String = "kheck.logging"
+
+        private const val UNNAMED: String = "?"
 
         /**
          * The most prefixes one setting silences.

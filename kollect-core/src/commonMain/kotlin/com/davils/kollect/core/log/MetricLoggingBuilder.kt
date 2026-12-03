@@ -103,6 +103,6 @@ public class MetricLoggingBuilder internal constructor() : ValidatingBuilder<Met
         logger = logger,
         failures = failures,
         areSourcesLogged = areSourcesLogged,
-        silenced = silencedPrefixes.toSet(),
+        silenced = buildSet { addAll(silencedPrefixes) },
     )
 }
