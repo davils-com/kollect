@@ -37,7 +37,7 @@ dependencyResolutionManagement {
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation("com.davils:kollect-core:1.1.2")
+    implementation("com.davils:kollect-core:1.2.0")
 }
 ```
 
