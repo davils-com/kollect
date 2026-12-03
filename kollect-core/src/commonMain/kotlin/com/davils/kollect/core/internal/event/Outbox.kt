@@ -26,7 +26,7 @@ import com.davils.konfetti.core.publish.PublishResult
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.concurrency.Guard
 import com.davils.kore.core.concurrency.guard
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
 import kotlin.concurrent.atomics.AtomicLong
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
 
@@ -56,7 +56,7 @@ internal class Outbox<T : Event>(bus: EventBus, key: TopicKey<T>) {
     fun flush() {
         val events = guard.locked { pending.toList().also { pending.clear() } }
         events.forEach { event ->
-            val result = contained { topic.offer(event) }.getOrNull()
+            val result = isolated { topic.offer(event) }.getOrNull()
             if (result !is PublishResult.Published) rejectedCount.addAndFetch(1L)
         }
     }

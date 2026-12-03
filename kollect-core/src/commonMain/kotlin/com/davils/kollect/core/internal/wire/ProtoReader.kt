@@ -20,7 +20,7 @@ package com.davils.kollect.core.internal.wire
 
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.budget.WorkBudget
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
 
 private const val SEVEN_BITS: Int = 0x7F
 private const val CONTINUATION: Int = 0x80
@@ -74,7 +74,7 @@ internal class ProtoReader(
     fun string(maximumBytes: Int): String {
         val (from, until) = window()
         if (until - from > maximumBytes) throw Malformed("a string is longer than its limit")
-        val decoded = contained {
+        val decoded = isolated {
             bytes.decodeToString(
                 startIndex = from,
                 endIndex = until,

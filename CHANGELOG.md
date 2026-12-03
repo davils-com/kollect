@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.2.0 - 2026-12-03
+
+### Fixed
+
+- **A callback that throws a `CancellationException` is contained like any other failure.** Filters, observed
+  callbacks, tracers and their spans, the export observer, the entropy, the publication of events and the GC listener
+  of the JVM binder run inside `isolated` of Kore 2.6.0, which turns such a cancellation into an
+  `IllegalStateException` with the cancellation as its cause. Before, such a cancellation passed through `contained`
+  and could end a snapshot, an export cycle or a declaration in silence, as if the caller had been cancelled.
+
 ## 1.1.2 - 2026-12-01
 
 ### Changed

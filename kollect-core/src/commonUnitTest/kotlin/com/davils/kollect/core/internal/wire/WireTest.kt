@@ -20,7 +20,7 @@ package com.davils.kollect.core.internal.wire
 
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.budget.WorkBudget
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContainExactly
@@ -165,7 +165,7 @@ class WireTest : FunSpec({
 
         test("of random bytes is read or refused, never anything else") {
             checkAll(Arb.byteArray(Arb.int(0..MAXIMUM_FUZZ_LENGTH), Arb.byte())) { bytes ->
-                val outcome = contained { readerOf(bytes).skipAll() }
+                val outcome = isolated { readerOf(bytes).skipAll() }
                 val failure = outcome.exceptionOrNull()
                 (failure == null || failure is Malformed) shouldBe true
             }

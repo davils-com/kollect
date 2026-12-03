@@ -21,7 +21,7 @@ import com.davils.kollect.core.meter.Timer
 import com.davils.kollect.core.trace.Span
 import com.davils.kollect.core.trace.SpanKind
 import com.davils.kollect.core.trace.Tracer
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
 import kotlin.time.TimeSource
 
 internal class MeteredTracer(
@@ -30,7 +30,7 @@ internal class MeteredTracer(
     private val timeSource: TimeSource,
 ) : Tracer {
     override fun start(operation: String, kind: SpanKind): Span {
-        val span = contained { delegate.start(operation, kind) }.getOrNull() ?: NoopSpan
+        val span = isolated { delegate.start(operation, kind) }.getOrNull() ?: NoopSpan
         return MeteredSpan(delegate = span, operation = operation, family = family, started = timeSource.markNow())
     }
 }

@@ -26,7 +26,7 @@ import com.davils.kollect.core.internal.otlp.Oversized
 import com.davils.kollect.core.internal.wire.ProtoWriter
 import com.davils.kollect.core.limit.IngestLimits
 import com.davils.kollect.core.snapshot.MetricsSnapshot
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
 import kotlin.time.Clock
 
 private const val PROTOBUF: String = "application/x-protobuf"
@@ -117,7 +117,7 @@ public class OtlpIngestion internal constructor(
     }
 
     private fun decodedAndMerged(source: Source, body: ByteArray, counts: IngestCounts): IngestVerdict {
-        val decoded = contained { OtlpReader(limits).read(body) }
+        val decoded = isolated { OtlpReader(limits).read(body) }
         val resources = decoded.getOrNull() ?: return verdictOf(decoded.exceptionOrNull())
         val refusal = store.merge(source = source.id, resources = resources, now = clock.now(), counts = counts)
         return refusal ?: IngestVerdict.Accepted.takeIf { counts.rejectedTotal == 0L }

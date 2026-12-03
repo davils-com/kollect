@@ -27,7 +27,7 @@ import com.davils.kollect.core.otlp.Resource
 import com.davils.kollect.core.snapshot.MetricsSnapshot
 import com.davils.kollect.core.snapshot.Temporality
 import com.davils.kore.core.failure.attempted
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
@@ -204,6 +204,6 @@ public class MetricExporter internal constructor(
     }
 
     private fun notify(event: ExportEvent) {
-        contained { observer.observe(event) }
+        isolated { observer.observe(event) }
     }
 }

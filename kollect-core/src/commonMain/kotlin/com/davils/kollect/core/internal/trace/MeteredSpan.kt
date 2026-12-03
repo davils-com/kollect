@@ -22,7 +22,7 @@ import com.davils.kollect.core.Family
 import com.davils.kollect.core.meter.Timer
 import com.davils.kollect.core.trace.Span
 import com.davils.kollect.core.trace.SpanOutcome
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
 import kotlin.concurrent.atomics.AtomicBoolean
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
 import kotlin.time.TimeMark
@@ -36,12 +36,12 @@ internal class MeteredSpan(
     private val ended: AtomicBoolean = AtomicBoolean(false)
 
     override fun attribute(key: String, value: String) {
-        contained { delegate.attribute(key, value) }
+        isolated { delegate.attribute(key, value) }
     }
 
     override fun end(outcome: SpanOutcome) {
         if (!ended.compareAndSet(expectedValue = false, newValue = true)) return
         family.with(operation, outcome.label).record(started.elapsedNow())
-        contained { delegate.end(outcome) }
+        isolated { delegate.end(outcome) }
     }
 }

@@ -22,7 +22,7 @@ import com.davils.konfetti.core.bus.Entropy
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.backoff.fullJitter
 import com.davils.kore.core.backoff.grownDelay
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
 import com.davils.kore.core.random.nextFraction
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
@@ -34,7 +34,7 @@ internal class Backoff(private val maximum: Duration, private val entropy: Entro
     fun delayOf(attempt: Int): Duration {
         val doublings = (attempt - 1).coerceIn(minimumValue = 0, maximumValue = MAXIMUM_DOUBLINGS)
         val ceiling = grownDelay(initial = 1.seconds, multiplier = DOUBLING, step = doublings, maximum = maximum)
-        val fraction = contained { entropy.nextFraction() }.getOrDefault(1.0)
+        val fraction = isolated { entropy.nextFraction() }.getOrDefault(1.0)
         return fullJitter(delay = ceiling, fraction = fraction)
     }
 }

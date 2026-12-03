@@ -22,7 +22,7 @@ import com.davils.kollect.core.internal.otlp.OtlpFields
 import com.davils.kollect.core.internal.wire.ProtoReader
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.budget.WorkBudget
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
 import kotlin.time.Duration
 
 private const val OK_FROM: Int = 200
@@ -62,7 +62,7 @@ public object OtlpResponses {
     private fun rejectedOf(body: ByteArray?): Long {
         val bytes = body?.takeIf { it.size <= MAXIMUM_BODY } ?: return 0L
         val budget = WorkBudget(maximum = bytes.size.toLong() + 1L, limit = "otlp response")
-        val rejected = contained { partialOf(ProtoReader.of(bytes, budget)) }
+        val rejected = isolated { partialOf(ProtoReader.of(bytes, budget)) }
         return rejected.getOrNull()?.coerceAtLeast(0L) ?: 0L
     }
 

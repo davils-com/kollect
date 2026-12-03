@@ -36,6 +36,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.milliseconds
@@ -128,6 +129,17 @@ class ExporterTest : FunSpec({
             rejected.flush(LONG).dropped shouldBe mapOf(DropReason.Rejected to 1L)
             val throwing = exporterOf(Transport { error("down") })
             throwing.flush(INTERVAL).isBalanced() shouldBe true
+        }
+    }
+
+    test("keeps exporting when its observer throws a foreign cancellation") {
+        withScope {
+            val exporter = exporterOf(ScriptedTransport(listOf(Delivery.Accepted()))) {
+                interval = LONG
+                observer = ExportObserver { throw CancellationException("The observer was cancelled") }
+            }
+            exporter.flush(LONG).delivered shouldBe 1L
+            exporter.flush(LONG).delivered shouldBe 2L
         }
     }
 

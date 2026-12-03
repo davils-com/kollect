@@ -20,7 +20,7 @@ import com.davils.kollect.core.Refusal
 import com.davils.kollect.core.filter.FilterDecision
 import com.davils.kollect.core.filter.MeterFilter
 import com.davils.kollect.core.meter.Descriptor
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
 import com.davils.kore.core.outcome.Outcome
 
 internal class FilterChain(private val filters: List<MeterFilter>) {
@@ -30,7 +30,7 @@ internal class FilterChain(private val filters: List<MeterFilter>) {
         val pending = filters.iterator()
         while (isUndecided(decision) && pending.hasNext()) {
             val filter = pending.next()
-            decision = contained { filter.decide(checked.descriptor) }.getOrNull()
+            decision = isolated { filter.decide(checked.descriptor) }.getOrNull()
             if (decision is FilterDecision.Reshape) current = reshaped(current, decision)
         }
         return outcomeOf(decision, current)

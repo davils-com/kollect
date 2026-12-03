@@ -24,7 +24,7 @@ import com.davils.kollect.core.jvm.JvmMetricGroup
 import com.davils.kollect.core.meter.ExplicitBounds
 import com.davils.kollect.core.meter.MeasureUnit
 import com.davils.kollect.core.orThrow
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
 import kotlin.time.Duration.Companion.milliseconds
 
 private const val POOL_KEYS: String = "jvm.memory.pool.name"
@@ -50,7 +50,7 @@ internal class JvmBinder(private val registry: MeterRegistry, private val readin
         }
         val family = registration.orThrow()
         return readings.subscribeToCollections { collector, action, milliseconds ->
-            contained { family.with(collector, action).record(milliseconds.milliseconds) }
+            isolated { family.with(collector, action).record(milliseconds.milliseconds) }
         }
     }
 

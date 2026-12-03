@@ -19,6 +19,7 @@ package com.davils.kollect.core.internal.export
 import com.davils.konfetti.core.bus.Entropy
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
+import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
@@ -45,6 +46,12 @@ class BackoffTest : FunSpec({
             val failing = Entropy { error("The entropy is drained") }
 
             Backoff(maximum = 30.seconds, entropy = failing).delayOf(FOURTH) shouldBe 8.seconds
+        }
+
+        test("waits the whole ceiling when the entropy throws a foreign cancellation") {
+            val cancelling = Entropy { throw CancellationException("The entropy was cancelled") }
+
+            Backoff(maximum = 30.seconds, entropy = cancelling).delayOf(FOURTH) shouldBe 8.seconds
         }
     }
 })

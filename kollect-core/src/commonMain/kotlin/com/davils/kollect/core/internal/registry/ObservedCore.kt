@@ -33,7 +33,7 @@ import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.collection.OrderedMap
 import com.davils.kore.core.concurrency.Guard
 import com.davils.kore.core.concurrency.guard
-import com.davils.kore.core.failure.contained
+import com.davils.kore.core.failure.isolated
 import kotlin.time.Instant
 
 internal class ObservedCore(
@@ -48,7 +48,7 @@ internal class ObservedCore(
 
     private fun collectedAt(now: Instant): Collected {
         val sink = ObservedSink(descriptor.kind, descriptor.labelKeys.size, context)
-        val outcome = contained { callback(sink) }
+        val outcome = isolated { callback(sink) }
         sink.isOpen = false
         if (outcome.isFailure) return failed()
         return Collected(listOf(snapshotOf(sink, now)), unreadable = null)
