@@ -17,6 +17,7 @@
 package com.davils.kollect.core.trace
 
 import com.davils.kollect.core.MeterRegistry
+import com.davils.kollect.core.internal.log.TRACER_BINDER
 import com.davils.kollect.core.internal.trace.MeteredTracer
 import com.davils.kollect.core.meter.ExplicitBounds
 import com.davils.kollect.core.orThrow
@@ -64,5 +65,11 @@ public fun Tracer.metered(registry: MeterRegistry, bounds: ExplicitBounds = Expl
         labelKeys("operation", "outcome")
         this.bounds = bounds
     }
-    return MeteredTracer(this, family.orThrow(), registry.timeSource)
+    registry.binders.bound(TRACER_BINDER, families = 1)
+    return MeteredTracer(
+        delegate = this,
+        family = family.orThrow(),
+        timeSource = registry.timeSource,
+        log = registry.binders,
+    )
 }

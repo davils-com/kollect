@@ -23,14 +23,16 @@ import com.davils.kollect.core.meter.Descriptor
 import com.davils.kore.core.failure.isolated
 import com.davils.kore.core.outcome.Outcome
 
-internal class FilterChain(private val filters: List<MeterFilter>) {
+internal class FilterChain(private val filters: List<MeterFilter>, private val listener: RegistryListener) {
     fun apply(checked: Checked): Outcome<Checked, Refusal> {
         var current = checked
         var decision: FilterDecision? = FilterDecision.Neutral
         val pending = filters.iterator()
         while (isUndecided(decision) && pending.hasNext()) {
             val filter = pending.next()
-            decision = isolated { filter.decide(checked.descriptor) }.getOrNull()
+            val decided = isolated { filter.decide(checked.descriptor) }
+            decided.onFailure { cause -> listener.filterFailed(filter, cause) }
+            decision = decided.getOrNull()
             if (decision is FilterDecision.Reshape) current = reshaped(current, decision)
         }
         return outcomeOf(decision, current)

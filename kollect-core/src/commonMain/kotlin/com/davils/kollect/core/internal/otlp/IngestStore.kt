@@ -51,8 +51,11 @@ internal class IngestStore(
     private var sources: OrderedMap<String, SourceState> = OrderedMap()
     private var seriesCount: Int = 0
     private var expiredAt: Instant = Instant.DISTANT_PAST
+    private var expiredSources: Long = 0L
 
     val sourceCount: Int get() = guard.locked { sources.size }
+
+    fun takeExpired(): Long = guard.locked { expiredSources.also { expiredSources = 0L } }
 
     fun merge(source: String, resources: List<DecodedResource>, now: Instant, counts: IngestCounts): IngestVerdict? =
         guard.locked {
@@ -254,7 +257,9 @@ internal class IngestStore(
     private fun expire(now: Instant) {
         if (now - expiredAt < EXPIRY_INTERVAL) return
         expiredAt = now
+        val before = sources.size
         rebuildSources(now = now, without = null)
+        expiredSources += before - sources.size
     }
 
     private fun rebuildSources(now: Instant?, without: String?) {

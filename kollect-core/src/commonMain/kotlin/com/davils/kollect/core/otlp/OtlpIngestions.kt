@@ -34,5 +34,6 @@ public fun otlpIngestion(clock: Clock = Clock.System, configure: OtlpIngestionBu
         limits = builder.limits,
         rules = builder.rules.toList(),
         anyPrefix = builder.anyPrefix,
+        logging = builder.logging,
     )
 }

@@ -19,6 +19,7 @@ package com.davils.kollect.core.otlp
 import com.davils.kollect.core.internal.otlp.FamilyRule
 import com.davils.kollect.core.internal.otlp.PointChecks
 import com.davils.kollect.core.limit.IngestLimits
+import com.davils.kollect.core.log.MetricLogging
 import com.davils.kollect.core.meter.MeasureUnit
 import com.davils.kollect.core.meter.MeterKind
 import com.davils.kollect.core.name.LabelKey
@@ -48,6 +49,19 @@ public class OtlpIngestionBuilder internal constructor() {
      * @since 1.0.0
      */
     public var limits: IngestLimits = IngestLimits.Default
+
+    /**
+     * Where the ingestion logs, built with [com.davils.kollect.core.log.metricLogging]: [MetricLogging.None] by
+     * default, which writes nothing.
+     *
+     * The ingestion writes to the child `ingest` of the logger: one record per request with its verdict, its size and
+     * the points it accepted and rejected by reason, a forgotten source and sources whose series all expired. The ids
+     * of sources reach the log only with [MetricLogging.areSourcesLogged]; the bodies of requests and the values of
+     * points never do.
+     *
+     * @since 1.2.0
+     */
+    public var logging: MetricLogging = MetricLogging.None
 
     internal val rules: MutableList<FamilyRule> = mutableListOf()
 

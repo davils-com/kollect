@@ -19,6 +19,7 @@
 package com.davils.kollect.core.internal.trace
 
 import com.davils.kollect.core.Family
+import com.davils.kollect.core.internal.log.BinderLog
 import com.davils.kollect.core.meter.Timer
 import com.davils.kollect.core.trace.Span
 import com.davils.kollect.core.trace.SpanOutcome
@@ -32,16 +33,21 @@ internal class MeteredSpan(
     private val operation: String,
     private val family: Family<Timer>,
     private val started: TimeMark,
+    private val log: BinderLog,
 ) : Span {
     private val ended: AtomicBoolean = AtomicBoolean(false)
 
     override fun attribute(key: String, value: String) {
-        isolated { delegate.attribute(key, value) }
+        isolated { delegate.attribute(key, value) }.onFailure(::failed)
     }
 
     override fun end(outcome: SpanOutcome) {
         if (!ended.compareAndSet(expectedValue = false, newValue = true)) return
         family.with(operation, outcome.label).record(started.elapsedNow())
-        isolated { delegate.end(outcome) }
+        isolated { delegate.end(outcome) }.onFailure(::failed)
+    }
+
+    private fun failed(cause: Throwable) {
+        log.spanFailed(delegate, operation, cause)
     }
 }

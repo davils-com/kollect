@@ -21,6 +21,9 @@ import com.davils.kollect.core.internal.export.Backoff
 import com.davils.kollect.core.internal.export.DeltaConverter
 import com.davils.kollect.core.internal.export.ExportLedger
 import com.davils.kollect.core.internal.export.QueuedRequest
+import com.davils.kollect.core.internal.export.SecureEntropy
+import com.davils.kollect.core.internal.log.ExportLog
+import com.davils.kollect.core.internal.log.LogWriter
 import com.davils.kollect.core.internal.otlp.OtlpWriter
 import com.davils.kollect.core.limit.ExportLimits
 import com.davils.kollect.core.otlp.Resource
@@ -65,12 +68,27 @@ public class MetricExporter internal constructor(
     private val writer: OtlpWriter = OtlpWriter(resource, limits)
     private val isDelta: Boolean = builder.temporality == Temporality.Delta
     private val convert: (MetricsSnapshot) -> MetricsSnapshot = DeltaConverter()::convert.takeIf { isDelta } ?: { it }
-    private val backoff: Backoff = Backoff(limits.maximumBackoff, builder.entropy)
+    private val log: ExportLog = ExportLog(LogWriter(builder.logging))
+    private val backoff: Backoff = Backoff(limits.maximumBackoff, builder.entropy) { cause ->
+        log.entropyFailed(builder.entropy, cause)
+    }
     private val interval: Duration = maxOf(a = builder.interval, b = 1.seconds)
     private val ledger: ExportLedger = ExportLedger()
     private val mutex: Mutex = Mutex()
     private val queue: ArrayDeque<QueuedRequest> = ArrayDeque()
     private val worker: Job = scope.launch { exportPeriodically(this) }
+
+    /**
+     * The calls of the logger of [ExporterBuilder.logging] that threw; such a call never disturbs the export.
+     *
+     * @since 1.2.0
+     */
+    public val loggingFailures: Long get() = log.writer.failureCount
+
+    init {
+        log.started(interval, builder.temporality)
+        if (builder.entropy !== SecureEntropy) log.insecureEntropy(builder.entropy)
+    }
 
     /**
      * Returns the account of every point produced so far.
@@ -88,7 +106,8 @@ public class MetricExporter internal constructor(
      * @since 1.0.0
      */
     public suspend fun flush(timeout: Duration): ExportAccounting {
-        withTimeoutOrNull(timeout) { exportOnce() }
+        val exported = withTimeoutOrNull(timeout) { exportOnce() }
+        if (exported == null) log.flushTimedOut(timeout)
         return accounting()
     }
 
@@ -103,7 +122,12 @@ public class MetricExporter internal constructor(
     public suspend fun shutdown(timeout: Duration): ExportAccounting {
         worker.cancelAndJoin()
         withTimeoutOrNull(timeout) { exportOnce() }
-        mutex.withLock { dropAll(DropReason.ShutdownDeadline) }
+        val dropped = mutex.withLock {
+            val pendingPoints = queue.sumOf(QueuedRequest::points)
+            dropAll(DropReason.ShutdownDeadline)
+            pendingPoints
+        }
+        log.shutDown(dropped)
         return accounting()
     }
 
@@ -135,6 +159,7 @@ public class MetricExporter internal constructor(
         val batch = writer.write(converted)
         ledger.produced((batch.points + batch.droppedPoints).toLong())
         if (batch.droppedPoints > 0) drop(batch.droppedPoints.toLong(), DropReason.TooLarge)
+        log.exported(batch.points.toLong(), batch.payloads.size)
         return batch.payloads.zip(batch.pointsPerPayload) { payload, points -> QueuedRequest(payload, points.toLong()) }
     }
 
@@ -156,7 +181,9 @@ public class MetricExporter internal constructor(
         var isSettled = false
         while (!isSettled) {
             attempt += 1
-            val delivery = attempted { transport.send(request.payload) }.getOrNull() ?: Delivery.Retryable
+            val sent = attempted { transport.send(request.payload) }
+            sent.onFailure { cause -> log.transportFailed(transport, attempt, cause) }
+            val delivery = sent.getOrNull() ?: Delivery.Retryable
             isSettled = settled(request, delivery, attempt)
         }
     }
@@ -182,6 +209,7 @@ public class MetricExporter internal constructor(
         val isExhausted = attempt >= limits.maximumAttempts
         if (isExhausted) drop(request.points, DropReason.RetriesExhausted)
         if (isExhausted) return true
+        log.retrying(attempt, wait)
         notify(ExportEvent.Retrying(attempt, wait))
         delay(wait)
         return false
@@ -190,6 +218,7 @@ public class MetricExporter internal constructor(
     private fun deliver(request: QueuedRequest, rejectedPoints: Long) {
         ledger.delivered(request.points, rejectedPoints)
         val refused = rejectedPoints.coerceIn(minimumValue = 0L, maximumValue = request.points)
+        log.delivered(points = request.points, rejectedPoints = refused)
         notify(ExportEvent.Delivered(points = request.points, rejectedPoints = refused))
     }
 
@@ -200,10 +229,11 @@ public class MetricExporter internal constructor(
 
     private fun drop(points: Long, reason: DropReason) {
         ledger.dropped(points, reason)
+        log.dropped(points, reason)
         notify(ExportEvent.Dropped(points, reason))
     }
 
     private fun notify(event: ExportEvent) {
-        isolated { observer.observe(event) }
+        isolated { observer.observe(event) }.onFailure { cause -> log.observerFailed(observer, cause) }
     }
 }

@@ -39,4 +39,11 @@ public object MetricViolationCodes {
      * @since 1.0.0
      */
     public val ABOVE_HARD_LIMIT: ViolationCode = ViolationCode("kollect.metric.above-hard-limit")
+
+    /**
+     * A name in a setting is no valid metric name, such as a silenced prefix of the logging.
+     *
+     * @since 1.2.0
+     */
+    public val INVALID_NAME: ViolationCode = ViolationCode("kollect.metric.invalid-name")
 }

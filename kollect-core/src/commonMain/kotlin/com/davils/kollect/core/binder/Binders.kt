@@ -23,6 +23,7 @@ import com.davils.kollect.core.declare.FamilyBuilder
 import com.davils.kollect.core.internal.binder.BusFamilies
 import com.davils.kollect.core.internal.binder.BusFamily
 import com.davils.kollect.core.internal.binder.BusReader
+import com.davils.kollect.core.internal.log.BUS_BINDER
 import com.davils.kollect.core.meter.MeterKind
 import com.davils.kollect.core.meter.ObservationSink
 import com.davils.konfetti.core.EventBus
@@ -38,7 +39,8 @@ import com.davils.konfetti.core.EventBus
 public fun MeterRegistry.bindBusMetrics(bus: EventBus): BusMetrics {
     val reader = BusReader(bus, timeSource)
     val registrations = BusFamilies.ALL.map { family -> observedBus(family, reader) }
-    return BusMetrics(registrations)
+    binders.bound(BUS_BINDER, registrations.size)
+    return BusMetrics(registrations, binders)
 }
 
 private fun MeterRegistry.observedBus(family: BusFamily, reader: BusReader): Registration<ObservedFamily> {

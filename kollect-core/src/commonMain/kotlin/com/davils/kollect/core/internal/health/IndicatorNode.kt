@@ -33,6 +33,8 @@ internal class IndicatorNode(
 ) : HealthNode(name, impact) {
     override suspend fun own(evaluation: Evaluation, path: String): NodeResult {
         val outcome = evaluation.checks.withPermit { withTimeoutOrNull(timeout) { attempted { indicator.check() } } }
+        if (outcome == null) evaluation.log.indicatorTimedOut(path, timeout)
+        outcome?.onFailure { cause -> evaluation.log.indicatorFailed(path, indicator, cause) }
         val health = outcome?.getOrElse { Health.down(ReasonCode.CheckFailed) } ?: Health.down(ReasonCode.TimedOut)
         return NodeResult(health, emptyList())
     }

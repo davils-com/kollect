@@ -27,7 +27,7 @@ import com.davils.kollect.core.internal.exposition.AcceptParser
  */
 public fun exposition(configure: ExpositionBuilder.() -> Unit = {}): Exposition {
     val builder = ExpositionBuilder().apply(configure)
-    return Exposition(builder.limits, builder.redaction)
+    return Exposition(limits = builder.limits, redaction = builder.redaction, logging = builder.logging)
 }
 
 /**

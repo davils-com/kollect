@@ -17,6 +17,7 @@
 package com.davils.kollect.core.internal.registry
 
 import com.davils.kollect.core.Refusal
+import com.davils.kollect.core.filter.MeterFilter
 import com.davils.kollect.core.meter.Descriptor
 import com.davils.kollect.core.meter.Rejection
 import com.davils.kollect.core.name.MetricName
@@ -31,7 +32,9 @@ internal interface RegistryListener {
 
     fun overflowed(name: MetricName) = Unit
 
-    fun unreadable(entry: Unreadable) = Unit
+    fun unreadable(entry: Unreadable, cause: Throwable?) = Unit
+
+    fun filterFailed(filter: MeterFilter, cause: Throwable) = Unit
 
     fun rejected(rejection: Rejection, count: Long) = Unit
 

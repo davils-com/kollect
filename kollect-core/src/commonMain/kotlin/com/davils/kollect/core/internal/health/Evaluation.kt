@@ -16,8 +16,14 @@
 
 package com.davils.kollect.core.internal.health
 
+import com.davils.kollect.core.internal.log.HealthLog
 import com.davils.kollect.core.snapshot.MetricsSnapshot
 import kotlinx.coroutines.sync.Semaphore
 import kotlin.time.Instant
 
-internal data class Evaluation(val now: Instant, val snapshot: MetricsSnapshot, val checks: Semaphore)
+internal data class Evaluation(
+    val now: Instant,
+    val snapshot: MetricsSnapshot,
+    val checks: Semaphore,
+    val log: HealthLog,
+)

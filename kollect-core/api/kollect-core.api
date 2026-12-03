@@ -19,6 +19,7 @@ public final class com/davils/kollect/core/MeterRegistry {
 	public final fun gauge (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lcom/davils/kollect/core/Registration;
 	public static synthetic fun gauge$default (Lcom/davils/kollect/core/MeterRegistry;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/kollect/core/Registration;
 	public final fun getLimits ()Lcom/davils/kollect/core/limit/RegistryLimits;
+	public final fun getLoggingFailures ()J
 	public final fun histogram (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lcom/davils/kollect/core/Registration;
 	public static synthetic fun histogram$default (Lcom/davils/kollect/core/MeterRegistry;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/kollect/core/Registration;
 	public final fun info (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lcom/davils/kollect/core/Registration;
@@ -45,12 +46,15 @@ public final class com/davils/kollect/core/MeterRegistryBuilder {
 	public final fun events (Lcom/davils/konfetti/core/EventBus;)V
 	public final fun filter (Lcom/davils/kollect/core/filter/MeterFilter;)V
 	public final fun getLimits ()Lcom/davils/kollect/core/limit/RegistryLimits;
+	public final fun getLogging ()Lcom/davils/kollect/core/log/MetricLogging;
 	public final fun setLimits (Lcom/davils/kollect/core/limit/RegistryLimits;)V
+	public final fun setLogging (Lcom/davils/kollect/core/log/MetricLogging;)V
 }
 
 public final class com/davils/kollect/core/MetricViolationCodes {
 	public static final field INSTANCE Lcom/davils/kollect/core/MetricViolationCodes;
 	public final fun getABOVE_HARD_LIMIT-J_S2PC0 ()Ljava/lang/String;
+	public final fun getINVALID_NAME-J_S2PC0 ()Ljava/lang/String;
 	public final fun getNOT_POSITIVE-J_S2PC0 ()Ljava/lang/String;
 }
 
@@ -312,11 +316,13 @@ public final class com/davils/kollect/core/export/ExporterBuilder {
 	public final fun getEntropy ()Lcom/davils/konfetti/core/bus/Entropy;
 	public final fun getInterval-UwyO8pc ()J
 	public final fun getLimits ()Lcom/davils/kollect/core/limit/ExportLimits;
+	public final fun getLogging ()Lcom/davils/kollect/core/log/MetricLogging;
 	public final fun getObserver ()Lcom/davils/kollect/core/export/ExportObserver;
 	public final fun getTemporality ()Lcom/davils/kollect/core/snapshot/Temporality;
 	public final fun setEntropy (Lcom/davils/konfetti/core/bus/Entropy;)V
 	public final fun setInterval-LRDsOJo (J)V
 	public final fun setLimits (Lcom/davils/kollect/core/limit/ExportLimits;)V
+	public final fun setLogging (Lcom/davils/kollect/core/log/MetricLogging;)V
 	public final fun setObserver (Lcom/davils/kollect/core/export/ExportObserver;)V
 	public final fun setTemporality (Lcom/davils/kollect/core/snapshot/Temporality;)V
 }
@@ -324,6 +330,7 @@ public final class com/davils/kollect/core/export/ExporterBuilder {
 public final class com/davils/kollect/core/export/MetricExporter {
 	public final fun accounting ()Lcom/davils/kollect/core/export/ExportAccounting;
 	public final fun flush-VtjQ1oo (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getLoggingFailures ()J
 	public final fun shutdown-VtjQ1oo (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public fun toString ()Ljava/lang/String;
 }
@@ -345,6 +352,7 @@ public abstract interface class com/davils/kollect/core/export/Transport {
 
 public final class com/davils/kollect/core/exposition/Exposition {
 	public final fun getLimits ()Lcom/davils/kollect/core/limit/ExpositionLimits;
+	public final fun getLoggingFailures ()J
 	public final fun getRedaction ()Lcom/davils/kollect/core/exposition/LabelRedaction;
 	public fun toString ()Ljava/lang/String;
 	public final fun write (Lcom/davils/kollect/core/exposition/ExpositionFormat;[Lcom/davils/kollect/core/snapshot/MetricsSnapshot;)Lcom/davils/kollect/core/exposition/ExpositionResult;
@@ -352,8 +360,10 @@ public final class com/davils/kollect/core/exposition/Exposition {
 
 public final class com/davils/kollect/core/exposition/ExpositionBuilder {
 	public final fun getLimits ()Lcom/davils/kollect/core/limit/ExpositionLimits;
+	public final fun getLogging ()Lcom/davils/kollect/core/log/MetricLogging;
 	public final fun getRedaction ()Lcom/davils/kollect/core/exposition/LabelRedaction;
 	public final fun setLimits (Lcom/davils/kollect/core/limit/ExpositionLimits;)V
+	public final fun setLogging (Lcom/davils/kollect/core/log/MetricLogging;)V
 	public final fun setRedaction (Lcom/davils/kollect/core/exposition/LabelRedaction;)V
 }
 
@@ -492,13 +502,16 @@ public final class com/davils/kollect/core/health/HealthRegistriesKt {
 public final class com/davils/kollect/core/health/HealthRegistry {
 	public final fun evaluate (Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 	public final fun getLimits ()Lcom/davils/kollect/core/limit/HealthLimits;
+	public final fun getLoggingFailures ()J
 	public fun toString ()Ljava/lang/String;
 }
 
 public final class com/davils/kollect/core/health/HealthRegistryBuilder : com/davils/kollect/core/health/HealthGroupBuilder {
 	public final fun events (Lcom/davils/konfetti/core/EventBus;)V
 	public final fun getLimits ()Lcom/davils/kollect/core/limit/HealthLimits;
+	public final fun getLogging ()Lcom/davils/kollect/core/log/MetricLogging;
 	public final fun setLimits (Lcom/davils/kollect/core/limit/HealthLimits;)V
+	public final fun setLogging (Lcom/davils/kollect/core/log/MetricLogging;)V
 }
 
 public final class com/davils/kollect/core/health/HealthReport {
@@ -907,6 +920,47 @@ public final class com/davils/kollect/core/limit/RegistryLimitsBuilder : com/dav
 	public final fun setMaximumStates (I)V
 }
 
+public final class com/davils/kollect/core/log/FailureLogging : java/lang/Enum {
+	public static final field Full Lcom/davils/kollect/core/log/FailureLogging;
+	public static final field Type Lcom/davils/kollect/core/log/FailureLogging;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kollect/core/log/FailureLogging;
+	public static fun values ()[Lcom/davils/kollect/core/log/FailureLogging;
+}
+
+public final class com/davils/kollect/core/log/LoggingDslKt {
+	public static final fun metricLogging (Lkotlin/jvm/functions/Function1;)Lcom/davils/kollect/core/log/MetricLogging;
+}
+
+public final class com/davils/kollect/core/log/MetricLogging : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/kollect/core/log/MetricLogging$Companion;
+	public static final field MAXIMUM_SILENCED I
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAreSourcesLogged ()Z
+	public final fun getFailures ()Lcom/davils/kollect/core/log/FailureLogging;
+	public final fun getLogger ()Lcom/davils/kheck/api/Logger;
+	public final fun getSilenced ()Ljava/util/Set;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/kollect/core/log/MetricLogging$Companion {
+	public final fun getNone ()Lcom/davils/kollect/core/log/MetricLogging;
+}
+
+public final class com/davils/kollect/core/log/MetricLoggingBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getAreSourcesLogged ()Z
+	public final fun getFailures ()Lcom/davils/kollect/core/log/FailureLogging;
+	public final fun getLogger ()Lcom/davils/kheck/api/Logger;
+	public final fun setAreSourcesLogged (Z)V
+	public final fun setFailures (Lcom/davils/kollect/core/log/FailureLogging;)V
+	public final fun setLogger (Lcom/davils/kheck/api/Logger;)V
+	public final fun silence (Ljava/lang/String;)V
+	public final fun unsilence (Ljava/lang/String;)V
+}
+
 public abstract interface class com/davils/kollect/core/meter/Counter : com/davils/kollect/core/meter/Meter {
 	public static final field Companion Lcom/davils/kollect/core/meter/Counter$Companion;
 	public static final field MAXIMUM_INCREMENT J
@@ -1168,6 +1222,7 @@ public final class com/davils/kollect/core/otlp/OtlpEncodingKt {
 public final class com/davils/kollect/core/otlp/OtlpIngestion {
 	public final fun forget-Vt-zVBY (Ljava/lang/String;)Z
 	public final fun getLimits ()Lcom/davils/kollect/core/limit/IngestLimits;
+	public final fun getLoggingFailures ()J
 	public final fun getSourceCount ()I
 	public final fun ingest-xvjZZLQ (Ljava/lang/String;Ljava/lang/String;[B)Lcom/davils/kollect/core/otlp/Ingestion;
 	public final fun snapshot ()Lcom/davils/kollect/core/snapshot/MetricsSnapshot;
@@ -1179,7 +1234,9 @@ public final class com/davils/kollect/core/otlp/OtlpIngestionBuilder {
 	public final fun acceptFamily (Ljava/lang/String;Lcom/davils/kollect/core/meter/MeterKind;Lcom/davils/kollect/core/meter/MeasureUnit;[Ljava/lang/String;)V
 	public static synthetic fun acceptFamily$default (Lcom/davils/kollect/core/otlp/OtlpIngestionBuilder;Ljava/lang/String;Lcom/davils/kollect/core/meter/MeterKind;Lcom/davils/kollect/core/meter/MeasureUnit;[Ljava/lang/String;ILjava/lang/Object;)V
 	public final fun getLimits ()Lcom/davils/kollect/core/limit/IngestLimits;
+	public final fun getLogging ()Lcom/davils/kollect/core/log/MetricLogging;
 	public final fun setLimits (Lcom/davils/kollect/core/limit/IngestLimits;)V
+	public final fun setLogging (Lcom/davils/kollect/core/log/MetricLogging;)V
 }
 
 public final class com/davils/kollect/core/otlp/OtlpIngestionsKt {

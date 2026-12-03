@@ -17,6 +17,7 @@
 package com.davils.kollect.core.binder
 
 import com.davils.kollect.core.Family
+import com.davils.kollect.core.internal.log.BinderLog
 import com.davils.kollect.core.meter.Counter
 import com.davils.kollect.core.meter.UpDownCounter
 import kotlinx.coroutines.Job
@@ -33,6 +34,7 @@ public class JobMonitor internal constructor(
     public val name: String,
     private val active: UpDownCounter,
     private val ended: Family<Counter>,
+    private val log: BinderLog,
 ) {
     /**
      * Watches [job] until it ends.
@@ -60,5 +62,6 @@ public class JobMonitor internal constructor(
         val failed = "cancelled".takeIf { cause is CancellationException } ?: "failed"
         val outcome = "completed".takeIf { cause == null } ?: failed
         ended.with(name, outcome).increment()
+        log.jobEnded(name, outcome)
     }
 }

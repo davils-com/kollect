@@ -17,6 +17,7 @@
 package com.davils.kollect.core.exposition
 
 import com.davils.kollect.core.limit.ExpositionLimits
+import com.davils.kollect.core.log.MetricLogging
 import com.davils.kore.core.annotation.DavilsDsl
 
 /**
@@ -39,4 +40,16 @@ public class ExpositionBuilder internal constructor() {
      * @since 1.0.0
      */
     public var redaction: LabelRedaction = LabelRedaction.Sensitive
+
+    /**
+     * Where the exposition logs, built with [com.davils.kollect.core.log.metricLogging]: [MetricLogging.None] by
+     * default, which writes nothing.
+     *
+     * The exposition writes to the child `exposition` of the logger: one record per exposition with its format, its
+     * families, series and size, one per family it left out with the problem, and one per exposition it refused with
+     * the limit. Label values never reach the log.
+     *
+     * @since 1.2.0
+     */
+    public var logging: MetricLogging = MetricLogging.None
 }

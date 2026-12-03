@@ -30,10 +30,13 @@ import com.davils.kollect.core.internal.cell.Rejections
 import com.davils.kollect.core.internal.cell.StateCell
 import com.davils.kollect.core.internal.cell.TimerCell
 import com.davils.kollect.core.internal.cell.UpDownCell
-import com.davils.kollect.core.internal.event.RegistryEvents
+import com.davils.kollect.core.internal.log.BinderLog
+import com.davils.kollect.core.internal.log.LogWriter
+import com.davils.kollect.core.internal.log.RegistryLog
 import com.davils.kollect.core.internal.registry.Created
 import com.davils.kollect.core.internal.registry.RegistryContext
 import com.davils.kollect.core.internal.registry.RegistryCore
+import com.davils.kollect.core.internal.registry.RegistryListeners
 import com.davils.kollect.core.internal.registry.Request
 import com.davils.kollect.core.internal.registry.SeriesBudget
 import com.davils.kollect.core.internal.registry.Variant
@@ -68,7 +71,8 @@ import kotlin.time.TimeSource
  * unreadable instead of being shown with values the registry cannot vouch for.
  *
  * The registry counts what it rejects in its own families: `kollect.measurements.rejected`,
- * `kollect.declarations.refused`, `kollect.registry.families` and `kollect.registry.series`.
+ * `kollect.declarations.refused`, `kollect.registry.families` and `kollect.registry.series`, and with a logger set in
+ * [MeterRegistryBuilder.logging] also `kollect.logging.failures`.
  *
  * A registry holds nothing global, starts no thread and is safe to use from many threads.
  *
@@ -87,18 +91,31 @@ public class MeterRegistry internal constructor(
     public val limits: RegistryLimits = builder.limits
 
     private val rejections: Rejections = Rejections()
+    private val events = builder.events
+    private val log: RegistryLog = RegistryLog(LogWriter(builder.logging))
     private val context: RegistryContext = RegistryContext(
         clock = clock,
         timeSource = timeSource,
         limits = limits,
         rejections = rejections,
         budget = SeriesBudget(limits.maximumSeries),
-        listener = builder.listener,
+        listener = RegistryListeners.of(listOfNotNull(events, log.takeIf { log.writer.isActive })),
     )
     private val core: RegistryCore = RegistryCore(context, builder.filters.toList())
     private val noopTimer: NoopTimer = NoopTimer(timeSource)
 
+    internal val binders: BinderLog = BinderLog(log.writer)
+
+    /**
+     * The calls of the logger of [MeterRegistryBuilder.logging] that threw, by the registry and the binders bound to
+     * it; such a call never disturbs the registry.
+     *
+     * @since 1.2.0
+     */
+    public val loggingFailures: Long get() = log.writer.failureCount
+
     init {
+        log.created(limits)
         declareOwnFamilies()
     }
 
@@ -350,7 +367,12 @@ public class MeterRegistry internal constructor(
      * @return the snapshot.
      * @since 1.0.0
      */
-    public fun snapshot(): MetricsSnapshot = core.collect()
+    public fun snapshot(): MetricsSnapshot {
+        val snapshot = core.collect()
+        log.snapshot(snapshot, context.budget.count)
+        events?.let { publishing -> log.eventsRejected(publishing.rejected) }
+        return snapshot
+    }
 
     /**
      * Closes the registry: it drops every family and refuses every later declaration with [Refusal.Closed]. Meters
@@ -360,6 +382,7 @@ public class MeterRegistry internal constructor(
      */
     public fun close() {
         core.close()
+        log.closed()
     }
 
     /**
@@ -425,6 +448,10 @@ public class MeterRegistry internal constructor(
         }) { observe(context.budget.count.toDouble()) }
         observedCounter("kollect.events.rejected", {
             description = "The events the registry could not publish."
-        }) { observe((context.listener as? RegistryEvents)?.run { rejected.toDouble() } ?: 0.0) }
+        }) { observe(events?.run { rejected.toDouble() } ?: 0.0) }
+        if (!log.writer.isActive) return
+        observedCounter("kollect.logging.failures", {
+            description = "The calls of the logger of the registry and its binders that threw."
+        }) { observe(log.writer.failureCount.toDouble()) }
     }
 }

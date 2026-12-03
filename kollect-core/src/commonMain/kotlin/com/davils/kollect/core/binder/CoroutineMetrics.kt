@@ -22,10 +22,14 @@ import com.davils.kollect.core.Registration
 import com.davils.kollect.core.declare.FamilyBuilder
 import com.davils.kollect.core.declare.HistogramBuilder
 import com.davils.kollect.core.internal.binder.DispatcherMeters
+import com.davils.kollect.core.internal.log.DISPATCHER_BINDER
+import com.davils.kollect.core.internal.log.JOBS_BINDER
 import com.davils.kollect.core.orThrow
 import kotlinx.coroutines.CoroutineDispatcher
 
 private const val PREFIX: String = "coroutine.dispatcher"
+private const val DISPATCHER_FAMILIES: Int = 7
+private const val MONITOR_FAMILIES: Int = 2
 private val KEYED: FamilyBuilder.() -> Unit = { labelKeys("dispatcher") }
 private val KEYED_TIMER: HistogramBuilder.() -> Unit = { labelKeys("dispatcher") }
 
@@ -52,7 +56,14 @@ public fun CoroutineDispatcher.metered(registry: MeterRegistry, name: String): M
         wait = registry.timer(name = "$PREFIX.wait", configure = KEYED_TIMER).seriesOf(name),
         duration = registry.timer(name = "$PREFIX.duration", configure = KEYED_TIMER).seriesOf(name),
     )
-    return MeteredDispatcher(this, meters, registry.timeSource)
+    registry.binders.bound(DISPATCHER_BINDER, families = DISPATCHER_FAMILIES)
+    return MeteredDispatcher(
+        delegate = this,
+        meters = meters,
+        timeSource = registry.timeSource,
+        name = name,
+        log = registry.binders,
+    )
 }
 
 /**
@@ -69,7 +80,8 @@ public fun MeterRegistry.jobMonitor(name: String): JobMonitor {
     val activeFamily = upDownCounter("coroutine.jobs.active") { labelKeys("monitor") }.orThrow()
     val ended = counter("coroutine.jobs.ended") { labelKeys("monitor", "outcome") }.orThrow()
     val active = activeFamily.with(name)
-    return JobMonitor(name, active, ended)
+    binders.bound(JOBS_BINDER, families = MONITOR_FAMILIES)
+    return JobMonitor(name = name, active = active, ended = ended, log = binders)
 }
 
 private fun <M> Registration<Family<M>>.seriesOf(name: String): M = orThrow().with(name)

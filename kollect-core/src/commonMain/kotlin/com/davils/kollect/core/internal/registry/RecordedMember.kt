@@ -48,7 +48,7 @@ internal class RecordedMember(
 
     private fun stalled(): Collected {
         val entry = Unreadable(descriptor.name, Unreadability.Stalled)
-        context.listener.unreadable(entry)
+        context.listener.unreadable(entry, cause = null)
         return Collected(emptyList(), entry)
     }
 

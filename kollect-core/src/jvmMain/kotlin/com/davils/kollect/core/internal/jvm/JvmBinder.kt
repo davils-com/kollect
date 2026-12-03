@@ -50,7 +50,8 @@ internal class JvmBinder(private val registry: MeterRegistry, private val readin
         }
         val family = registration.orThrow()
         return readings.subscribeToCollections { collector, action, milliseconds ->
-            isolated { family.with(collector, action).record(milliseconds.milliseconds) }
+            val recorded = isolated { family.with(collector, action).record(milliseconds.milliseconds) }
+            recorded.onFailure(registry.binders::collectionFailed)
         }
     }
 

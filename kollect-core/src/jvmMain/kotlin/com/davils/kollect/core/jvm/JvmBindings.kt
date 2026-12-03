@@ -21,6 +21,7 @@ import com.davils.kollect.core.ObservedFamily
 import com.davils.kollect.core.Registration
 import com.davils.kollect.core.internal.jvm.JvmBinder
 import com.davils.kollect.core.internal.jvm.PlatformReadings
+import com.davils.kollect.core.internal.log.JVM_BINDER
 
 /**
  * Reports the JVM this process runs on in this registry: memory pools, garbage collection pauses, threads, classes,
@@ -39,5 +40,9 @@ public fun MeterRegistry.bindJvmMetrics(groups: Set<JvmMetricGroup> = JvmMetricG
     val binder = JvmBinder(this, PlatformReadings)
     val registrations: List<Registration<ObservedFamily>> = groups.flatMap(binder::observed)
     val unsubscribe = binder.collections(groups)
-    return JvmMetrics(registrations, unsubscribe)
+    binders.bound(JVM_BINDER, registrations.size)
+    return JvmMetrics(registrations) {
+        unsubscribe()
+        binders.closed(JVM_BINDER)
+    }
 }

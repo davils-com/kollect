@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## 1.2.0 - 2026-12-03
 
+### Added
+
+- **Logging to a kheck logger.** The registry, the exporter, the OTLP ingestion, the health registry and the
+  exposition take a `logging` setting, built with `metricLogging { }` in the new package `com.davils.kollect.core.log`,
+  and write what happens to them as structured records to the children `registry`, `binders`, `export`, `ingest`,
+  `health` and `exposition` of its logger: declarations, refusals, overflows, unreadable families, rejected
+  measurements per snapshot, exports, retries, drops, shutdowns, ingested and refused requests, changes of health,
+  failing indicators and refused families, among others. The binders and the metered tracer write to the logger of
+  their registry. `kollect-core` depends on `com.davils:kheck-api` alone.
+- **Logging stays off the hot paths.** Nothing is logged per measurement, series or point; one record per snapshot,
+  request, exposition or export cycle carries the counts. A disabled level costs one level check and allocates
+  nothing, and the registry writes its records only after it releases its locks.
+- **Safe defaults.** Messages are constant sentences; label values are never logged, ingestion sources only with
+  `areSourcesLogged`, and the messages of failures only with `FailureLogging.Full`. `silence(prefix)` keeps the records
+  about families out of the log, and the prefix `kheck.logging` is silenced by default, so a registry that carries the
+  telemetry of kheck never logs about it.
+- **`loggingFailures`** on `MeterRegistry`, `MetricExporter`, `OtlpIngestion`, `HealthRegistry` and `Exposition`
+  counts the calls of the logger that threw, which never disturb a metric; a registry with a logger also reports them
+  in its own family `kollect.logging.failures`.
+- **`MetricViolationCodes.INVALID_NAME`** for a silenced prefix that is not a valid metric name.
+
+### Changed
+
+- **Built with Kore 2.6.0, konfetti 1.2.0 and kheck-api 2.0.0**, the newest released ones.
+
 ### Fixed
 
 - **A callback that throws a `CancellationException` is contained like any other failure.** Filters, observed

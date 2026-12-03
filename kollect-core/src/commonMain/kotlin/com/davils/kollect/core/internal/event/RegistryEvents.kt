@@ -39,7 +39,9 @@ internal class RegistryEvents(bus: EventBus) : RegistryListener {
 
     override fun overflowed(name: MetricName) = outbox.add(RegistryEvent.FamilyOverflowed(name))
 
-    override fun unreadable(entry: Unreadable) = outbox.add(RegistryEvent.FamilyUnreadable(entry.name, entry.reason))
+    override fun unreadable(entry: Unreadable, cause: Throwable?) = outbox.add(
+        RegistryEvent.FamilyUnreadable(entry.name, entry.reason),
+    )
 
     override fun rejected(rejection: Rejection, count: Long) =
         outbox.add(RegistryEvent.MeasurementsRejected(rejection, count))

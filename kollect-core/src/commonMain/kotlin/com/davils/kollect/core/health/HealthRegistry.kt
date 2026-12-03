@@ -20,7 +20,10 @@ import com.davils.kollect.core.MeterRegistry
 import com.davils.kollect.core.internal.event.HealthEvents
 import com.davils.kollect.core.internal.health.Evaluation
 import com.davils.kollect.core.internal.health.GroupNode
+import com.davils.kollect.core.internal.log.HealthLog
+import com.davils.kollect.core.internal.log.LogWriter
 import com.davils.kollect.core.limit.HealthLimits
+import com.davils.kollect.core.log.MetricLogging
 import com.davils.kollect.core.snapshot.MetricsSnapshot
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.Semaphore
@@ -49,8 +52,17 @@ public class HealthRegistry internal constructor(
     public val limits: HealthLimits,
     private val root: GroupNode,
     private val events: HealthEvents?,
+    logging: MetricLogging,
 ) {
+    internal val log: HealthLog = HealthLog(LogWriter(logging))
     private val mutex: Mutex = Mutex()
+
+    /**
+     * The calls of the logger of [HealthRegistryBuilder.logging] that threw; such a call never disturbs an evaluation.
+     *
+     * @since 1.2.0
+     */
+    public val loggingFailures: Long get() = log.writer.failureCount
 
     /**
      * Evaluates every member.
@@ -75,10 +87,16 @@ public class HealthRegistry internal constructor(
 
     private suspend fun evaluated(): HealthReport {
         val now = clock.now()
-        val evaluation = Evaluation(now, snapshotAt(now), Semaphore(limits.maximumConcurrentChecks))
+        val evaluation = Evaluation(
+            now = now,
+            snapshot = snapshotAt(now),
+            checks = Semaphore(limits.maximumConcurrentChecks),
+            log = log,
+        )
         val result = root.evaluate(evaluation, prefix = "")
         val report = HealthReport(result.health.status, now, result.reports.drop(1))
         events?.evaluated(report)
+        log.evaluated(report)
         return report
     }
 }

@@ -17,14 +17,19 @@
 package com.davils.kollect.core.otlp
 
 import com.davils.kollect.core.Payload
+import com.davils.kollect.core.internal.log.IngestLog
+import com.davils.kollect.core.internal.log.IngestRequest
+import com.davils.kollect.core.internal.log.LogWriter
 import com.davils.kollect.core.internal.otlp.FamilyRule
 import com.davils.kollect.core.internal.otlp.IngestCounts
 import com.davils.kollect.core.internal.otlp.IngestStore
 import com.davils.kollect.core.internal.otlp.OtlpFields
 import com.davils.kollect.core.internal.otlp.OtlpReader
 import com.davils.kollect.core.internal.otlp.Oversized
+import com.davils.kollect.core.internal.wire.Malformed
 import com.davils.kollect.core.internal.wire.ProtoWriter
 import com.davils.kollect.core.limit.IngestLimits
+import com.davils.kollect.core.log.MetricLogging
 import com.davils.kollect.core.snapshot.MetricsSnapshot
 import com.davils.kore.core.failure.isolated
 import kotlin.time.Clock
@@ -54,7 +59,9 @@ public class OtlpIngestion internal constructor(
     public val limits: IngestLimits,
     rules: List<FamilyRule>,
     anyPrefix: String?,
+    logging: MetricLogging,
 ) {
+    private val log: IngestLog = IngestLog(LogWriter(logging))
     private val store: IngestStore = IngestStore(limits, rules, anyPrefix)
 
     /**
@@ -63,6 +70,17 @@ public class OtlpIngestion internal constructor(
      * @since 1.0.0
      */
     public val sourceCount: Int get() = store.sourceCount
+
+    /**
+     * The calls of the logger of [OtlpIngestionBuilder.logging] that threw; such a call never disturbs an ingestion.
+     *
+     * @since 1.2.0
+     */
+    public val loggingFailures: Long get() = log.writer.failureCount
+
+    init {
+        log.created(rules.size, anyPrefix)
+    }
 
     /**
      * Ingests one request of [source].
@@ -76,12 +94,14 @@ public class OtlpIngestion internal constructor(
     public fun ingest(source: Source, contentType: String, body: ByteArray): Ingestion {
         val counts = IngestCounts()
         val verdict = refusalOf(contentType, body) ?: decodedAndMerged(source, body, counts)
-        return Ingestion(
+        val ingestion = Ingestion(
             verdict = verdict,
             response = responseOf(counts),
             accepted = counts.accepted,
             rejected = counts.rejections(),
         )
+        logged(source = source, bytes = body.size, ingestion = ingestion, malformation = counts.malformation)
+        return ingestion
     }
 
     /**
@@ -91,7 +111,11 @@ public class OtlpIngestion internal constructor(
      * @return the snapshot.
      * @since 1.0.0
      */
-    public fun snapshot(): MetricsSnapshot = store.snapshot(clock.now())
+    public fun snapshot(): MetricsSnapshot {
+        val snapshot = store.snapshot(clock.now())
+        log.expired(store.takeExpired())
+        return snapshot
+    }
 
     /**
      * Drops every series of [source], such as after its access was revoked.
@@ -100,7 +124,11 @@ public class OtlpIngestion internal constructor(
      * @return true if the ingestion held series of it.
      * @since 1.0.0
      */
-    public fun forget(source: Source): Boolean = store.forget(source.id)
+    public fun forget(source: Source): Boolean {
+        val isForgotten = store.forget(source.id)
+        if (isForgotten) log.forgot(source)
+        return isForgotten
+    }
 
     /**
      * Shows the ingestion, such as `OtlpIngestion(12 sources)`.
@@ -118,14 +146,30 @@ public class OtlpIngestion internal constructor(
 
     private fun decodedAndMerged(source: Source, body: ByteArray, counts: IngestCounts): IngestVerdict {
         val decoded = isolated { OtlpReader(limits).read(body) }
-        val resources = decoded.getOrNull() ?: return verdictOf(decoded.exceptionOrNull())
+        val resources = decoded.getOrNull() ?: return verdictOf(decoded.exceptionOrNull(), counts)
         val refusal = store.merge(source = source.id, resources = resources, now = clock.now(), counts = counts)
         return refusal ?: IngestVerdict.Accepted.takeIf { counts.rejectedTotal == 0L }
             ?: IngestVerdict.PartiallyAccepted
     }
 
-    private fun verdictOf(failure: Throwable?): IngestVerdict =
-        IngestVerdict.TooLarge.takeIf { failure is Oversized } ?: IngestVerdict.Malformed
+    private fun verdictOf(failure: Throwable?, counts: IngestCounts): IngestVerdict {
+        counts.malformation = (failure as? Malformed)?.reason
+        return IngestVerdict.TooLarge.takeIf { failure is Oversized } ?: IngestVerdict.Malformed
+    }
+
+    private fun logged(source: Source, bytes: Int, ingestion: Ingestion, malformation: String?) {
+        log.expired(store.takeExpired())
+        if (!log.writer.isActive) return
+        val request = IngestRequest(
+            source = source,
+            verdict = ingestion.verdict,
+            bytes = bytes,
+            accepted = ingestion.accepted,
+            rejected = ingestion.rejected,
+            reason = malformation,
+        )
+        log.ingested(request)
+    }
 
     private fun responseOf(counts: IngestCounts): Payload {
         val writer = ProtoWriter()

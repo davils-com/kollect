@@ -17,6 +17,7 @@
 package com.davils.kollect.core.binder
 
 import com.davils.kollect.core.internal.binder.DispatcherMeters
+import com.davils.kollect.core.internal.log.BinderLog
 import com.davils.kollect.core.meter.time
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Runnable
@@ -37,6 +38,8 @@ public class MeteredDispatcher internal constructor(
     private val delegate: CoroutineDispatcher,
     private val meters: DispatcherMeters,
     private val timeSource: TimeSource,
+    private val name: String,
+    private val log: BinderLog,
 ) : CoroutineDispatcher() {
     /**
      * Asks the delegate whether [context] needs a dispatch.
@@ -92,5 +95,6 @@ public class MeteredDispatcher internal constructor(
         if (isDispatched) return
         meters.queued.decrement()
         meters.refused.increment()
+        log.refused(name)
     }
 }

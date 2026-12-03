@@ -18,6 +18,7 @@ package com.davils.kollect.core.export
 
 import com.davils.kollect.core.internal.export.SecureEntropy
 import com.davils.kollect.core.limit.ExportLimits
+import com.davils.kollect.core.log.MetricLogging
 import com.davils.kollect.core.snapshot.Temporality
 import com.davils.konfetti.core.bus.Entropy
 import com.davils.kore.core.annotation.DavilsDsl
@@ -66,4 +67,16 @@ public class ExporterBuilder internal constructor() {
      * @since 1.0.0
      */
     public var observer: ExportObserver = ExportObserver.None
+
+    /**
+     * Where the exporter logs, built with [com.davils.kollect.core.log.metricLogging]: [MetricLogging.None] by default,
+     * which writes nothing.
+     *
+     * The exporter writes to the child `export` of the logger: its start and its shutdown, every encoded snapshot,
+     * delivery, retry and drop, a failing transport, observer or entropy, a flush that timed out and, when it is built,
+     * an entropy that is not the secure default. Records about a request are written once per request, never per point.
+     *
+     * @since 1.2.0
+     */
+    public var logging: MetricLogging = MetricLogging.None
 }

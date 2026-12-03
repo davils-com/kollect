@@ -18,9 +18,12 @@ package com.davils.kollect.core.internal.health
 
 import com.davils.kollect.core.internal.event.HealthEvents
 import com.davils.kollect.core.limit.HealthLimits
+import com.davils.kollect.core.log.MetricLogging
 
 internal class BuildState(var limits: HealthLimits, var hasMeters: Boolean) {
     var events: HealthEvents? = null
+
+    var logging: MetricLogging = MetricLogging.None
 
     var members: Int = 0
         private set

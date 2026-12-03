@@ -17,7 +17,10 @@
 package com.davils.kollect.core.exposition
 
 import com.davils.kollect.core.internal.exposition.ExpositionWriter
+import com.davils.kollect.core.internal.log.ExpositionLog
+import com.davils.kollect.core.internal.log.LogWriter
 import com.davils.kollect.core.limit.ExpositionLimits
+import com.davils.kollect.core.log.MetricLogging
 import com.davils.kollect.core.snapshot.MetricsSnapshot
 
 /**
@@ -40,7 +43,17 @@ import com.davils.kollect.core.snapshot.MetricsSnapshot
 public class Exposition internal constructor(
     public val limits: ExpositionLimits,
     public val redaction: LabelRedaction,
+    logging: MetricLogging,
 ) {
+    private val log: ExpositionLog = ExpositionLog(LogWriter(logging))
+
+    /**
+     * The calls of the logger of [ExpositionBuilder.logging] that threw; such a call never disturbs an exposition.
+     *
+     * @since 1.2.0
+     */
+    public val loggingFailures: Long get() = log.writer.failureCount
+
     /**
      * Writes [snapshots] in [format].
      *
@@ -50,8 +63,11 @@ public class Exposition internal constructor(
      * @return the payload and its report, or a refusal if a limit would be exceeded.
      * @since 1.0.0
      */
-    public fun write(format: ExpositionFormat, vararg snapshots: MetricsSnapshot): ExpositionResult =
-        ExpositionWriter(format, limits, redaction).write(snapshots.asList())
+    public fun write(format: ExpositionFormat, vararg snapshots: MetricsSnapshot): ExpositionResult {
+        val result = ExpositionWriter(format, limits, redaction).write(snapshots.asList())
+        log.wrote(format, result)
+        return result
+    }
 
     /**
      * Shows the exposition, such as `Exposition(ExpositionLimits(…))`.

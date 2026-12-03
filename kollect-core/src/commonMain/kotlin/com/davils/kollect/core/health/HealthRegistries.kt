@@ -40,5 +40,14 @@ public fun healthRegistry(
     val state = BuildState(HealthLimits.Default, hasMeters = meters != null)
     val builder = HealthRegistryBuilder(state).apply(configure)
     val root = GroupNode(name = "", impact = Impact.Critical, members = builder.members.toList())
-    return HealthRegistry(clock = clock, meters = meters, limits = state.limits, root = root, events = state.events)
+    val registry = HealthRegistry(
+        clock = clock,
+        meters = meters,
+        limits = state.limits,
+        root = root,
+        events = state.events,
+        logging = state.logging,
+    )
+    registry.log.built(state.members)
+    return registry
 }

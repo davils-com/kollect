@@ -50,13 +50,14 @@ internal class ObservedCore(
         val sink = ObservedSink(descriptor.kind, descriptor.labelKeys.size, context)
         val outcome = isolated { callback(sink) }
         sink.isOpen = false
-        if (outcome.isFailure) return failed()
+        val failure = outcome.exceptionOrNull()
+        if (failure != null) return failed(failure)
         return Collected(listOf(snapshotOf(sink, now)), unreadable = null)
     }
 
-    private fun failed(): Collected {
+    private fun failed(cause: Throwable): Collected {
         val entry = Unreadable(descriptor.name, Unreadability.CallbackFailed)
-        context.listener.unreadable(entry)
+        context.listener.unreadable(entry, cause)
         return Collected(emptyList(), entry)
     }
 

@@ -18,6 +18,8 @@ package com.davils.kollect.core.binder
 
 import com.davils.kollect.core.ObservedFamily
 import com.davils.kollect.core.Registration
+import com.davils.kollect.core.internal.log.BUS_BINDER
+import com.davils.kollect.core.internal.log.BinderLog
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.collection.immutableList
 
@@ -32,7 +34,10 @@ import com.davils.kore.core.collection.immutableList
  * @since 1.0.0
  */
 @OptIn(DavilsInternal::class)
-public class BusMetrics internal constructor(registrations: List<Registration<ObservedFamily>>) : AutoCloseable {
+public class BusMetrics internal constructor(
+    registrations: List<Registration<ObservedFamily>>,
+    private val log: BinderLog,
+) : AutoCloseable {
     /**
      * The registration of every family; a family whose name another family took is refused.
      *
@@ -47,6 +52,7 @@ public class BusMetrics internal constructor(registrations: List<Registration<Ob
      */
     override fun close() {
         registrations.forEach { registration -> registration.family.close() }
+        log.closed(BUS_BINDER)
     }
 
     /**

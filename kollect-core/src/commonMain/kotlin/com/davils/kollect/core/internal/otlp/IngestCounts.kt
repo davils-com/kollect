@@ -21,6 +21,8 @@ import com.davils.kollect.core.otlp.IngestRejection
 internal class IngestCounts {
     var accepted: Long = 0L
         private set
+
+    var malformation: String? = null
     private val rejected: LongArray = LongArray(IngestRejection.entries.size)
 
     val rejectedTotal: Long get() = rejected.sum()

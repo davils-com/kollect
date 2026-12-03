@@ -14,10 +14,12 @@
  * limitations under the License.
  */
 
+@SuppressWarnings({"module", "requires-automatic", "requires-transitive-automatic"})
 module com.davils.kollect.core {
     requires transitive kotlin.stdlib;
     requires transitive com.davils.kore.core;
     requires transitive com.davils.konfetti.core;
+    requires transitive com.davils.kheck.api;
     requires transitive kotlinx.coroutines.core;
     requires java.management;
     requires jdk.management;
@@ -33,6 +35,7 @@ module com.davils.kollect.core {
     exports com.davils.kollect.core.health.rule;
     exports com.davils.kollect.core.jvm;
     exports com.davils.kollect.core.limit;
+    exports com.davils.kollect.core.log;
     exports com.davils.kollect.core.meter;
     exports com.davils.kollect.core.name;
     exports com.davils.kollect.core.otlp;

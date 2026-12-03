@@ -30,11 +30,17 @@ import kotlin.time.Duration.Companion.seconds
 private const val MAXIMUM_DOUBLINGS: Int = 30
 private const val DOUBLING: Double = 2.0
 
-internal class Backoff(private val maximum: Duration, private val entropy: Entropy) {
+internal class Backoff(
+    private val maximum: Duration,
+    private val entropy: Entropy,
+    private val onFailure: (Throwable) -> Unit = {},
+) {
     fun delayOf(attempt: Int): Duration {
         val doublings = (attempt - 1).coerceIn(minimumValue = 0, maximumValue = MAXIMUM_DOUBLINGS)
         val ceiling = grownDelay(initial = 1.seconds, multiplier = DOUBLING, step = doublings, maximum = maximum)
-        val fraction = isolated { entropy.nextFraction() }.getOrDefault(1.0)
+        val drawn = isolated { entropy.nextFraction() }
+        drawn.onFailure(onFailure)
+        val fraction = drawn.getOrDefault(1.0)
         return fullJitter(delay = ceiling, fraction = fraction)
     }
 }

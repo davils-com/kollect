@@ -17,6 +17,7 @@
 package com.davils.kollect.core.internal.trace
 
 import com.davils.kollect.core.Family
+import com.davils.kollect.core.internal.log.BinderLog
 import com.davils.kollect.core.meter.Timer
 import com.davils.kollect.core.trace.Span
 import com.davils.kollect.core.trace.SpanKind
@@ -28,9 +29,17 @@ internal class MeteredTracer(
     private val delegate: Tracer,
     private val family: Family<Timer>,
     private val timeSource: TimeSource,
+    private val log: BinderLog,
 ) : Tracer {
     override fun start(operation: String, kind: SpanKind): Span {
-        val span = isolated { delegate.start(operation, kind) }.getOrNull() ?: NoopSpan
-        return MeteredSpan(delegate = span, operation = operation, family = family, started = timeSource.markNow())
+        val started = isolated { delegate.start(operation, kind) }
+        started.onFailure { cause -> log.tracerFailed(delegate, operation, cause) }
+        return MeteredSpan(
+            delegate = started.getOrNull() ?: NoopSpan,
+            operation = operation,
+            family = family,
+            started = timeSource.markNow(),
+            log = log,
+        )
     }
 }

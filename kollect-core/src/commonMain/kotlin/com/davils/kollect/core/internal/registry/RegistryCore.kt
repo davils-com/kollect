@@ -40,7 +40,7 @@ private const val MINIMUM_TOMBSTONES: Int = 64
 internal class RegistryCore(val context: RegistryContext, filters: List<MeterFilter>) {
     private val guard: Guard = guard()
     private val checker: Checker = Checker(context.limits)
-    private val chain: FilterChain = FilterChain(filters)
+    private val chain: FilterChain = FilterChain(filters, context.listener)
     private var members: OrderedMap<MetricName, Member> = OrderedMap()
     private var claims: OrderedMap<String, Descriptor> = OrderedMap()
     private var tombstones: Int = 0

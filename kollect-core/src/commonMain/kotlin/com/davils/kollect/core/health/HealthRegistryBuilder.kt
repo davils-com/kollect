@@ -19,6 +19,7 @@ package com.davils.kollect.core.health
 import com.davils.kollect.core.internal.event.HealthEvents
 import com.davils.kollect.core.internal.health.BuildState
 import com.davils.kollect.core.limit.HealthLimits
+import com.davils.kollect.core.log.MetricLogging
 import com.davils.konfetti.core.EventBus
 import com.davils.kore.core.annotation.DavilsDsl
 
@@ -39,6 +40,22 @@ public class HealthRegistryBuilder internal constructor(state: BuildState) : Hea
         set(value) {
             require(state.members == 0) { "The limits of a health registry are set before its members" }
             state.limits = value
+        }
+
+    /**
+     * Where the health registry logs, built with [com.davils.kollect.core.log.metricLogging]: [MetricLogging.None] by
+     * default, which writes nothing.
+     *
+     * The registry writes to the child `health` of the logger: when it is built, every evaluation, every member that is
+     * not up with its reasons, every change of a status, at Info towards up, Warn towards degraded and Error towards
+     * down, and every indicator that failed or did not answer in time.
+     *
+     * @since 1.2.0
+     */
+    public var logging: MetricLogging
+        get() = state.logging
+        set(value) {
+            state.logging = value
         }
 
     /**

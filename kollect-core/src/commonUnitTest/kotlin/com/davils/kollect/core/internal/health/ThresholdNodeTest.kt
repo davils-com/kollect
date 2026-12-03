@@ -21,6 +21,9 @@ import com.davils.kollect.core.health.ReasonCode
 import com.davils.kollect.core.health.rule.Direction
 import com.davils.kollect.core.health.rule.Statistic
 import com.davils.kollect.core.health.rule.Undetermined
+import com.davils.kollect.core.internal.log.HealthLog
+import com.davils.kollect.core.internal.log.LogWriter
+import com.davils.kollect.core.log.MetricLogging
 import com.davils.kollect.core.meter.Descriptor
 import com.davils.kollect.core.meter.MeasureUnit
 import com.davils.kollect.core.meter.MeterKind
@@ -64,7 +67,12 @@ private fun evaluationOf(point: Point): Evaluation {
         states = listOf("on"),
     )
     val family = FamilySnapshot(descriptor, Temporality.Cumulative, listOf(point))
-    return Evaluation(now, MetricsSnapshot(now, listOf(family)), Semaphore(1))
+    return Evaluation(
+        now = now,
+        snapshot = MetricsSnapshot(now, listOf(family)),
+        checks = Semaphore(1),
+        log = HealthLog(LogWriter(MetricLogging.None)),
+    )
 }
 
 private suspend fun HealthNode.reasonsFor(point: Point): List<ReasonCode> {
