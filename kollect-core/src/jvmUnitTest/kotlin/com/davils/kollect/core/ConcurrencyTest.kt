@@ -16,6 +16,9 @@
 
 package com.davils.kollect.core
 
+import com.davils.kollect.core.fixture.RecordingLogger
+import com.davils.kollect.core.fixture.counts
+import com.davils.kollect.core.fixture.loggingTo
 import com.davils.kollect.core.internal.cell.HistogramCell
 import com.davils.kollect.core.limit.registryLimits
 import com.davils.kollect.core.meter.ExplicitBounds
@@ -123,5 +126,19 @@ class ConcurrencyTest : FunSpec({
         val points = registry.snapshot().pointsNamed(REQUESTS)
         points.size shouldBe SERIES
         points.sumOf { point -> (point as SumPoint).value } shouldBe (THREADS * SERIES).toDouble()
+    }
+
+    test("concurrent snapshots report every rejected measurement exactly once") {
+        val logger = RecordingLogger()
+        val registry = meterRegistry { logging = loggingTo(logger) }
+        val counter = registry.counter(REQUESTS).orThrow().meter
+        val readers = List(THREADS) { thread { repeat(SERIES) { registry.snapshot() } } }
+        repeat(RECORDS) { counter.add(-1L) }
+        readers.forEach(Thread::join)
+        registry.snapshot()
+        val reported = logger.of("The registry rejected measurements").sumOf { record ->
+            record.counts("kollect.rejections").getValue("Negative")
+        }
+        reported shouldBe RECORDS.toLong()
     }
 })

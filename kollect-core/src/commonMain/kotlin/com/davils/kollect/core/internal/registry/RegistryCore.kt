@@ -240,7 +240,7 @@ internal class RegistryCore(val context: RegistryContext, filters: List<MeterFil
 
     private fun swapReported(rejection: Rejection, count: Long): Long {
         val delta = count - reported[rejection.ordinal]
-        reported[rejection.ordinal] = count
+        if (delta > 0L) reported[rejection.ordinal] = count
         return delta
     }
 

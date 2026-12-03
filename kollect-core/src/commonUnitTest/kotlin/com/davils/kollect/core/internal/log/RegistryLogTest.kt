@@ -26,6 +26,7 @@ import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.shouldBe
 
 private const val EXTRA: Int = 3
+private const val COUNT: String = "kollect.count"
 private const val FIRST_TOTAL: Long = 2L
 private const val SECOND_TOTAL: Long = 5L
 private const val EVENTS_REJECTED: String = "The registry could not publish events"
@@ -40,7 +41,7 @@ class RegistryLogTest : FunSpec({
         logger.of("A family was removed").size shouldBe MAXIMUM_PENDING
         val lost = logger.single("The registry left out log records it could not keep")
         lost.level shouldBe LogLevel.Warn
-        lost.number("kollect.count") shouldBe EXTRA.toLong()
+        lost.number(COUNT) shouldBe EXTRA.toLong()
         log.flush()
         logger.records.size shouldBe MAXIMUM_PENDING + 1
     }
@@ -51,8 +52,18 @@ class RegistryLogTest : FunSpec({
         log.eventsRejected(FIRST_TOTAL)
         log.eventsRejected(FIRST_TOTAL)
         log.eventsRejected(SECOND_TOTAL)
-        logger.of(EVENTS_REJECTED).map { record -> record.number("kollect.count") } shouldContainExactly
+        logger.of(EVENTS_REJECTED).map { record -> record.number(COUNT) } shouldContainExactly
             listOf(FIRST_TOTAL, SECOND_TOTAL - FIRST_TOTAL)
         logger.of(EVENTS_REJECTED).forEach { record -> record.level shouldBe LogLevel.Warn }
+    }
+
+    test("a stale total from a concurrent snapshot never moves the baseline back") {
+        val logger = RecordingLogger()
+        val log = RegistryLog(LogWriter(loggingTo(logger)))
+        log.eventsRejected(SECOND_TOTAL)
+        log.eventsRejected(FIRST_TOTAL)
+        log.eventsRejected(SECOND_TOTAL)
+        logger.of(EVENTS_REJECTED).map { record -> record.number(COUNT) } shouldContainExactly
+            listOf(SECOND_TOTAL)
     }
 })

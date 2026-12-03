@@ -103,7 +103,7 @@ internal class RegistryLog(val writer: LogWriter) : RegistryListener {
     }
 
     fun eventsRejected(total: Long) {
-        val delta = guard.locked { (total - reportedEvents).also { reportedEvents = total } }
+        val delta = guard.locked { (total - reportedEvents).also { grown -> if (grown > 0L) reportedEvents = total } }
         if (delta <= 0L) return
         writer.write(registry, LogLevel.Warn) {
             field(name = COUNT_KEY, value = delta)

@@ -42,6 +42,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **A binding of the JVM metrics can be closed twice.** The second `close()` of `JvmMetrics` removed the listener of
   garbage collections again and threw a `ListenerNotFoundException`; `JvmMetrics` and `BusMetrics` now ignore a
   second call.
+- **Concurrent snapshots report every rejected measurement once.** Two snapshots that read the counts of rejected
+  measurements at the same time could move the reported baseline back, so a later snapshot published the same
+  rejections again in `MeasurementsRejected` events; the baseline now only grows.
 
 ## 1.1.2 - 2026-12-01
 
