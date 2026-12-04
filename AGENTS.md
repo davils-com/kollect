@@ -11,7 +11,7 @@ infrastructure, with security and correctness first.
 
 | Module | Artifact | Purpose |
 |---|---|---|
-| `kollect-core` | `com.davils:kollect-core` | The library: registry, meters, filters, snapshots, Prometheus and OpenMetrics exposition, OTLP encoding and ingestion, the export pipeline, health, tracing, events, logging and the binders |
+| `kollect-core` | `com.davils:kollect-core` | The library: registry, meters, filters, snapshots, Prometheus and OpenMetrics exposition, OTLP encoding and ingestion, the export pipeline, health, service level objectives, tracing, events, logging and the binders |
 | `build-logic` | - | One convention plugin per concern, composed by `kollect.kotlin-library` for the module and `kollect.root` for the root project; they hold nothing but `plugins { }` and `kreate { }` |
 
 `kollect-core` builds on `com.davils:kore-core`, `com.davils:konfetti-core`, `com.davils:kheck-api` and

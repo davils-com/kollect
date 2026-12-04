@@ -8,7 +8,7 @@ under the [Apache License 2.0](LICENSE).
 
 | Module | Artifact | What it holds |
 |---|---|---|
-| `kollect-core` | `com.davils:kollect-core` | The registry and its meters, filters, snapshots, Prometheus and OpenMetrics exposition, OTLP encoding and ingestion, the export pipeline, health, tracing, events on konfetti topics, logging to kheck and the binders for konfetti, coroutines and the JVM |
+| `kollect-core` | `com.davils:kollect-core` | The registry and its meters, filters, snapshots, Prometheus and OpenMetrics exposition, OTLP encoding and ingestion, the export pipeline, health, service level objectives, tracing, events on konfetti topics, logging to kheck and the binders for konfetti, coroutines and the JVM |
 
 kollect is a Kotlin Multiplatform library for `jvm` and `wasmJs`, written for Kotlin 2.4 or newer. On the JVM it
 requires JDK 25; `kollect-core` is the named Java module `com.davils.kollect.core`. On Wasm it is tested under Node.js.
@@ -94,6 +94,34 @@ val exporter = metricExporter(
     },
 )
 ```
+
+## Service level objectives
+
+The package `com.davils.kollect.core.slo` computes what an SLO needs from counts the application collects: error
+budgets, the multi-window, multi-burn-rate alerts of the Google SRE workbook and quantiles of histograms. It reads no
+clock; the application decides which window a sample covers.
+
+```kotlin
+val availability = objective { target = 0.999 }
+val latency = objective {
+    target = 0.99
+    threshold = 300.milliseconds
+}
+
+val budget = ErrorBudget(availability, RatioSample(good = 99_950, total = 100_000))
+budget.remaining  // 0.5
+
+val burn = BurnRate(availability)  // BurnWindow.FAST (1h/5m above 14.4) and BurnWindow.SLOW (6h/30m above 6)
+val check = burn.check(
+    mapOf(1.hours to lastHour, 5.minutes to lastFiveMinutes, 6.hours to lastSixHours, 30.minutes to lastHalfHour),
+)
+val shouldPage = check.isFiring || check.undetermined.isNotEmpty()
+
+val p99 = point.quantile(latency.target, ExplicitBounds.SECONDS)  // null when it cannot be determined
+```
+
+`RatioSample.since(earlier)` turns two cumulative readings of counters into the sample of the window between them. A
+burn rate checks at most eight windows, and a quantile is determined for points of at most 64 buckets.
 
 ## Logging
 
