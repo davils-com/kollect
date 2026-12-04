@@ -5,6 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.3.0 - 2026-12-04
+
+### Added
+
+- **Service level objectives** in the new package `com.davils.kollect.core.slo`, pure computation that reads no clock:
+  the caller hands in the samples of the windows it chose.
+  - `objective { target = 0.999 }` builds an `Objective.Availability`, and with a `threshold` an `Objective.Latency`
+    whose target is the percentile. Targets lie within 0.9 and 0.99999; the allowed error ratio is `1 - target`,
+    rounded to twelve decimal places so that 0.999 allows exactly 0.001.
+  - `RatioSample(good, total)` counts good events among all events; `since(earlier)` turns two cumulative samples
+    into the sample of the window between them and refuses a reset of the counters.
+  - `ErrorBudget(objective, sample)` tells how many bad events the objective allows, how much of the budget is
+    consumed and remains, and whether it is exhausted.
+  - `BurnRate` measures how fast a budget burns and checks the multi-window, multi-burn-rate alerts of the Google SRE
+    workbook: `check(samples)` fires a `BurnWindow` when both its long and its short span exceed its threshold and
+    reports the windows it cannot decide. It checks `BurnWindow.FAST` (1 h and 5 min above 14.4) and
+    `BurnWindow.SLOW` (6 h and 30 min above 6) by default and at most eight windows.
+  - `HistogramPoint.quantile(q, bounds)` estimates a quantile by linear interpolation within the bucket that holds the
+    rank, narrowed to the minimum and maximum of the point. It returns null when the quantile cannot be determined,
+    such as for a point without values, with inconsistent counts, with more than 64 buckets or with its rank in the
+    `+Inf` bucket and no maximum.
+- **`MetricViolationCodes.OUT_OF_RANGE`** for a target of an objective outside its range.
+
 ## 1.2.1 - 2026-12-03
 
 ### Changed

@@ -46,4 +46,11 @@ public object MetricViolationCodes {
      * @since 1.2.0
      */
     public val INVALID_NAME: ViolationCode = ViolationCode("kollect.metric.invalid-name")
+
+    /**
+     * A value lies outside the range it must lie in, such as the target of a service level objective.
+     *
+     * @since 1.3.0
+     */
+    public val OUT_OF_RANGE: ViolationCode = ViolationCode("kollect.metric.out-of-range")
 }

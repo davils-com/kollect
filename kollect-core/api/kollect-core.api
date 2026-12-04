@@ -56,6 +56,7 @@ public final class com/davils/kollect/core/MetricViolationCodes {
 	public final fun getABOVE_HARD_LIMIT-J_S2PC0 ()Ljava/lang/String;
 	public final fun getINVALID_NAME-J_S2PC0 ()Ljava/lang/String;
 	public final fun getNOT_POSITIVE-J_S2PC0 ()Ljava/lang/String;
+	public final fun getOUT_OF_RANGE-J_S2PC0 ()Ljava/lang/String;
 }
 
 public final class com/davils/kollect/core/ObservedFamily : java/lang/AutoCloseable {
@@ -1282,6 +1283,121 @@ public final class com/davils/kollect/core/otlp/Source : java/lang/Comparable {
 public final class com/davils/kollect/core/otlp/Source$Companion {
 	public final fun of-pMcF_bc (Ljava/lang/String;)Ljava/lang/String;
 	public final fun ofOrNull-t4gXDtg (Ljava/lang/String;)Ljava/lang/String;
+}
+
+public final class com/davils/kollect/core/slo/BurnCheck {
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getFiring ()Ljava/util/List;
+	public final fun getUndetermined ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun isFiring ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kollect/core/slo/BurnRate {
+	public fun <init> (Lcom/davils/kollect/core/slo/Objective;Ljava/util/List;)V
+	public synthetic fun <init> (Lcom/davils/kollect/core/slo/Objective;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun check (Ljava/util/Map;)Lcom/davils/kollect/core/slo/BurnCheck;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun exceeds (Lcom/davils/kollect/core/slo/RatioSample;D)Ljava/lang/Boolean;
+	public final fun getObjective ()Lcom/davils/kollect/core/slo/Objective;
+	public final fun getWindows ()Ljava/util/List;
+	public fun hashCode ()I
+	public final fun of (Lcom/davils/kollect/core/slo/RatioSample;)Ljava/lang/Double;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kollect/core/slo/BurnWindow {
+	public static final field Companion Lcom/davils/kollect/core/slo/BurnWindow$Companion;
+	public static final field MAXIMUM_WINDOWS I
+	public synthetic fun <init> (JJDLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getLong-UwyO8pc ()J
+	public final fun getShort-UwyO8pc ()J
+	public final fun getThreshold ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kollect/core/slo/BurnWindow$Companion {
+	public final fun getDEFAULTS ()Ljava/util/List;
+	public final fun getFAST ()Lcom/davils/kollect/core/slo/BurnWindow;
+	public final fun getSLOW ()Lcom/davils/kollect/core/slo/BurnWindow;
+}
+
+public final class com/davils/kollect/core/slo/ErrorBudget {
+	public fun <init> (Lcom/davils/kollect/core/slo/Objective;Lcom/davils/kollect/core/slo/RatioSample;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAllowedErrorRatio ()D
+	public final fun getAllowedErrors ()D
+	public final fun getConsumed ()D
+	public final fun getObjective ()Lcom/davils/kollect/core/slo/Objective;
+	public final fun getRemaining ()D
+	public final fun getSample ()Lcom/davils/kollect/core/slo/RatioSample;
+	public fun hashCode ()I
+	public final fun isExhausted ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/davils/kollect/core/slo/Objective : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/kollect/core/slo/Objective$Companion;
+	public static final field MAXIMUM_TARGET D
+	public static final field MINIMUM_TARGET D
+	public abstract fun getAllowedErrorRatio ()D
+	public abstract fun getTarget ()D
+}
+
+public final class com/davils/kollect/core/slo/Objective$Availability : com/davils/kollect/core/slo/Objective {
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getAllowedErrorRatio ()D
+	public fun getTarget ()D
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/kollect/core/slo/Objective$Companion {
+	public static final field MAXIMUM_TARGET D
+	public static final field MINIMUM_TARGET D
+}
+
+public final class com/davils/kollect/core/slo/Objective$Latency : com/davils/kollect/core/slo/Objective {
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getAllowedErrorRatio ()D
+	public fun getTarget ()D
+	public final fun getThreshold-UwyO8pc ()J
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/kollect/core/slo/ObjectiveBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getTarget ()D
+	public final fun getThreshold-FghU774 ()Lkotlin/time/Duration;
+	public final fun setTarget (D)V
+	public final fun setThreshold-BwNAW2A (Lkotlin/time/Duration;)V
+}
+
+public final class com/davils/kollect/core/slo/ObjectiveDslKt {
+	public static final fun objective (Lkotlin/jvm/functions/Function1;)Lcom/davils/kollect/core/slo/Objective;
+}
+
+public final class com/davils/kollect/core/slo/QuantilesKt {
+	public static final field MAXIMUM_QUANTILE_BUCKETS I
+	public static final fun quantile (Lcom/davils/kollect/core/snapshot/HistogramPoint;DLcom/davils/kollect/core/meter/ExplicitBounds;)Ljava/lang/Double;
+}
+
+public final class com/davils/kollect/core/slo/RatioSample {
+	public fun <init> (JJ)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBad ()J
+	public final fun getErrorRatio ()Ljava/lang/Double;
+	public final fun getGood ()J
+	public final fun getTotal ()J
+	public fun hashCode ()I
+	public final fun since (Lcom/davils/kollect/core/slo/RatioSample;)Lcom/davils/kollect/core/slo/RatioSample;
+	public fun toString ()Ljava/lang/String;
 }
 
 public final class com/davils/kollect/core/snapshot/FamilySnapshot {

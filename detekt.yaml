@@ -107,6 +107,12 @@ libraries:
       - '**/export/ExporterBuilder.kt'
       - '**/health/ProbeResponse.kt'
       - '**/health/rule/Statistic.kt'
+      - '**/slo/BurnCheck.kt'
+      - '**/slo/BurnRate.kt'
+      - '**/slo/BurnWindow.kt'
+      - '**/slo/ErrorBudget.kt'
+      - '**/slo/Objective.kt'
+      - '**/slo/RatioSample.kt'
   # The compiler rejects an explicit Unit return type as redundant under warnings as errors.
   LibraryCodeMustSpecifyReturnType:
     active: true
@@ -166,6 +172,12 @@ style:
       - '**/export/ExporterBuilder.kt'
       - '**/health/ProbeResponse.kt'
       - '**/health/rule/Statistic.kt'
+      - '**/slo/BurnCheck.kt'
+      - '**/slo/BurnRate.kt'
+      - '**/slo/BurnWindow.kt'
+      - '**/slo/ErrorBudget.kt'
+      - '**/slo/Objective.kt'
+      - '**/slo/RatioSample.kt'
   # The compiler rejects an explicit Unit return type as redundant under warnings as errors.
   OptionalUnit:
     active: false

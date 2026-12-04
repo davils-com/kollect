@@ -561,6 +561,46 @@ sealed interface com.davils.kollect.core.health.rule/Statistic { // com.davils.k
     }
 }
 
+sealed interface com.davils.kollect.core.slo/Objective : com.davils.kore.core.validation/Validatable { // com.davils.kollect.core.slo/Objective|null[0]
+    abstract val allowedErrorRatio // com.davils.kollect.core.slo/Objective.allowedErrorRatio|{}allowedErrorRatio[0]
+        abstract fun <get-allowedErrorRatio>(): kotlin/Double // com.davils.kollect.core.slo/Objective.allowedErrorRatio.<get-allowedErrorRatio>|<get-allowedErrorRatio>(){}[0]
+    abstract val target // com.davils.kollect.core.slo/Objective.target|{}target[0]
+        abstract fun <get-target>(): kotlin/Double // com.davils.kollect.core.slo/Objective.target.<get-target>|<get-target>(){}[0]
+
+    final class Availability : com.davils.kollect.core.slo/Objective { // com.davils.kollect.core.slo/Objective.Availability|null[0]
+        final val allowedErrorRatio // com.davils.kollect.core.slo/Objective.Availability.allowedErrorRatio|{}allowedErrorRatio[0]
+            final fun <get-allowedErrorRatio>(): kotlin/Double // com.davils.kollect.core.slo/Objective.Availability.allowedErrorRatio.<get-allowedErrorRatio>|<get-allowedErrorRatio>(){}[0]
+        final val target // com.davils.kollect.core.slo/Objective.Availability.target|{}target[0]
+            final fun <get-target>(): kotlin/Double // com.davils.kollect.core.slo/Objective.Availability.target.<get-target>|<get-target>(){}[0]
+
+        final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.kollect.core.slo/Objective.Availability.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kollect.core.slo/Objective.Availability.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.davils.kollect.core.slo/Objective.Availability.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.davils.kollect.core.slo/Objective.Availability.toString|toString(){}[0]
+    }
+
+    final class Latency : com.davils.kollect.core.slo/Objective { // com.davils.kollect.core.slo/Objective.Latency|null[0]
+        final val allowedErrorRatio // com.davils.kollect.core.slo/Objective.Latency.allowedErrorRatio|{}allowedErrorRatio[0]
+            final fun <get-allowedErrorRatio>(): kotlin/Double // com.davils.kollect.core.slo/Objective.Latency.allowedErrorRatio.<get-allowedErrorRatio>|<get-allowedErrorRatio>(){}[0]
+        final val target // com.davils.kollect.core.slo/Objective.Latency.target|{}target[0]
+            final fun <get-target>(): kotlin/Double // com.davils.kollect.core.slo/Objective.Latency.target.<get-target>|<get-target>(){}[0]
+        final val threshold // com.davils.kollect.core.slo/Objective.Latency.threshold|{}threshold[0]
+            final fun <get-threshold>(): kotlin.time/Duration // com.davils.kollect.core.slo/Objective.Latency.threshold.<get-threshold>|<get-threshold>(){}[0]
+
+        final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.kollect.core.slo/Objective.Latency.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+        final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kollect.core.slo/Objective.Latency.equals|equals(kotlin.Any?){}[0]
+        final fun hashCode(): kotlin/Int // com.davils.kollect.core.slo/Objective.Latency.hashCode|hashCode(){}[0]
+        final fun toString(): kotlin/String // com.davils.kollect.core.slo/Objective.Latency.toString|toString(){}[0]
+    }
+
+    final object Companion { // com.davils.kollect.core.slo/Objective.Companion|null[0]
+        final const val MAXIMUM_TARGET // com.davils.kollect.core.slo/Objective.Companion.MAXIMUM_TARGET|{}MAXIMUM_TARGET[0]
+            final fun <get-MAXIMUM_TARGET>(): kotlin/Double // com.davils.kollect.core.slo/Objective.Companion.MAXIMUM_TARGET.<get-MAXIMUM_TARGET>|<get-MAXIMUM_TARGET>(){}[0]
+        final const val MINIMUM_TARGET // com.davils.kollect.core.slo/Objective.Companion.MINIMUM_TARGET|{}MINIMUM_TARGET[0]
+            final fun <get-MINIMUM_TARGET>(): kotlin/Double // com.davils.kollect.core.slo/Objective.Companion.MINIMUM_TARGET.<get-MINIMUM_TARGET>|<get-MINIMUM_TARGET>(){}[0]
+    }
+}
+
 sealed interface com.davils.kollect.core.snapshot/Point { // com.davils.kollect.core.snapshot/Point|null[0]
     abstract val labels // com.davils.kollect.core.snapshot/Point.labels|{}labels[0]
         abstract fun <get-labels>(): com.davils.kollect.core.name/Labels // com.davils.kollect.core.snapshot/Point.labels.<get-labels>|<get-labels>(){}[0]
@@ -1431,6 +1471,112 @@ final class com.davils.kollect.core.otlp/ResourceBuilder { // com.davils.kollect
     final fun attribute(kotlin/String, kotlin/String) // com.davils.kollect.core.otlp/ResourceBuilder.attribute|attribute(kotlin.String;kotlin.String){}[0]
 }
 
+final class com.davils.kollect.core.slo/BurnCheck { // com.davils.kollect.core.slo/BurnCheck|null[0]
+    final val firing // com.davils.kollect.core.slo/BurnCheck.firing|{}firing[0]
+        final fun <get-firing>(): kotlin.collections/List<com.davils.kollect.core.slo/BurnWindow> // com.davils.kollect.core.slo/BurnCheck.firing.<get-firing>|<get-firing>(){}[0]
+    final val isFiring // com.davils.kollect.core.slo/BurnCheck.isFiring|{}isFiring[0]
+        final fun <get-isFiring>(): kotlin/Boolean // com.davils.kollect.core.slo/BurnCheck.isFiring.<get-isFiring>|<get-isFiring>(){}[0]
+    final val undetermined // com.davils.kollect.core.slo/BurnCheck.undetermined|{}undetermined[0]
+        final fun <get-undetermined>(): kotlin.collections/List<com.davils.kollect.core.slo/BurnWindow> // com.davils.kollect.core.slo/BurnCheck.undetermined.<get-undetermined>|<get-undetermined>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kollect.core.slo/BurnCheck.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kollect.core.slo/BurnCheck.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kollect.core.slo/BurnCheck.toString|toString(){}[0]
+}
+
+final class com.davils.kollect.core.slo/BurnRate { // com.davils.kollect.core.slo/BurnRate|null[0]
+    constructor <init>(com.davils.kollect.core.slo/Objective, kotlin.collections/List<com.davils.kollect.core.slo/BurnWindow> = ...) // com.davils.kollect.core.slo/BurnRate.<init>|<init>(com.davils.kollect.core.slo.Objective;kotlin.collections.List<com.davils.kollect.core.slo.BurnWindow>){}[0]
+
+    final val objective // com.davils.kollect.core.slo/BurnRate.objective|{}objective[0]
+        final fun <get-objective>(): com.davils.kollect.core.slo/Objective // com.davils.kollect.core.slo/BurnRate.objective.<get-objective>|<get-objective>(){}[0]
+    final val windows // com.davils.kollect.core.slo/BurnRate.windows|{}windows[0]
+        final fun <get-windows>(): kotlin.collections/List<com.davils.kollect.core.slo/BurnWindow> // com.davils.kollect.core.slo/BurnRate.windows.<get-windows>|<get-windows>(){}[0]
+
+    final fun check(kotlin.collections/Map<kotlin.time/Duration, com.davils.kollect.core.slo/RatioSample>): com.davils.kollect.core.slo/BurnCheck // com.davils.kollect.core.slo/BurnRate.check|check(kotlin.collections.Map<kotlin.time.Duration,com.davils.kollect.core.slo.RatioSample>){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kollect.core.slo/BurnRate.equals|equals(kotlin.Any?){}[0]
+    final fun exceeds(com.davils.kollect.core.slo/RatioSample, kotlin/Double): kotlin/Boolean? // com.davils.kollect.core.slo/BurnRate.exceeds|exceeds(com.davils.kollect.core.slo.RatioSample;kotlin.Double){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kollect.core.slo/BurnRate.hashCode|hashCode(){}[0]
+    final fun of(com.davils.kollect.core.slo/RatioSample): kotlin/Double? // com.davils.kollect.core.slo/BurnRate.of|of(com.davils.kollect.core.slo.RatioSample){}[0]
+    final fun toString(): kotlin/String // com.davils.kollect.core.slo/BurnRate.toString|toString(){}[0]
+}
+
+final class com.davils.kollect.core.slo/BurnWindow { // com.davils.kollect.core.slo/BurnWindow|null[0]
+    constructor <init>(kotlin.time/Duration, kotlin.time/Duration, kotlin/Double) // com.davils.kollect.core.slo/BurnWindow.<init>|<init>(kotlin.time.Duration;kotlin.time.Duration;kotlin.Double){}[0]
+
+    final val long // com.davils.kollect.core.slo/BurnWindow.long|{}long[0]
+        final fun <get-long>(): kotlin.time/Duration // com.davils.kollect.core.slo/BurnWindow.long.<get-long>|<get-long>(){}[0]
+    final val short // com.davils.kollect.core.slo/BurnWindow.short|{}short[0]
+        final fun <get-short>(): kotlin.time/Duration // com.davils.kollect.core.slo/BurnWindow.short.<get-short>|<get-short>(){}[0]
+    final val threshold // com.davils.kollect.core.slo/BurnWindow.threshold|{}threshold[0]
+        final fun <get-threshold>(): kotlin/Double // com.davils.kollect.core.slo/BurnWindow.threshold.<get-threshold>|<get-threshold>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kollect.core.slo/BurnWindow.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kollect.core.slo/BurnWindow.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kollect.core.slo/BurnWindow.toString|toString(){}[0]
+
+    final object Companion { // com.davils.kollect.core.slo/BurnWindow.Companion|null[0]
+        final const val MAXIMUM_WINDOWS // com.davils.kollect.core.slo/BurnWindow.Companion.MAXIMUM_WINDOWS|{}MAXIMUM_WINDOWS[0]
+            final fun <get-MAXIMUM_WINDOWS>(): kotlin/Int // com.davils.kollect.core.slo/BurnWindow.Companion.MAXIMUM_WINDOWS.<get-MAXIMUM_WINDOWS>|<get-MAXIMUM_WINDOWS>(){}[0]
+
+        final val DEFAULTS // com.davils.kollect.core.slo/BurnWindow.Companion.DEFAULTS|{}DEFAULTS[0]
+            final fun <get-DEFAULTS>(): kotlin.collections/List<com.davils.kollect.core.slo/BurnWindow> // com.davils.kollect.core.slo/BurnWindow.Companion.DEFAULTS.<get-DEFAULTS>|<get-DEFAULTS>(){}[0]
+        final val FAST // com.davils.kollect.core.slo/BurnWindow.Companion.FAST|{}FAST[0]
+            final fun <get-FAST>(): com.davils.kollect.core.slo/BurnWindow // com.davils.kollect.core.slo/BurnWindow.Companion.FAST.<get-FAST>|<get-FAST>(){}[0]
+        final val SLOW // com.davils.kollect.core.slo/BurnWindow.Companion.SLOW|{}SLOW[0]
+            final fun <get-SLOW>(): com.davils.kollect.core.slo/BurnWindow // com.davils.kollect.core.slo/BurnWindow.Companion.SLOW.<get-SLOW>|<get-SLOW>(){}[0]
+    }
+}
+
+final class com.davils.kollect.core.slo/ErrorBudget { // com.davils.kollect.core.slo/ErrorBudget|null[0]
+    constructor <init>(com.davils.kollect.core.slo/Objective, com.davils.kollect.core.slo/RatioSample) // com.davils.kollect.core.slo/ErrorBudget.<init>|<init>(com.davils.kollect.core.slo.Objective;com.davils.kollect.core.slo.RatioSample){}[0]
+
+    final val allowedErrorRatio // com.davils.kollect.core.slo/ErrorBudget.allowedErrorRatio|{}allowedErrorRatio[0]
+        final fun <get-allowedErrorRatio>(): kotlin/Double // com.davils.kollect.core.slo/ErrorBudget.allowedErrorRatio.<get-allowedErrorRatio>|<get-allowedErrorRatio>(){}[0]
+    final val allowedErrors // com.davils.kollect.core.slo/ErrorBudget.allowedErrors|{}allowedErrors[0]
+        final fun <get-allowedErrors>(): kotlin/Double // com.davils.kollect.core.slo/ErrorBudget.allowedErrors.<get-allowedErrors>|<get-allowedErrors>(){}[0]
+    final val consumed // com.davils.kollect.core.slo/ErrorBudget.consumed|{}consumed[0]
+        final fun <get-consumed>(): kotlin/Double // com.davils.kollect.core.slo/ErrorBudget.consumed.<get-consumed>|<get-consumed>(){}[0]
+    final val isExhausted // com.davils.kollect.core.slo/ErrorBudget.isExhausted|{}isExhausted[0]
+        final fun <get-isExhausted>(): kotlin/Boolean // com.davils.kollect.core.slo/ErrorBudget.isExhausted.<get-isExhausted>|<get-isExhausted>(){}[0]
+    final val objective // com.davils.kollect.core.slo/ErrorBudget.objective|{}objective[0]
+        final fun <get-objective>(): com.davils.kollect.core.slo/Objective // com.davils.kollect.core.slo/ErrorBudget.objective.<get-objective>|<get-objective>(){}[0]
+    final val remaining // com.davils.kollect.core.slo/ErrorBudget.remaining|{}remaining[0]
+        final fun <get-remaining>(): kotlin/Double // com.davils.kollect.core.slo/ErrorBudget.remaining.<get-remaining>|<get-remaining>(){}[0]
+    final val sample // com.davils.kollect.core.slo/ErrorBudget.sample|{}sample[0]
+        final fun <get-sample>(): com.davils.kollect.core.slo/RatioSample // com.davils.kollect.core.slo/ErrorBudget.sample.<get-sample>|<get-sample>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kollect.core.slo/ErrorBudget.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kollect.core.slo/ErrorBudget.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kollect.core.slo/ErrorBudget.toString|toString(){}[0]
+}
+
+final class com.davils.kollect.core.slo/ObjectiveBuilder : com.davils.kore.core.dsl/ValidatingBuilder<com.davils.kollect.core.slo/Objective> { // com.davils.kollect.core.slo/ObjectiveBuilder|null[0]
+    final var target // com.davils.kollect.core.slo/ObjectiveBuilder.target|{}target[0]
+        final fun <get-target>(): kotlin/Double // com.davils.kollect.core.slo/ObjectiveBuilder.target.<get-target>|<get-target>(){}[0]
+        final fun <set-target>(kotlin/Double) // com.davils.kollect.core.slo/ObjectiveBuilder.target.<set-target>|<set-target>(kotlin.Double){}[0]
+    final var threshold // com.davils.kollect.core.slo/ObjectiveBuilder.threshold|{}threshold[0]
+        final fun <get-threshold>(): kotlin.time/Duration? // com.davils.kollect.core.slo/ObjectiveBuilder.threshold.<get-threshold>|<get-threshold>(){}[0]
+        final fun <set-threshold>(kotlin.time/Duration?) // com.davils.kollect.core.slo/ObjectiveBuilder.threshold.<set-threshold>|<set-threshold>(kotlin.time.Duration?){}[0]
+}
+
+final class com.davils.kollect.core.slo/RatioSample { // com.davils.kollect.core.slo/RatioSample|null[0]
+    constructor <init>(kotlin/Long, kotlin/Long) // com.davils.kollect.core.slo/RatioSample.<init>|<init>(kotlin.Long;kotlin.Long){}[0]
+
+    final val bad // com.davils.kollect.core.slo/RatioSample.bad|{}bad[0]
+        final fun <get-bad>(): kotlin/Long // com.davils.kollect.core.slo/RatioSample.bad.<get-bad>|<get-bad>(){}[0]
+    final val errorRatio // com.davils.kollect.core.slo/RatioSample.errorRatio|{}errorRatio[0]
+        final fun <get-errorRatio>(): kotlin/Double? // com.davils.kollect.core.slo/RatioSample.errorRatio.<get-errorRatio>|<get-errorRatio>(){}[0]
+    final val good // com.davils.kollect.core.slo/RatioSample.good|{}good[0]
+        final fun <get-good>(): kotlin/Long // com.davils.kollect.core.slo/RatioSample.good.<get-good>|<get-good>(){}[0]
+    final val total // com.davils.kollect.core.slo/RatioSample.total|{}total[0]
+        final fun <get-total>(): kotlin/Long // com.davils.kollect.core.slo/RatioSample.total.<get-total>|<get-total>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kollect.core.slo/RatioSample.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kollect.core.slo/RatioSample.hashCode|hashCode(){}[0]
+    final fun since(com.davils.kollect.core.slo/RatioSample): com.davils.kollect.core.slo/RatioSample? // com.davils.kollect.core.slo/RatioSample.since|since(com.davils.kollect.core.slo.RatioSample){}[0]
+    final fun toString(): kotlin/String // com.davils.kollect.core.slo/RatioSample.toString|toString(){}[0]
+}
+
 final class com.davils.kollect.core.snapshot/FamilySnapshot { // com.davils.kollect.core.snapshot/FamilySnapshot|null[0]
     final val descriptor // com.davils.kollect.core.snapshot/FamilySnapshot.descriptor|{}descriptor[0]
         final fun <get-descriptor>(): com.davils.kollect.core.meter/Descriptor // com.davils.kollect.core.snapshot/FamilySnapshot.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
@@ -1696,8 +1842,14 @@ final object com.davils.kollect.core/MetricViolationCodes { // com.davils.kollec
         final fun <get-INVALID_NAME>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.kollect.core/MetricViolationCodes.INVALID_NAME.<get-INVALID_NAME>|<get-INVALID_NAME>(){}[0]
     final val NOT_POSITIVE // com.davils.kollect.core/MetricViolationCodes.NOT_POSITIVE|{}NOT_POSITIVE[0]
         final fun <get-NOT_POSITIVE>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.kollect.core/MetricViolationCodes.NOT_POSITIVE.<get-NOT_POSITIVE>|<get-NOT_POSITIVE>(){}[0]
+    final val OUT_OF_RANGE // com.davils.kollect.core/MetricViolationCodes.OUT_OF_RANGE|{}OUT_OF_RANGE[0]
+        final fun <get-OUT_OF_RANGE>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.kollect.core/MetricViolationCodes.OUT_OF_RANGE.<get-OUT_OF_RANGE>|<get-OUT_OF_RANGE>(){}[0]
 }
 
+final const val com.davils.kollect.core.slo/MAXIMUM_QUANTILE_BUCKETS // com.davils.kollect.core.slo/MAXIMUM_QUANTILE_BUCKETS|{}MAXIMUM_QUANTILE_BUCKETS[0]
+    final fun <get-MAXIMUM_QUANTILE_BUCKETS>(): kotlin/Int // com.davils.kollect.core.slo/MAXIMUM_QUANTILE_BUCKETS.<get-MAXIMUM_QUANTILE_BUCKETS>|<get-MAXIMUM_QUANTILE_BUCKETS>(){}[0]
+
+final fun (com.davils.kollect.core.snapshot/HistogramPoint).com.davils.kollect.core.slo/quantile(kotlin/Double, com.davils.kollect.core.meter/ExplicitBounds): kotlin/Double? // com.davils.kollect.core.slo/quantile|quantile@com.davils.kollect.core.snapshot.HistogramPoint(kotlin.Double;com.davils.kollect.core.meter.ExplicitBounds){}[0]
 final fun (com.davils.kollect.core.trace/Tracer).com.davils.kollect.core.trace/metered(com.davils.kollect.core/MeterRegistry, com.davils.kollect.core.meter/ExplicitBounds = ...): com.davils.kollect.core.trace/Tracer // com.davils.kollect.core.trace/metered|metered@com.davils.kollect.core.trace.Tracer(com.davils.kollect.core.MeterRegistry;com.davils.kollect.core.meter.ExplicitBounds){}[0]
 final fun (com.davils.kollect.core/MeterRegistry).com.davils.kollect.core.binder/bindBusMetrics(com.davils.konfetti.core/EventBus): com.davils.kollect.core.binder/BusMetrics // com.davils.kollect.core.binder/bindBusMetrics|bindBusMetrics@com.davils.kollect.core.MeterRegistry(com.davils.konfetti.core.EventBus){}[0]
 final fun (com.davils.kollect.core/MeterRegistry).com.davils.kollect.core.binder/jobMonitor(kotlin/String): com.davils.kollect.core.binder/JobMonitor // com.davils.kollect.core.binder/jobMonitor|jobMonitor@com.davils.kollect.core.MeterRegistry(kotlin.String){}[0]
@@ -1716,6 +1868,7 @@ final fun com.davils.kollect.core.log/metricLogging(kotlin/Function1<com.davils.
 final fun com.davils.kollect.core.otlp/encodeOtlp(com.davils.kollect.core.snapshot/MetricsSnapshot, com.davils.kollect.core.otlp/Resource, com.davils.kollect.core.limit/ExportLimits = ...): com.davils.kollect.core.otlp/OtlpBatch // com.davils.kollect.core.otlp/encodeOtlp|encodeOtlp(com.davils.kollect.core.snapshot.MetricsSnapshot;com.davils.kollect.core.otlp.Resource;com.davils.kollect.core.limit.ExportLimits){}[0]
 final fun com.davils.kollect.core.otlp/otlpIngestion(kotlin.time/Clock = ..., kotlin/Function1<com.davils.kollect.core.otlp/OtlpIngestionBuilder, kotlin/Unit>): com.davils.kollect.core.otlp/OtlpIngestion // com.davils.kollect.core.otlp/otlpIngestion|otlpIngestion(kotlin.time.Clock;kotlin.Function1<com.davils.kollect.core.otlp.OtlpIngestionBuilder,kotlin.Unit>){}[0]
 final fun com.davils.kollect.core.otlp/resource(kotlin/String, kotlin/Function1<com.davils.kollect.core.otlp/ResourceBuilder, kotlin/Unit> = ...): com.davils.kollect.core.otlp/Resource // com.davils.kollect.core.otlp/resource|resource(kotlin.String;kotlin.Function1<com.davils.kollect.core.otlp.ResourceBuilder,kotlin.Unit>){}[0]
+final fun com.davils.kollect.core.slo/objective(kotlin/Function1<com.davils.kollect.core.slo/ObjectiveBuilder, kotlin/Unit>): com.davils.kollect.core.slo/Objective // com.davils.kollect.core.slo/objective|objective(kotlin.Function1<com.davils.kollect.core.slo.ObjectiveBuilder,kotlin.Unit>){}[0]
 final fun com.davils.kollect.core/meterRegistry(kotlin.time/Clock = ..., kotlin.time/TimeSource.WithComparableMarks = ..., kotlin/Function1<com.davils.kollect.core/MeterRegistryBuilder, kotlin/Unit> = ...): com.davils.kollect.core/MeterRegistry // com.davils.kollect.core/meterRegistry|meterRegistry(kotlin.time.Clock;kotlin.time.TimeSource.WithComparableMarks;kotlin.Function1<com.davils.kollect.core.MeterRegistryBuilder,kotlin.Unit>){}[0]
 final inline fun <#A: kotlin/Any?> (com.davils.kollect.core.meter/Timer).com.davils.kollect.core.meter/time(kotlin/Function0<#A>): #A // com.davils.kollect.core.meter/time|time@com.davils.kollect.core.meter.Timer(kotlin.Function0<0:0>){0§<kotlin.Any?>}[0]
 final inline fun <#A: kotlin/Any?> (com.davils.kollect.core.trace/Tracer).com.davils.kollect.core.trace/traced(kotlin/String, com.davils.kollect.core.trace/SpanKind = ..., kotlin/Function1<com.davils.kollect.core.trace/Span, #A>): #A // com.davils.kollect.core.trace/traced|traced@com.davils.kollect.core.trace.Tracer(kotlin.String;com.davils.kollect.core.trace.SpanKind;kotlin.Function1<com.davils.kollect.core.trace.Span,0:0>){0§<kotlin.Any?>}[0]
