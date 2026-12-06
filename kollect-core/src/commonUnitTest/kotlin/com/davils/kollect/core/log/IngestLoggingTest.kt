@@ -16,7 +16,6 @@
 
 package com.davils.kollect.core.log
 
-import com.davils.kheck.api.LogLevel
 import com.davils.kollect.core.fixture.NumberSpec
 import com.davils.kollect.core.fixture.RecordingLogger
 import com.davils.kollect.core.fixture.counts
@@ -35,6 +34,7 @@ import com.davils.kollect.core.otlp.OtlpIngestion
 import com.davils.kollect.core.otlp.OtlpIngestionBuilder
 import com.davils.kollect.core.otlp.Source
 import com.davils.kollect.core.otlp.otlpIngestion
+import com.davils.kore.kheck.LogLevel
 import com.davils.kore.testing.TestClock
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContainExactly

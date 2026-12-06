@@ -16,7 +16,6 @@
 
 package com.davils.kollect.core.log
 
-import com.davils.kheck.api.LogLevel
 import com.davils.kollect.core.MeterRegistry
 import com.davils.kollect.core.binder.bindBusMetrics
 import com.davils.kollect.core.binder.jobMonitor
@@ -34,6 +33,7 @@ import com.davils.kollect.core.trace.SpanOutcome
 import com.davils.kollect.core.trace.Tracer
 import com.davils.kollect.core.trace.metered
 import com.davils.konfetti.testing.testEventBus
+import com.davils.kore.kheck.LogLevel
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContainExactly

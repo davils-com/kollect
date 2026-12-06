@@ -18,8 +18,6 @@
 
 package com.davils.kollect.core.internal.log
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.Logger
 import com.davils.kollect.core.Refusal
 import com.davils.kollect.core.filter.MeterFilter
 import com.davils.kollect.core.internal.registry.RegistryListener
@@ -32,6 +30,8 @@ import com.davils.kollect.core.snapshot.Unreadable
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.concurrency.Guard
 import com.davils.kore.core.concurrency.guard
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.Logger
 
 internal const val MAXIMUM_PENDING: Int = 1_024
 

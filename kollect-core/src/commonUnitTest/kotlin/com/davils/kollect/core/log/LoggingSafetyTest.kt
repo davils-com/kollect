@@ -16,8 +16,6 @@
 
 package com.davils.kollect.core.log
 
-import com.davils.kheck.api.Logger
-import com.davils.kheck.api.LoggerName
 import com.davils.kollect.core.MetricViolationCodes
 import com.davils.kollect.core.export.Delivery
 import com.davils.kollect.core.export.metricExporter
@@ -41,6 +39,8 @@ import com.davils.kollect.core.otlp.otlpIngestion
 import com.davils.kollect.core.otlp.resource
 import com.davils.kore.core.validation.report.ValidationException
 import com.davils.kore.core.validation.violation.ViolationCode
+import com.davils.kore.kheck.Logger
+import com.davils.kore.kheck.LoggerName
 import com.davils.kore.testing.HostileFragments
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec

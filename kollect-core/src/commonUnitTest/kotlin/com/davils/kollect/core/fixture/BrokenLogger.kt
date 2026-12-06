@@ -16,10 +16,10 @@
 
 package com.davils.kollect.core.fixture
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.Logger
-import com.davils.kheck.api.LoggerName
-import com.davils.kheck.api.record.LogEvent
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.Logger
+import com.davils.kore.kheck.LoggerName
+import com.davils.kore.kheck.record.LogEvent
 
 internal class BrokenLogger(private val failure: () -> Throwable) : Logger {
     override val name: LoggerName = LoggerName(ROOT_LOGGER)

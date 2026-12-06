@@ -16,11 +16,11 @@
 
 package com.davils.kollect.core.internal.log
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.Logger
-import com.davils.kheck.api.record.LogEventBuilder
 import com.davils.kollect.core.otlp.IngestVerdict
 import com.davils.kollect.core.otlp.Source
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.Logger
+import com.davils.kore.kheck.record.LogEventBuilder
 
 private const val CREATED: String = "An ingestion was created"
 private const val ACCEPTED: String = "An ingestion accepted a request"

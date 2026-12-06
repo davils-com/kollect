@@ -14,7 +14,7 @@ infrastructure, with security and correctness first.
 | `kollect-core` | `com.davils:kollect-core` | The library: registry, meters, filters, snapshots, Prometheus and OpenMetrics exposition, OTLP encoding and ingestion, the export pipeline, health, service level objectives, tracing, events, logging and the binders |
 | `build-logic` | - | One convention plugin per concern, composed by `kollect.kotlin-library` for the module and `kollect.root` for the root project; they hold nothing but `plugins { }` and `kreate { }` |
 
-`kollect-core` builds on `com.davils:kore-core`, `com.davils:konfetti-core`, `com.davils:kheck-api` and
+`kollect-core` builds on `com.davils:kore-core`, `com.davils:kore-kheck`, `com.davils:konfetti-core` and
 `kotlinx-coroutines-core`. The code is ported from the metrics library of an internal Davils project and hardened on
 the way. kollect is one module on purpose: it speaks no HTTP, so every feature works on every target, and there is no
 split into client and server.
@@ -79,14 +79,15 @@ baseline, for main and test sources alike. Build scripts and `build-logic` follo
   experimental API never appears in a public signature.
 - **Nothing global.** No mutable singletons, no static configuration, no global registry, no global caches, no threads
   or timers of the library's own.
-- **Logging through kheck-api only.** Every component logs to the kheck `Logger` of its `logging` setting, a
-  `MetricLogging` that defaults to `MetricLogging.None`; binders and the metered tracer log through their registry.
-  - kollect depends on `kheck-api` alone, never on `kheck-core` or `kheck-testing`: both depend on a released
-    `kollect-core`. Tests use the `RecordingLogger` fixture.
+- **Logging through kore-kheck only.** Every component logs to the `Logger` of `kore-kheck` set in its `logging`
+  setting, a `MetricLogging` that defaults to `MetricLogging.None`; binders and the metered tracer log through their
+  registry.
+  - `kore-kheck` is the one logging dependency of kollect. kollect never depends on `kheck-core` or `kheck-testing`,
+    not even in tests: both depend on a released `kollect-core`. Tests use the `RecordingLogger` fixture.
   - The internal `log` classes of `internal/log` are the only callers of the logger. They make their child loggers
     once per component.
-  - Every call goes through the inline functions of kheck, so a disabled level never builds a record. Every call runs
-    inside `writer.write` or `writer.writeAbout`, which contain and count the failures of the logger.
+  - Every call goes through the inline functions of `kore-kheck`, so a disabled level never builds a record. Every call
+    runs inside `writer.write` or `writer.writeAbout`, which contain and count the failures of the logger.
   - Nothing is logged on a hot path: recording, series lookup, observations, dispatches and spans that succeed and the
     loops over points of a snapshot, an exposition or an OTLP request only count. One record per snapshot, request,
     exposition or export cycle carries the counts.
@@ -192,7 +193,7 @@ from configuration and the text of failures. kollect is built so that a mistake 
   | `kollect.license-header` | The license header check |
 
 - Dependencies are declared in `gradle/libs.versions.toml`. Libraries of JetBrains, Kore and konfetti may be added
-  when they are needed, and `kheck-api` is the one logging dependency; every other dependency needs the approval of a
+  when they are needed, and `kore-kheck` is the one logging dependency; every other dependency needs the approval of a
   maintainer.
 - Only `repo.davils.com` serves `com.davils`, through `exclusiveContent`; nothing is resolved from `mavenLocal()`.
 - After a dependency changes, refresh the locks and the verification metadata in one run and review what changed:

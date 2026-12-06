@@ -1269,7 +1269,7 @@ final class com.davils.kollect.core.log/MetricLogging : com.davils.kore.core.val
     final val failures // com.davils.kollect.core.log/MetricLogging.failures|{}failures[0]
         final fun <get-failures>(): com.davils.kollect.core.log/FailureLogging // com.davils.kollect.core.log/MetricLogging.failures.<get-failures>|<get-failures>(){}[0]
     final val logger // com.davils.kollect.core.log/MetricLogging.logger|{}logger[0]
-        final fun <get-logger>(): com.davils.kheck.api/Logger // com.davils.kollect.core.log/MetricLogging.logger.<get-logger>|<get-logger>(){}[0]
+        final fun <get-logger>(): com.davils.kore.kheck/Logger // com.davils.kollect.core.log/MetricLogging.logger.<get-logger>|<get-logger>(){}[0]
     final val silenced // com.davils.kollect.core.log/MetricLogging.silenced|{}silenced[0]
         final fun <get-silenced>(): kotlin.collections/Set<kotlin/String> // com.davils.kollect.core.log/MetricLogging.silenced.<get-silenced>|<get-silenced>(){}[0]
 
@@ -1295,8 +1295,8 @@ final class com.davils.kollect.core.log/MetricLoggingBuilder : com.davils.kore.c
         final fun <get-failures>(): com.davils.kollect.core.log/FailureLogging // com.davils.kollect.core.log/MetricLoggingBuilder.failures.<get-failures>|<get-failures>(){}[0]
         final fun <set-failures>(com.davils.kollect.core.log/FailureLogging) // com.davils.kollect.core.log/MetricLoggingBuilder.failures.<set-failures>|<set-failures>(com.davils.kollect.core.log.FailureLogging){}[0]
     final var logger // com.davils.kollect.core.log/MetricLoggingBuilder.logger|{}logger[0]
-        final fun <get-logger>(): com.davils.kheck.api/Logger // com.davils.kollect.core.log/MetricLoggingBuilder.logger.<get-logger>|<get-logger>(){}[0]
-        final fun <set-logger>(com.davils.kheck.api/Logger) // com.davils.kollect.core.log/MetricLoggingBuilder.logger.<set-logger>|<set-logger>(com.davils.kheck.api.Logger){}[0]
+        final fun <get-logger>(): com.davils.kore.kheck/Logger // com.davils.kollect.core.log/MetricLoggingBuilder.logger.<get-logger>|<get-logger>(){}[0]
+        final fun <set-logger>(com.davils.kore.kheck/Logger) // com.davils.kollect.core.log/MetricLoggingBuilder.logger.<set-logger>|<set-logger>(com.davils.kore.kheck.Logger){}[0]
 
     final fun silence(kotlin/String) // com.davils.kollect.core.log/MetricLoggingBuilder.silence|silence(kotlin.String){}[0]
     final fun unsilence(kotlin/String) // com.davils.kollect.core.log/MetricLoggingBuilder.unsilence|unsilence(kotlin.String){}[0]

@@ -16,12 +16,12 @@
 
 package com.davils.kollect.core.internal.log
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.Logger
-import com.davils.kheck.api.record.LogValue
 import com.davils.kollect.core.exposition.ExpositionFormat
 import com.davils.kollect.core.exposition.ExpositionResult
 import com.davils.kollect.core.exposition.RefusedFamily
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.Logger
+import com.davils.kore.kheck.record.LogValue
 
 private const val WRITTEN: String = "An exposition was written"
 private const val FAMILIES_REFUSED: String = "An exposition left out families it could not write"

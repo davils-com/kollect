@@ -16,7 +16,6 @@
 
 package com.davils.kollect.core.log
 
-import com.davils.kheck.api.LogLevel
 import com.davils.kollect.core.exposition.ExpositionFormat
 import com.davils.kollect.core.exposition.ExpositionResult
 import com.davils.kollect.core.exposition.exposition
@@ -36,6 +35,7 @@ import com.davils.kollect.core.snapshot.FamilySnapshot
 import com.davils.kollect.core.snapshot.GaugePoint
 import com.davils.kollect.core.snapshot.MetricsSnapshot
 import com.davils.kollect.core.snapshot.Temporality
+import com.davils.kore.kheck.LogLevel
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.shouldBe

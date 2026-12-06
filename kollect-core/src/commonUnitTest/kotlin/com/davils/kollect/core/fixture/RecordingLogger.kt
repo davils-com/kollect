@@ -16,13 +16,13 @@
 
 package com.davils.kollect.core.fixture
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.Logger
-import com.davils.kheck.api.LoggerName
-import com.davils.kheck.api.record.LogEvent
 import com.davils.kollect.core.log.MetricLogging
 import com.davils.kollect.core.log.MetricLoggingBuilder
 import com.davils.kollect.core.log.metricLogging
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.Logger
+import com.davils.kore.kheck.LoggerName
+import com.davils.kore.kheck.record.LogEvent
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 

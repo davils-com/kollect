@@ -16,10 +16,10 @@
 
 package com.davils.kollect.core.internal.log
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.Logger
 import com.davils.kollect.core.export.DropReason
 import com.davils.kollect.core.snapshot.Temporality
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.Logger
 import kotlin.time.Duration
 
 private const val STARTED: String = "An exporter started"

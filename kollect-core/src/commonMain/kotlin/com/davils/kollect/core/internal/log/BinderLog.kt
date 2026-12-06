@@ -16,8 +16,8 @@
 
 package com.davils.kollect.core.internal.log
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.Logger
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.Logger
 
 private const val BOUND: String = "A binder was bound to the registry"
 private const val CLOSED: String = "A binder was closed"

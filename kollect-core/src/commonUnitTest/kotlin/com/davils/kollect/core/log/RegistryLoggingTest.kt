@@ -16,7 +16,6 @@
 
 package com.davils.kollect.core.log
 
-import com.davils.kheck.api.LogLevel
 import com.davils.kollect.core.filter.FilterDecision
 import com.davils.kollect.core.filter.MeterFilter
 import com.davils.kollect.core.fixture.RecordingLogger
@@ -30,6 +29,7 @@ import com.davils.kollect.core.fixture.texts
 import com.davils.kollect.core.limit.RegistryLimits
 import com.davils.kollect.core.limit.registryLimits
 import com.davils.kollect.core.name.MetricName
+import com.davils.kore.kheck.LogLevel
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldContain

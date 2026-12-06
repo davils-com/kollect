@@ -8,7 +8,7 @@ under the [Apache License 2.0](LICENSE).
 
 | Module | Artifact | What it holds |
 |---|---|---|
-| `kollect-core` | `com.davils:kollect-core` | The registry and its meters, filters, snapshots, Prometheus and OpenMetrics exposition, OTLP encoding and ingestion, the export pipeline, health, service level objectives, tracing, events on konfetti topics, logging to kheck and the binders for konfetti, coroutines and the JVM |
+| `kollect-core` | `com.davils:kollect-core` | The registry and its meters, filters, snapshots, Prometheus and OpenMetrics exposition, OTLP encoding and ingestion, the export pipeline, health, service level objectives, tracing, events on konfetti topics, structured logging through kore-kheck and the binders for konfetti, coroutines and the JVM |
 
 kollect is a Kotlin Multiplatform library for `jvm` and `wasmJs`, written for Kotlin 2.4 or newer. On the JVM it
 requires JDK 25; `kollect-core` is the named Java module `com.davils.kollect.core`. On Wasm it is tested under Node.js.
@@ -126,8 +126,9 @@ burn rate checks at most eight windows, and a quantile is determined for points 
 ## Logging
 
 kollect writes what happens to its registry, exporters, ingestions, health registries and expositions as structured
-records to a [kheck](https://github.com/davils-com/kheck) logger. `kollect-core` depends on `com.davils:kheck-api`
-alone; the application takes the logger from its own kheck engine. Without a `logging` setting nothing is logged.
+records to a `Logger` of `com.davils:kore-kheck`, the logging API of [Kore](https://github.com/davils-com/kore).
+`kollect-core` depends on `kore-kheck` alone; the application takes the logger from its own
+[kheck](https://github.com/davils-com/kheck) engine. Without a `logging` setting nothing is logged.
 
 ```kotlin
 val metricLogs = metricLogging {

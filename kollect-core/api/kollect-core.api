@@ -939,7 +939,7 @@ public final class com/davils/kollect/core/log/MetricLogging : com/davils/kore/c
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getAreSourcesLogged ()Z
 	public final fun getFailures ()Lcom/davils/kollect/core/log/FailureLogging;
-	public final fun getLogger ()Lcom/davils/kheck/api/Logger;
+	public final fun getLogger ()Lcom/davils/kore/kheck/Logger;
 	public final fun getSilenced ()Ljava/util/Set;
 	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
@@ -954,10 +954,10 @@ public final class com/davils/kollect/core/log/MetricLoggingBuilder : com/davils
 	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
 	public final fun getAreSourcesLogged ()Z
 	public final fun getFailures ()Lcom/davils/kollect/core/log/FailureLogging;
-	public final fun getLogger ()Lcom/davils/kheck/api/Logger;
+	public final fun getLogger ()Lcom/davils/kore/kheck/Logger;
 	public final fun setAreSourcesLogged (Z)V
 	public final fun setFailures (Lcom/davils/kollect/core/log/FailureLogging;)V
-	public final fun setLogger (Lcom/davils/kheck/api/Logger;)V
+	public final fun setLogger (Lcom/davils/kore/kheck/Logger;)V
 	public final fun silence (Ljava/lang/String;)V
 	public final fun unsilence (Ljava/lang/String;)V
 }

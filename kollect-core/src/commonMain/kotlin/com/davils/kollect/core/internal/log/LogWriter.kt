@@ -16,14 +16,14 @@
 
 package com.davils.kollect.core.internal.log
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.Logger
-import com.davils.kheck.api.log
-import com.davils.kheck.api.record.LogEventBuilder
 import com.davils.kollect.core.internal.platform.Striped
 import com.davils.kollect.core.internal.platform.stripedCounter
 import com.davils.kollect.core.log.MetricLogging
 import com.davils.kore.core.failure.isolated
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.Logger
+import com.davils.kore.kheck.log
+import com.davils.kore.kheck.record.LogEventBuilder
 
 private const val SEPARATOR: Char = '.'
 

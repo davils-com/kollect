@@ -16,11 +16,11 @@
 
 package com.davils.kollect.core.internal.log
 
-import com.davils.kheck.api.record.LogEventBuilder
-import com.davils.kheck.api.record.LogValue
 import com.davils.kollect.core.log.FailureLogging
 import com.davils.kollect.core.log.MetricLogging
 import com.davils.kollect.core.meter.Descriptor
+import com.davils.kore.kheck.record.LogEventBuilder
+import com.davils.kore.kheck.record.LogValue
 import kotlin.reflect.KClass
 
 private const val ANONYMOUS: String = "<anonymous>"

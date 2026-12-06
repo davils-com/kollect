@@ -16,12 +16,12 @@
 
 package com.davils.kollect.core.log
 
-import com.davils.kheck.api.Logger
 import com.davils.kollect.core.MetricViolationCodes
 import com.davils.kollect.core.name.MetricName
 import com.davils.kore.core.failure.isolated
 import com.davils.kore.core.validation.Validatable
 import com.davils.kore.core.validation.ValidationScope
+import com.davils.kore.kheck.Logger
 
 /**
  * The validated logging settings of a registry, an exporter, an ingestion, a health registry or an exposition, built

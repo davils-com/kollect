@@ -16,8 +16,6 @@
 
 package com.davils.kollect.core.log
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.record.LogValue
 import com.davils.kollect.core.MeterRegistry
 import com.davils.kollect.core.export.Delivery
 import com.davils.kollect.core.export.ExportObserver
@@ -36,6 +34,8 @@ import com.davils.kollect.core.fixture.testRegistry
 import com.davils.kollect.core.fixture.text
 import com.davils.kollect.core.otlp.resource
 import com.davils.konfetti.core.bus.Entropy
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.record.LogValue
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContainAll
 import io.kotest.matchers.shouldBe

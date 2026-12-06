@@ -18,14 +18,14 @@
 
 package com.davils.kollect.core.internal.log
 
-import com.davils.kheck.api.LogLevel
-import com.davils.kheck.api.Logger
-import com.davils.kheck.api.record.LogValue
 import com.davils.kollect.core.health.HealthReport
 import com.davils.kollect.core.health.HealthStatus
 import com.davils.kollect.core.health.MemberReport
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.collection.OrderedMap
+import com.davils.kore.kheck.LogLevel
+import com.davils.kore.kheck.Logger
+import com.davils.kore.kheck.record.LogValue
 import kotlin.time.Duration
 
 private const val BUILT: String = "A health registry was built"

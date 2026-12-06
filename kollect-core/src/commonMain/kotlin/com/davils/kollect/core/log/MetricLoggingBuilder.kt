@@ -16,9 +16,9 @@
 
 package com.davils.kollect.core.log
 
-import com.davils.kheck.api.Logger
 import com.davils.kore.core.annotation.DavilsDsl
 import com.davils.kore.core.dsl.ValidatingBuilder
+import com.davils.kore.kheck.Logger
 
 /**
  * Builds the logging settings of a component of kollect, in [metricLogging].
