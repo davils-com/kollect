@@ -16,9 +16,11 @@
 
 package com.davils.kollect.core.export
 
+import io.kotest.assertions.withClue
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
+import kotlin.reflect.KClass
 import kotlin.time.Duration.Companion.seconds
 
 private const val OK: Int = 200
@@ -27,6 +29,13 @@ private const val TOO_MANY_REQUESTS: Int = 429
 private const val BAD_GATEWAY: Int = 502
 private const val UNAVAILABLE: Int = 503
 private const val SERVER_ERROR: Int = 500
+private const val REQUEST_TIMEOUT: Int = 408
+private const val GATEWAY_TIMEOUT: Int = 504
+
+private val RETRYABLE: Set<Int> = setOf(REQUEST_TIMEOUT, TOO_MANY_REQUESTS, BAD_GATEWAY, UNAVAILABLE, GATEWAY_TIMEOUT)
+private val THROTTLING: Set<Int> = setOf(TOO_MANY_REQUESTS, UNAVAILABLE)
+private val CLIENT_ERRORS: IntRange = 400..499
+private val SERVER_ERRORS: IntRange = 500..599
 private const val BIG: Int = 70_000
 
 class DeliveryTest : FunSpec({
@@ -40,6 +49,15 @@ class DeliveryTest : FunSpec({
             .shouldBeInstanceOf<Delivery.Throttled>()
             .retryAfter shouldBe 2.seconds
         OtlpResponses.deliveryOf(UNAVAILABLE).shouldBeInstanceOf<Delivery.Throttled>()
+        OtlpResponses.deliveryOf(REQUEST_TIMEOUT) shouldBe Delivery.Retryable
+        OtlpResponses.deliveryOf(GATEWAY_TIMEOUT) shouldBe Delivery.Retryable
+    }
+
+    test("retries exactly the statuses of the OTLP table and rejects every other 4xx and 5xx") {
+        (CLIENT_ERRORS + SERVER_ERRORS).forEach { status ->
+            val delivery = OtlpResponses.deliveryOf(status, retryAfter = 2.seconds)
+            withClue("status $status") { delivery::class shouldBe expectedOf(status) }
+        }
     }
 
     test("reads what it can of the body of an answer") {
@@ -62,3 +80,8 @@ class DeliveryTest : FunSpec({
 })
 
 private const val FIVE: Long = 5L
+
+private fun expectedOf(status: Int): KClass<out Delivery> {
+    val retried = Delivery.Throttled::class.takeIf { status in THROTTLING } ?: Delivery.Retryable::class
+    return retried.takeIf { status in RETRYABLE } ?: Delivery.Rejected::class
+}

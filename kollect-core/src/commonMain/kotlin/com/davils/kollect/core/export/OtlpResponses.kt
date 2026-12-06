@@ -27,10 +27,13 @@ import kotlin.time.Duration
 
 private const val OK_FROM: Int = 200
 private const val OK_UNTIL: Int = 299
+private const val REQUEST_TIMEOUT: Int = 408
 private const val TOO_MANY_REQUESTS: Int = 429
+private const val BAD_GATEWAY: Int = 502
 private const val UNAVAILABLE: Int = 503
+private const val GATEWAY_TIMEOUT: Int = 504
 private const val MAXIMUM_BODY: Int = 65_536
-private val RETRYABLE: Set<Int> = setOf(TOO_MANY_REQUESTS, 502, UNAVAILABLE, 504)
+private val RETRYABLE: Set<Int> = setOf(REQUEST_TIMEOUT, TOO_MANY_REQUESTS, BAD_GATEWAY, UNAVAILABLE, GATEWAY_TIMEOUT)
 
 /**
  * Maps the answer of an OTLP/HTTP receiver to a [Delivery], following the OTLP/HTTP specification.
@@ -43,8 +46,8 @@ public object OtlpResponses {
      *
      * A 2xx answer is [Delivery.Accepted] with the rejected points of its partial success, read from at most 64 KiB of
      * [body]; a body that cannot be read counts no rejected points. 429 and 503 are [Delivery.Throttled] with
-     * [retryAfter], 502 and 504 are [Delivery.Retryable], and every other status is [Delivery.Rejected]. The function
-     * never throws.
+     * [retryAfter], 408, 502 and 504 are [Delivery.Retryable], and every other status is [Delivery.Rejected]. These are
+     * the retryable statuses of OTLP 1.12.0. The function never throws.
      *
      * @param statusCode the HTTP status.
      * @param body the body of the answer, or null if it had none.

@@ -19,6 +19,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `kreateLocalPublish` on the same machine replaces the release; the pipeline runs kotlin-workflow 1.2.2, which
   removes the trust rule for local builds before every CI build.
 
+### Fixed
+
+- **An OTLP export answered with 408 Request Timeout is retried instead of dropped.** OTLP 1.12.0 lists 408 among the
+  retryable OTLP/HTTP statuses; `OtlpResponses.deliveryOf` now maps it to `Delivery.Retryable`, like 502 and 504, so
+  the exporter retries it with backoff within the same retry bounds. Before, it was `Delivery.Rejected` and its points
+  were dropped.
+
 ### Migration
 
 - The logging API moved from kheck-api to kore-kheck: replace the dependency `com.davils:kheck-api` with
