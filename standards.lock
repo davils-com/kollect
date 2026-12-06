@@ -31,12 +31,12 @@
         },
         {
             "id": "github:open-telemetry/opentelemetry-proto",
-            "reviewedOn": "2026-11-21",
-            "note": "kollect encodes and decodes the metrics messages of ExportMetricsServiceRequest and its response by hand; exponential histograms and summaries are rejected, exemplars ignored.",
+            "reviewedOn": "2026-12-06",
+            "note": "kollect encodes and decodes the metrics messages of ExportMetricsServiceRequest and its response by hand; exponential histograms and summaries are rejected, exemplars ignored. Reviewed v1.12.0: OTLP/HTTP now lists 408 Request Timeout as retryable, so OtlpResponses.deliveryOf maps 408 to Delivery.Retryable since kollect 2.0.0 instead of dropping the export. The other changes do not reach kollect: the profiles development version and profiles.proto, the span type of trace.proto, and the wording on key and key_strindex of KeyValue, which only the profiling signal uses; the metrics messages are unchanged.",
             "snapshot": {
                 "title": "open-telemetry/opentelemetry-proto",
-                "revision": "v1.11.1",
-                "published": "2026-09-29",
+                "revision": "v1.12.0",
+                "published": "2026-12-04",
                 "withdrawn": false,
                 "replacedBy": [],
                 "updatedBy": [],
