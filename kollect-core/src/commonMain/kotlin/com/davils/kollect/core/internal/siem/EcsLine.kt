@@ -18,14 +18,13 @@ package com.davils.kollect.core.internal.siem
 
 import com.davils.kollect.core.internal.text.Decimals
 import com.davils.kollect.core.siem.Device
-import kotlin.time.Instant
 
 private const val JSON_NULL: String = "null"
 
 internal object EcsLine {
     fun of(record: SiemRecord, device: Device): String {
         val members = listOfNotNull(
-            member(key = "@timestamp", value = text(timestamp(record.at))),
+            member(key = "@timestamp", value = text(SiemTimestamps.iso(record.at))),
             member(key = "ecs", value = objectOf(listOf(member(key = "version", value = text(ECS_VERSION))))),
             member(key = "event", value = objectOf(eventMembers(record))),
             member(key = "observer", value = objectOf(observerMembers(device))),
@@ -34,8 +33,6 @@ internal object EcsLine {
         )
         return objectOf(members) + "\n"
     }
-
-    private fun timestamp(at: Instant): String = Instant.fromEpochMilliseconds(at.toEpochMilliseconds()).toString()
 
     private fun eventMembers(record: SiemRecord): List<String> {
         val kind = member(key = "kind", value = text(record.kind.name.lowercase()))
@@ -67,14 +64,15 @@ internal object EcsLine {
         is SiemField.Text -> text(field.value)
         is SiemField.Whole -> field.value.toString()
         is SiemField.Decimal -> number(field.value)
-        is SiemField.DecimalList -> arrayOf(field.values.map(::number))
-        is SiemField.WholeList -> arrayOf(field.values.map(Long::toString))
+        is SiemField.DecimalList -> jsonArray(field.values.map(::number))
+        is SiemField.WholeList -> jsonArray(field.values.map(Long::toString))
         is SiemField.Group -> objectOf(field.fields.map(::fieldMember))
     }
 
     private fun number(value: Double): String = Decimals.text(value).takeIf { value.isFinite() } ?: JSON_NULL
 
-    private fun arrayOf(items: List<String>): String = items.joinToString(separator = ",", prefix = "[", postfix = "]")
+    private fun jsonArray(items: List<String>): String =
+        items.joinToString(separator = ",", prefix = "[", postfix = "]")
 
     private fun objectOf(members: List<String>): String =
         members.joinToString(separator = ",", prefix = "{", postfix = "}")

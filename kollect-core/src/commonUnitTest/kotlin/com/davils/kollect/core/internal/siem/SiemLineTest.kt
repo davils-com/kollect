@@ -132,7 +132,7 @@ class SiemLineTest : FunSpec({
         EcsLine.of(record = record, device = device).contains(""""vendor":"A|c\\me"""") shouldBe true
     }
 
-    test("escapes hostile text in values and keys") {
+    test("escapes hostile text in ECS keys and values and in CEF values only") {
         val hostile = listOf("""a=b""", """c"d""").joinToString(separator = LINE_END)
         val fields = listOf(SiemField.Text(name = """k"ey""", value = hostile))
         val record = metricRecord(fields)
