@@ -48,7 +48,7 @@ public const val MAXIMUM_QUANTILE_BUCKETS: Int = 64
  * @since 1.3.0
  */
 public fun HistogramPoint.quantile(q: Double, bounds: ExplicitBounds): Double? {
-    require(q >= 0.0 && q <= 1.0) { "A quantile lies within 0 and 1" }
+    require(q in 0.0..1.0) { "A quantile lies within 0 and 1" }
     val isMeasurable = count > 0L &&
         bucketCounts.size == bounds.bucketCount &&
         bucketCounts.size <= MAXIMUM_QUANTILE_BUCKETS &&

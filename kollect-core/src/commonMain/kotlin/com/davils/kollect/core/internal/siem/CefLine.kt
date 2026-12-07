@@ -40,7 +40,12 @@ internal object CefLine {
         val time = "rt=${record.at.toEpochMilliseconds()}"
         val labels = record.labels.map { (key, value) -> pair(key = "$LABEL_PREFIX.${key.value}", value = value) }
         val fields = record.fields.flatMap { field -> flatten(prefix = FIELD_PREFIX, field = field) }
-        return (listOf(time) + labels + fields).joinToString(separator = " ")
+        val parts = buildList {
+            add(time)
+            addAll(labels)
+            addAll(fields)
+        }
+        return parts.joinToString(separator = " ")
     }
 
     private fun flatten(prefix: String, field: SiemField): List<String> {
