@@ -77,6 +77,7 @@ private const val CEF_CUMULATIVE: String = "kollect.metric.temporality=Cumulativ
 private const val CEF_START_TIME: String = "kollect.metric.start=2023-11-14T22:13:10.250Z"
 private const val ECS_LABEL_VALUE: String = "labels.value"
 private const val CEF_LABEL_VALUE: String = "kollect.label.value"
+private const val STATE: String = "kollect.metric.state"
 private const val IDLE: String = "Idle"
 
 private val AT: Instant = Instant.fromEpochSeconds(SNAPSHOT_SECONDS)
@@ -255,6 +256,15 @@ private fun checkHostileLine(format: SiemFormat, fragment: String) {
     }
 }
 
+private fun checkHostileState(format: SiemFormat, fragment: String) {
+    val line = encoder.textOf(format, snapshotOf(stateFamily(listOf(IDLE, fragment))))
+    line.indexOf('\n') shouldBe line.length - 1
+    when (format) {
+        SiemFormat.Ecs -> jsonValue(document = parseJson(line.removeSuffix(LINE_END)), path = STATE) shouldBe fragment
+        SiemFormat.Cef -> cefFields(line)[STATE] shouldBe fragment
+    }
+}
+
 class SnapshotEncodingTest : FunSpec({
     test("writes one record per point of every kind") {
         val snapshot = everyKind()
@@ -333,6 +343,12 @@ class SnapshotEncodingTest : FunSpec({
     test("escapes hostile label values exactly once") {
         WRITABLE.forEach { fragment ->
             SiemFormat.entries.forEach { format -> checkHostileLine(format = format, fragment = fragment) }
+        }
+    }
+
+    test("escapes hostile state names exactly once") {
+        WRITABLE.forEach { fragment ->
+            SiemFormat.entries.forEach { format -> checkHostileState(format = format, fragment = fragment) }
         }
     }
 
