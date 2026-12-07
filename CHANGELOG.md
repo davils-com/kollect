@@ -5,6 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 2.1.0 - 2026-12-07
+
+### Added
+
+- **SIEM records** in the new package `com.davils.kollect.core.siem`: snapshots and the events of kollect as lines a
+  SIEM reads natively, as bytes with a content type that the application ships.
+  - `siemEncoder { device = Device(vendor, product, version) }` builds a `SiemEncoder` with the device the records
+    claim to come from, `ExpositionLimits`, `LabelRedaction` (sensitive labels as `****` by default) and a `logging`
+    setting that writes one record per encoded snapshot to the child `siem` of its logger. Vendor and product hold 1
+    to 63 characters, the version 1 to 31, without control characters.
+  - `SiemFormat.Ecs` writes Elastic Common Schema 9.5.0 as JSON lines (`application/x-ndjson`) with `@timestamp`,
+    `event.*`, `observer.*`, `labels` and the fields of kollect under `kollect`; `SiemFormat.Cef` writes ArcSight
+    Common Event Format records (`text/plain; charset=utf-8`) with the device in the header and `rt` and
+    `kollect.*` keys in the extension. One record per line, identical on the JVM and on Wasm.
+  - `encode(format, snapshot)` writes one record per point and returns an `ExpositionResult`; `encode` of a
+    `RegistryEvent`, a `HealthEvent` or an `Ingestion` with its `Source` writes one record with an action and a
+    severity from 0 to 10 and returns a `Payload`. An ingestion record always carries the `Source`, because
+    attributing senders is its purpose.
+  - Every text is escaped once for its format, so caller text can neither end a line, add a field nor break the CEF
+    header; caller text in events is cut to 256 characters. A family with control characters in a label value or a
+    state name, or with label keys that collide once `.` becomes `_`, is refused and reported. A snapshot past the
+    series or bytes of its `ExpositionLimits` is refused as a whole and never truncated; an event record is bounded
+    by construction.
+
 ## 2.0.0 - 2026-12-06
 
 ### Changed

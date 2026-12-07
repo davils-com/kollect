@@ -1,14 +1,14 @@
 # kollect
 
 kollect is the metrics library of Davils: meters with bounded cardinality and consistent snapshots, Prometheus and
-OpenMetrics exposition for Grafana, OTLP/HTTP export and ingestion, fail-closed health checks and binders for the JVM,
-coroutines and [konfetti](https://github.com/davils-com/konfetti), for Kotlin on the JVM and on WebAssembly
-(`wasmJs`), built on [Kore](https://github.com/davils-com/kore) for use in critical infrastructure. It is published
-under the [Apache License 2.0](LICENSE).
+OpenMetrics exposition for Grafana, OTLP/HTTP export and ingestion, SIEM records in ECS and CEF, fail-closed health
+checks and binders for the JVM, coroutines and [konfetti](https://github.com/davils-com/konfetti), for Kotlin on the
+JVM and on WebAssembly (`wasmJs`), built on [Kore](https://github.com/davils-com/kore) for use in critical
+infrastructure. It is published under the [Apache License 2.0](LICENSE).
 
 | Module | Artifact | What it holds |
 |---|---|---|
-| `kollect-core` | `com.davils:kollect-core` | The registry and its meters, filters, snapshots, Prometheus and OpenMetrics exposition, OTLP encoding and ingestion, the export pipeline, health, service level objectives, tracing, events on konfetti topics, structured logging through kore-kheck and the binders for konfetti, coroutines and the JVM |
+| `kollect-core` | `com.davils:kollect-core` | The registry and its meters, filters, snapshots, Prometheus and OpenMetrics exposition, OTLP encoding and ingestion, SIEM records in ECS and CEF, the export pipeline, health, service level objectives, tracing, events on konfetti topics, structured logging through kore-kheck and the binders for konfetti, coroutines and the JVM |
 
 kollect is a Kotlin Multiplatform library for `jvm` and `wasmJs`, written for Kotlin 2.4 or newer. On the JVM it
 requires JDK 25; `kollect-core` is the named Java module `com.davils.kollect.core`. On Wasm it is tested under Node.js.
@@ -94,6 +94,50 @@ val exporter = metricExporter(
     },
 )
 ```
+
+## SIEM records
+
+The package `com.davils.kollect.core.siem` writes snapshots and the events of kollect as lines a SIEM reads natively:
+ECS JSON lines (Elastic Common Schema, `application/x-ndjson`) or CEF (ArcSight Common Event Format). As with exposition
+and OTLP, kollect hands you bytes with a content type and you ship them to the SIEM. Overflowing families, rejected
+measurements, refused declarations, unreadable families, health that goes Down and OTLP requests that are malformed,
+throttled or partly rejected reach the security team without a Collector in between.
+
+```kotlin
+val siem = siemEncoder { device = Device(vendor = "Acme", product = "billing", version = "4.2.0") }
+
+bus[MetricTopics.REGISTRY].consume("siem", applicationScope) {
+    handle { envelope ->
+        val record = siem.encode(SiemFormat.Cef, envelope.payload, envelope.occurredAt)
+        siemClient.send(record.contentType, record.copyBytes())
+    }
+}.getOrThrow()
+
+fun receive(source: Source, contentType: String, body: ByteArray): Ingestion {
+    val ingestion = otlp.ingest(source, contentType, body)
+    if (ingestion.verdict != IngestVerdict.Accepted) {
+        val record = siem.encode(SiemFormat.Ecs, ingestion, source, clock.now())
+        siemClient.send(record.contentType, record.copyBytes())
+    }
+    return ingestion
+}
+```
+
+Every record is one line ending in a line feed; a caller that batches concatenates payloads. Health events encode the
+same way, and `siem.encode(SiemFormat.Ecs, registry.snapshot())` writes one record per point, returning the same
+`ExpositionResult` as an exposition. Events carry no time, so you pass the one at which you received them.
+
+- **Escaping.** Every text is escaped once for its format, so a label value, a declaration name or a health path can
+  neither end a line, add a field nor break the CEF header. Caller text in an event is cut to 256 characters and
+  written without control characters; a family whose label values or state names hold control characters or lone
+  surrogates is refused and listed in the report, never altered.
+- **Redaction.** Labels whose key looks sensitive are written as `****`, as in every exposition; `redaction` changes
+  that. Event records never carry label values.
+- **The `Source`.** An ingestion record always carries the `Source` the application authenticated, as
+  `kollect.ingestion.source`, because attributing senders is what these records are for. Logs show it only on opt-in.
+- **Limits.** A snapshot is encoded within the `ExpositionLimits` of the encoder: past its series or bytes the whole
+  call is refused with the limit it exceeded, and nothing is truncated. An event record is bounded by construction and
+  never refused.
 
 ## Service level objectives
 

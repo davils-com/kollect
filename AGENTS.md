@@ -2,16 +2,16 @@
 
 Binding rules for every agent and every person working in this repository. kollect is the metrics library of Davils:
 meters with bounded cardinality, consistent snapshots, Prometheus and OpenMetrics exposition for Grafana, OTLP/HTTP
-protobuf export and ingestion, fail-closed health and binders for the JVM, coroutines and
-[konfetti](https://github.com/davils-com/konfetti), for Kotlin on the JVM and on WebAssembly (`wasmJs`), built on
-[Kore](https://github.com/davils-com/kore). It is published under the Apache License 2.0 and is built for critical
-infrastructure, with security and correctness first.
+protobuf export and ingestion, SIEM records (ECS JSON lines and CEF), fail-closed health and binders for the JVM,
+coroutines and [konfetti](https://github.com/davils-com/konfetti), for Kotlin on the JVM and on WebAssembly (`wasmJs`),
+built on [Kore](https://github.com/davils-com/kore). It is published under the Apache License 2.0 and is built for
+critical infrastructure, with security and correctness first.
 
 ## Repository
 
 | Module | Artifact | Purpose |
 |---|---|---|
-| `kollect-core` | `com.davils:kollect-core` | The library: registry, meters, filters, snapshots, Prometheus and OpenMetrics exposition, OTLP encoding and ingestion, the export pipeline, health, service level objectives, tracing, events, logging and the binders |
+| `kollect-core` | `com.davils:kollect-core` | The library: registry, meters, filters, snapshots, Prometheus and OpenMetrics exposition, OTLP encoding and ingestion, SIEM records (ECS JSON lines and CEF), the export pipeline, health, service level objectives, tracing, events, logging and the binders |
 | `build-logic` | - | One convention plugin per concern, composed by `kollect.kotlin-library` for the module and `kollect.root` for the root project; they hold nothing but `plugins { }` and `kreate { }` |
 
 `kollect-core` builds on `com.davils:kore-core`, `com.davils:kore-kheck`, `com.davils:konfetti-core` and
@@ -96,6 +96,8 @@ baseline, for main and test sources alike. Build scripts and `build-logic` follo
   - Messages are constant sentences and never interpolated. Field keys come from `LogKeys.kt`; enums are written by
     name. Text from callers, such as family names, appears only as a field value.
   - Label values are never logged. Ingestion sources and the messages of failures appear only on opt-in.
+    SIEM records are the exception: an ingestion record always carries its `Source`, because attributing senders is
+    their purpose.
   - A new observation or a new failure of foreign code gets its log record and a test of its level, logger and fields.
   - `LoggingCostTest` keeps the disabled path free of allocations.
 - **No HTTP.** kollect produces and consumes bytes with a content type and HTTP status codes. Routes, servers, clients
