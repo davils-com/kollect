@@ -20,8 +20,8 @@ import com.davils.kollect.core.name.LabelKey
 
 private const val FIRST_PRINTABLE: Char = ' '
 private const val DELETE: Char = '\u007F'
-private const val LINE_SEPARATOR: Char = ' '
-private const val PARAGRAPH_SEPARATOR: Char = ' '
+private const val LINE_SEPARATOR: Char = '\u2028'
+private const val PARAGRAPH_SEPARATOR: Char = '\u2029'
 private const val HEX_RADIX: Int = 16
 private const val UNICODE_DIGITS: Int = 4
 private const val PAIR_WIDTH: Int = 2

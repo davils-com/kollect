@@ -24,6 +24,9 @@ import io.kotest.matchers.shouldBe
 private const val QUOTE: Char = '"'
 private const val ESCAPE: Char = '\\'
 
+private fun backslashesBefore(text: String, index: Int): Int =
+    text.substring(startIndex = 0, endIndex = index).takeLastWhile { character -> character == ESCAPE }.length
+
 class SiemEscapingTest : FunSpec({
     test("escapes JSON strings by RFC 8259") {
         SiemEscaping.jsonString("""a"b\c""") shouldBe """"a\"b\\c""""
@@ -38,6 +41,14 @@ class SiemEscapingTest : FunSpec({
         SiemEscaping.jsonString("\uDC00x") shouldBe """"\udc00x""""
         SiemEscaping.jsonString("\uD800\uD800") shouldBe """"\ud800\ud800""""
         SiemEscaping.jsonString("é中😀") shouldBe """"é中😀""""
+    }
+
+    test("handles empty text and lone surrogates") {
+        SiemEscaping.jsonString("") shouldBe "${QUOTE}$QUOTE"
+        SiemEscaping.cefHeader("") shouldBe ""
+        SiemEscaping.cefValue("") shouldBe ""
+        SiemEscaping.jsonString("\uD800😀") shouldBe "${QUOTE}${ESCAPE}ud800😀$QUOTE"
+        SiemEscaping.cefValue("a\uD800b") shouldBe "a\uD800b"
     }
 
     test("escapes the CEF header") {
@@ -57,7 +68,7 @@ class SiemEscapingTest : FunSpec({
             value.contains('\n') shouldBe false
             value.contains('\r') shouldBe false
             value.indices.filter { index -> value[index] == '=' }.forEach { index ->
-                (index > 0 && value[index - 1] == '\\') shouldBe true
+                backslashesBefore(value, index) % 2 shouldBe 1
             }
         }
     }
