@@ -114,6 +114,7 @@ libraries:
       - '**/slo/Objective.kt'
       - '**/slo/RatioSample.kt'
       - '**/siem/Device.kt'
+      - '**/siem/SiemEncoderBuilder.kt'
   # The compiler rejects an explicit Unit return type as redundant under warnings as errors.
   LibraryCodeMustSpecifyReturnType:
     active: true
@@ -180,6 +181,7 @@ style:
       - '**/slo/Objective.kt'
       - '**/slo/RatioSample.kt'
       - '**/siem/Device.kt'
+      - '**/siem/SiemEncoderBuilder.kt'
   # The compiler rejects an explicit Unit return type as redundant under warnings as errors.
   OptionalUnit:
     active: false
