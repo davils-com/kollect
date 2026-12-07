@@ -21,12 +21,10 @@ import com.davils.kollect.core.exposition.ExpositionResult
 import com.davils.kollect.core.exposition.RefusedFamily
 import com.davils.kore.kheck.LogLevel
 import com.davils.kore.kheck.Logger
-import com.davils.kore.kheck.record.LogValue
 
 private const val WRITTEN: String = "An exposition was written"
 private const val FAMILIES_REFUSED: String = "An exposition left out families it could not write"
 private const val REFUSED: String = "An exposition was refused because it exceeds a limit"
-private const val MAXIMUM_NAMES: Int = 8
 
 internal class ExpositionLog(val writer: LogWriter) {
     private val exposition: Logger = writer.child("exposition")
@@ -47,17 +45,13 @@ internal class ExpositionLog(val writer: LogWriter) {
             WRITTEN
         }
         if (report.refused.isEmpty() || !writer.isEnabled(exposition, LogLevel.Warn)) return
-        val shown = report.refused.filterNot { family -> writer.isSilenced(family.name.value) }
+        val shown = writer.shownFamilies(report.refused)
         if (shown.isNotEmpty()) refusedFamilies(shown)
     }
 
     private fun refusedFamilies(refused: List<RefusedFamily>) {
-        val problems = refused.groupingBy { family -> family.problem }.eachCount()
-        val names = refused.take(MAXIMUM_NAMES).map { family -> LogValue.Text(family.name.value) }
         writer.write(exposition, LogLevel.Warn) {
-            field(name = COUNT_KEY, value = refused.size)
-            counts(PROBLEMS_KEY, problems.mapValues { (_, count) -> count.toLong() })
-            field(name = REFUSED_FAMILIES_KEY, value = LogValue.Items(names))
+            refusedFamilyFields(refused)
             FAMILIES_REFUSED
         }
     }
