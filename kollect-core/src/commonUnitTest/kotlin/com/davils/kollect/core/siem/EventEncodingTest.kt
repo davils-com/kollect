@@ -59,13 +59,20 @@ private const val FAILURE: String = "failure"
 private const val DATABASE: String = "db"
 private const val HEALTH_ACTION: String = "health-status-changed"
 private const val INGESTION_ACTION: String = "ingestion"
+private const val REGISTRY_DATASET: String = "kollect.registry"
+private const val HEALTH_DATASET: String = "kollect.health"
+private const val INGESTION_DATASET: String = "kollect.ingestion"
+private const val HEALTH_TITLE: String = "Health status changed"
+private const val INGESTION_TITLE: String = "OTLP ingestion"
 private const val LONG_NAME_LENGTH: Int = 100_000
 private const val LONG_PAYLOAD_LIMIT: Int = 2_048
 private const val SIGNATURE_FIELD: Int = 4
+private const val NAME_FIELD: Int = 5
 private const val SEVERITY_FIELD: Int = 6
 private val SEVERITY: Regex = Regex(""""severity":(\d+)""")
 private val ACTION: Regex = Regex(""""action":"([^"]*)"""")
 private val OUTCOME: Regex = Regex(""""outcome":"([^"]*)"""")
+private val DATASET: Regex = Regex(""""dataset":"([^"]*)"""")
 
 private val encoder: SiemEncoder = siemEncoder { device = DEVICE }
 
@@ -149,8 +156,16 @@ private val REFUSALS: List<Triple<Refusal, String, String?>> = listOf(
     Triple(first = Refusal.Closed, second = "Closed", third = null),
 )
 
-private fun registryRow(event: RegistryEvent, action: String, severity: Int, outcome: String): EventRow = EventRow(
+private fun registryRow(
+    event: RegistryEvent,
+    action: String,
+    title: String,
+    severity: Int,
+    outcome: String,
+): EventRow = EventRow(
+    dataset = REGISTRY_DATASET,
     action = action,
+    title = title,
     severity = severity,
     outcome = outcome,
     encode = { siem, format -> siem.encode(format = format, event = event, at = AT) },
@@ -159,7 +174,9 @@ private fun registryRow(event: RegistryEvent, action: String, severity: Int, out
 private fun healthRow(path: String?, to: HealthStatus, severity: Int, outcome: String): EventRow {
     val event = HealthEvent.StatusChanged(path = path, from = HealthStatus.Degraded, to = to)
     return EventRow(
+        dataset = HEALTH_DATASET,
         action = HEALTH_ACTION,
+        title = HEALTH_TITLE,
         severity = severity,
         outcome = outcome,
         encode = { siem, format -> siem.encode(format = format, event = event, at = AT) },
@@ -167,7 +184,9 @@ private fun healthRow(path: String?, to: HealthStatus, severity: Int, outcome: S
 }
 
 private fun ingestionRow(verdict: IngestVerdict, severity: Int, outcome: String): EventRow = EventRow(
+    dataset = INGESTION_DATASET,
     action = INGESTION_ACTION,
+    title = INGESTION_TITLE,
     severity = severity,
     outcome = outcome,
     encode = { siem, format ->
@@ -186,36 +205,42 @@ private val ROWS: List<EventRow> = listOf(
     registryRow(
         event = RegistryEvent.FamilyDeclared(descriptor),
         action = "family-declared",
+        title = "Family declared",
         severity = 1,
         outcome = SUCCESS,
     ),
     registryRow(
         event = RegistryEvent.FamilyRemoved(NAME),
         action = "family-removed",
+        title = "Family removed",
         severity = 1,
         outcome = SUCCESS,
     ),
     registryRow(
         event = refused("a"),
         action = "declaration-refused",
+        title = "Declaration refused",
         severity = 4,
         outcome = FAILURE,
     ),
     registryRow(
         event = RegistryEvent.FamilyOverflowed(NAME),
         action = "family-overflowed",
+        title = "Family overflowed",
         severity = 6,
         outcome = FAILURE,
     ),
     registryRow(
         event = RegistryEvent.FamilyUnreadable(NAME, Unreadability.Stalled),
         action = "family-unreadable",
+        title = "Family unreadable",
         severity = 6,
         outcome = FAILURE,
     ),
     registryRow(
         event = RegistryEvent.MeasurementsRejected(Rejection.Negative, 3L),
         action = "measurements-rejected",
+        title = "Measurements rejected",
         severity = 4,
         outcome = FAILURE,
     ),
@@ -280,14 +305,16 @@ class EventEncodingTest : FunSpec({
         payload.contentType shouldBe "text/plain; charset=utf-8"
     }
 
-    test("maps every event to its action, severity and outcome") {
+    test("maps every event to its dataset, action, name, severity and outcome") {
         ROWS.forEach { row ->
             val ecs = textOf(row.encode(encoder, SiemFormat.Ecs))
+            captured(DATASET, ecs) shouldBe row.dataset
             captured(ACTION, ecs) shouldBe row.action
             captured(SEVERITY, ecs) shouldBe row.severity.toString()
             captured(OUTCOME, ecs) shouldBe row.outcome
             val header = cefHeader(textOf(row.encode(encoder, SiemFormat.Cef)))
             header[SIGNATURE_FIELD] shouldBe row.action
+            header[NAME_FIELD] shouldBe row.title
             header[SEVERITY_FIELD] shouldBe row.severity.toString()
         }
     }

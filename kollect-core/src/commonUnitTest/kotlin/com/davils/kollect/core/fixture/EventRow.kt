@@ -21,7 +21,9 @@ import com.davils.kollect.core.siem.SiemEncoder
 import com.davils.kollect.core.siem.SiemFormat
 
 internal data class EventRow(
+    val dataset: String,
     val action: String,
+    val title: String,
     val severity: Int,
     val outcome: String,
     val encode: (SiemEncoder, SiemFormat) -> Payload,
