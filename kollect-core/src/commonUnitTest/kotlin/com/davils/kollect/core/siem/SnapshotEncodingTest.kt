@@ -24,7 +24,9 @@ import com.davils.kollect.core.fixture.jsonKeyPaths
 import com.davils.kollect.core.fixture.jsonValue
 import com.davils.kollect.core.fixture.parseJson
 import com.davils.kollect.core.internal.siem.ECS_VERSION
-import com.davils.kollect.core.internal.text.TextRules
+import com.davils.kollect.core.internal.siem.LINE_SEPARATOR
+import com.davils.kollect.core.internal.siem.PARAGRAPH_SEPARATOR
+import com.davils.kollect.core.internal.siem.SiemText
 import com.davils.kollect.core.limit.ExpositionLimits
 import com.davils.kollect.core.limit.expositionLimits
 import com.davils.kollect.core.meter.Descriptor
@@ -75,11 +77,14 @@ private const val CEF_CUMULATIVE: String = "kollect.metric.temporality=Cumulativ
 private const val CEF_START_TIME: String = "kollect.metric.start=2023-11-14T22:13:10.250Z"
 private const val ECS_LABEL_VALUE: String = "labels.value"
 private const val CEF_LABEL_VALUE: String = "kollect.label.value"
+private const val IDLE: String = "Idle"
 
 private val AT: Instant = Instant.fromEpochSeconds(SNAPSHOT_SECONDS)
 private val START: Instant = Instant.fromEpochMilliseconds(START_MILLISECONDS)
 private val OBSERVED: Instant = Instant.fromEpochMilliseconds(OBSERVED_MILLISECONDS)
 private val DEVICE: Device = Device(vendor = "Acme", product = "billing", version = "4.2.0")
+private val SEPARATORS: List<Char> = listOf(LINE_SEPARATOR, PARAGRAPH_SEPARATOR)
+private val WRITABLE: List<String> = HostileFragments.all.filter(SiemText::isWritable)
 
 private val encoder: SiemEncoder = siemEncoder { device = DEVICE }
 
@@ -234,6 +239,7 @@ private fun cefLine(vararg fields: String): String = CEF_START + fields.joinToSt
 private fun checkHostileLine(format: SiemFormat, fragment: String) {
     val line = encoder.textOf(format, snapshotOf(gaugeFamily(labelsOf(VALUE to fragment))))
     line.indexOf('\n') shouldBe line.length - 1
+    SEPARATORS.forEach { separator -> line shouldNotContain separator.toString() }
     when (format) {
         SiemFormat.Ecs -> {
             val document = parseJson(line.removeSuffix(LINE_END))
@@ -325,15 +331,26 @@ class SnapshotEncodingTest : FunSpec({
     }
 
     test("escapes hostile label values exactly once") {
-        val writable = HostileFragments.all.filter { fragment -> TextRules.firstInvalidIndex(fragment) < 0 }
-        writable.forEach { fragment ->
+        WRITABLE.forEach { fragment ->
             SiemFormat.entries.forEach { format -> checkHostileLine(format = format, fragment = fragment) }
+        }
+    }
+
+    test("refuses a family whose label values or states hold a line or paragraph separator") {
+        SEPARATORS.forEach { separator ->
+            val text = "x${separator}CEF:0|Evil|forged|1|metric|Forged|10|"
+            val badLabel = snapshotOf(gaugeFamily(labelsOf(VALUE to text)))
+            val badState = snapshotOf(stateFamily(listOf(IDLE, text)))
+            SiemFormat.entries.forEach { format ->
+                problemOf(format, badLabel) shouldBe FamilyProblem.InvalidText
+                problemOf(format, badState) shouldBe FamilyProblem.InvalidText
+            }
         }
     }
 
     test("refuses a family whose labels or states cannot be written") {
         val badLabel = snapshotOf(gaugeFamily(labelsOf(VALUE to UNWRITABLE)))
-        val badState = snapshotOf(stateFamily(listOf("Bu\nsy", "Idle")))
+        val badState = snapshotOf(stateFamily(listOf("Bu\nsy", IDLE)))
         SiemFormat.entries.forEach { format ->
             problemOf(format, badLabel) shouldBe FamilyProblem.InvalidText
             problemOf(format, badState) shouldBe FamilyProblem.InvalidText

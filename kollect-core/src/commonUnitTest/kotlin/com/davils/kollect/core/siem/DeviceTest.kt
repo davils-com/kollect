@@ -16,6 +16,8 @@
 
 package com.davils.kollect.core.siem
 
+import com.davils.kollect.core.internal.siem.LINE_SEPARATOR
+import com.davils.kollect.core.internal.siem.PARAGRAPH_SEPARATOR
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.text.SafeText
 import io.kotest.assertions.throwables.shouldThrow
@@ -55,6 +57,16 @@ class DeviceTest : FunSpec({
             val failure = shouldThrow<IllegalArgumentException> { deviceOf(vendor = hostile) }
             failure.message.orEmpty() shouldContain SafeText.quoted(hostile)
             failure.message.orEmpty() shouldNotContain "\n"
+        }
+    }
+
+    test("refuses line and paragraph separators in every value") {
+        listOf(LINE_SEPARATOR, PARAGRAPH_SEPARATOR).forEach { separator ->
+            val hostile = "Ac${separator}me"
+            shouldThrow<IllegalArgumentException> { deviceOf(vendor = hostile) }
+            shouldThrow<IllegalArgumentException> { deviceOf(product = hostile) }
+            val failure = shouldThrow<IllegalArgumentException> { deviceOf(version = hostile) }
+            failure.message.orEmpty() shouldNotContain separator.toString()
         }
     }
 

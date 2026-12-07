@@ -75,8 +75,10 @@ public class SiemEncoder internal constructor(
      *
      * A family is refused, and written without any record, when two of its label keys become the same ECS label key
      * once `.` is replaced by `_` ([FamilyProblem.NameCollision]), or when a label value that is not redacted or one of
-     * its state names holds a control character or a lone surrogate ([FamilyProblem.InvalidText]). Both formats refuse
-     * the same families. Every refused family is listed in [ExpositionReport.refused].
+     * its state names holds a control character, a lone surrogate, U+2028 LINE SEPARATOR or U+2029 PARAGRAPH SEPARATOR
+     * ([FamilyProblem.InvalidText]). Such text is refused rather than changed, so no reader that splits lines on U+2028
+     * or U+2029 sees a forged record. Both formats refuse the same families. Every refused family is listed in
+     * [ExpositionReport.refused].
      *
      * The whole call is refused, with nothing written, when the points exceed [ExpositionLimits.maximumSeries] or the
      * encoded bytes exceed [ExpositionLimits.maximumBytes] of [limits]; nothing is truncated.

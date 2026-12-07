@@ -16,7 +16,7 @@
 
 package com.davils.kollect.core.siem
 
-import com.davils.kollect.core.internal.text.TextRules
+import com.davils.kollect.core.internal.siem.SiemText
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.text.SafeText
 
@@ -30,13 +30,16 @@ private const val HASH_FACTOR: Int = 31
  * exposes the metrics. The CEF header carries all three; ECS records carry them as `observer.vendor`,
  * `observer.product` and `observer.version`.
  *
- * Vendor and product have 1 to 63 characters, the version 1 to 31. No value holds a control character or a lone
- * surrogate. Pipes and backslashes are allowed: the CEF header escapes them. A device is immutable and safe to share
+ * Vendor and product have 1 to 63 characters, the version 1 to 31. No value holds a control character, a lone
+ * surrogate, U+2028 LINE SEPARATOR or U+2029 PARAGRAPH SEPARATOR, so no value can end a line for a reader that splits
+ * on them. Pipes and backslashes are allowed: the CEF header escapes them. A device is immutable and safe to share
  * between threads.
  *
  * @property vendor the vendor of the application.
  * @property product the product name of the application.
  * @property version the version of the application.
+ * @throws IllegalArgumentException if the vendor or the product is empty or longer than 63 characters, the version is
+ *   empty or longer than 31 characters, or any of them holds a control character, a lone surrogate, U+2028 or U+2029.
  * @since 2.1.0
  */
 public class Device(public val vendor: String, public val product: String, public val version: String) {
@@ -80,9 +83,10 @@ public class Device(public val vendor: String, public val product: String, publi
         "Device(${SafeText.text(vendor)}, ${SafeText.text(product)}, ${SafeText.text(version)})"
 
     private fun requireValid(field: String, value: String, maximumLength: Int) {
-        val isValid = value.length in 1..maximumLength && TextRules.firstInvalidIndex(value) < 0
+        val isValid = value.length in 1..maximumLength && SiemText.isWritable(value)
         require(isValid) {
-            "device $field ${quoted(value)} is no text of 1 to $maximumLength characters without control characters"
+            "device $field ${quoted(value)} is no text of 1 to $maximumLength characters " +
+                "without control characters or line separators"
         }
     }
 

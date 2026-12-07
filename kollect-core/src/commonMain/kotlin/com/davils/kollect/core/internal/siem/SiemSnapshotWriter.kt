@@ -25,7 +25,6 @@ import com.davils.kollect.core.exposition.FamilyProblem
 import com.davils.kollect.core.exposition.LabelRedaction
 import com.davils.kollect.core.exposition.RefusedFamily
 import com.davils.kollect.core.internal.exposition.BoundedBytes
-import com.davils.kollect.core.internal.text.TextRules
 import com.davils.kollect.core.limit.ExpositionLimits
 import com.davils.kollect.core.meter.Descriptor
 import com.davils.kollect.core.siem.Device
@@ -81,7 +80,7 @@ internal class SiemSnapshotWriter(
 
     private fun hasInvalidText(descriptor: Descriptor, records: List<SiemRecord>): Boolean {
         val values = records.flatMap { record -> record.labels.map(Pair<*, String>::second) }
-        return (values + descriptor.states).any { text -> TextRules.firstInvalidIndex(text) >= 0 }
+        return (values + descriptor.states).any { text -> !SiemText.isWritable(text) }
     }
 
     private fun accept(records: List<SiemRecord>) {
