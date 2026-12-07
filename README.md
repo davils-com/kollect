@@ -128,9 +128,10 @@ same way, and `siem.encode(SiemFormat.Ecs, registry.snapshot())` writes one reco
 `ExpositionResult` as an exposition. Events carry no time, so you pass the one at which you received them.
 
 - **Escaping.** Every text is escaped once for its format, so a label value, a declaration name or a health path can
-  neither end a line, add a field nor break the CEF header. Caller text in an event is cut to 256 characters and
-  written without control characters; a family whose label values or state names hold control characters or lone
-  surrogates is refused and listed in the report, never altered.
+  neither end a line, add a field nor break the CEF header. Caller text in an event is cut to 256 characters with a
+  visible marker and written without control characters; a family whose label values or state names hold control
+  characters, lone surrogates or the line separators U+2028 and U+2029 is refused and listed in the report, never
+  altered, so a reader that splits lines on them sees no forged record.
 - **Redaction.** Labels whose key looks sensitive are written as `****`, as in every exposition; `redaction` changes
   that. Event records never carry label values.
 - **The `Source`.** An ingestion record always carries the `Source` the application authenticated, as
@@ -138,6 +139,10 @@ same way, and `siem.encode(SiemFormat.Ecs, registry.snapshot())` writes one reco
 - **Limits.** A snapshot is encoded within the `ExpositionLimits` of the encoder: past its series or bytes the whole
   call is refused with the limit it exceeded, and nothing is truncated. An event record is bounded by construction and
   never refused.
+- **Numbers in Elasticsearch.** kollect writes whole numbers without a decimal point, such as `3` rather than `3.0`.
+  Elasticsearch maps a field from the first document that carries it, so a counter that starts at `3` becomes a
+  `long` field and later values such as `2.5` lose their fraction. Map the numeric fields of `kollect.metric`, that is
+  `value`, `sum`, `min`, `max` and `bounds`, as `double` in an index template before the first record arrives.
 
 ## Service level objectives
 
