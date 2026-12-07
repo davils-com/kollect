@@ -19,24 +19,30 @@ package com.davils.kollect.core.siem
 import com.davils.kollect.core.Payload
 import com.davils.kollect.core.event.HealthEvent
 import com.davils.kollect.core.event.RegistryEvent
+import com.davils.kollect.core.exposition.ExpositionReport
+import com.davils.kollect.core.exposition.ExpositionResult
+import com.davils.kollect.core.exposition.FamilyProblem
 import com.davils.kollect.core.exposition.LabelRedaction
 import com.davils.kollect.core.internal.log.LogWriter
 import com.davils.kollect.core.internal.siem.CefLine
 import com.davils.kollect.core.internal.siem.EcsLine
 import com.davils.kollect.core.internal.siem.EventRecords
 import com.davils.kollect.core.internal.siem.SiemRecord
+import com.davils.kollect.core.internal.siem.SiemSnapshotWriter
 import com.davils.kollect.core.limit.ExpositionLimits
 import com.davils.kollect.core.log.MetricLogging
 import com.davils.kollect.core.otlp.Ingestion
 import com.davils.kollect.core.otlp.Source
+import com.davils.kollect.core.snapshot.MetricsSnapshot
 import kotlin.time.Instant
 
 /**
- * Writes the events of kollect as lines a SIEM reads: ECS JSON lines or CEF.
+ * Writes metric snapshots and the events of kollect as lines a SIEM reads: ECS JSON lines or CEF.
  *
  * Every record is one line that ends in a line feed. The encoder escapes every text it writes for the format, so text
- * from a caller, such as a declaration name or a health path, can neither end a line nor add a field; text is cut to
- * 256 characters and written without control characters. Label values never appear in event records.
+ * from a caller, such as a label value, a declaration name or a health path, can neither end a line nor add a field.
+ * Caller text in an event is cut to 256 characters and written without control characters; a label value is written
+ * whole, and a family with a label value that cannot be written is refused. Label values never appear in event records.
  *
  * An encoder is immutable and safe to use from many threads.
  *
@@ -59,6 +65,35 @@ public class SiemEncoder internal constructor(
      * @since 2.1.0
      */
     public val loggingFailures: Long get() = writer.failureCount
+
+    /**
+     * Writes every point of [snapshot] as one record, one line per point, in the order of its families and points.
+     *
+     * A record carries the time of the snapshot, the family's name, kind and unit, the labels of the point and its
+     * values. Labels whose key [redaction] matches are written as `****`. Families in [MetricsSnapshot.unreadable]
+     * produce no record.
+     *
+     * A family is refused, and written without any record, when two of its label keys become the same ECS label key
+     * once `.` is replaced by `_` ([FamilyProblem.NameCollision]), or when a label value that is not redacted or one of
+     * its state names holds a control character or a lone surrogate ([FamilyProblem.InvalidText]). Both formats refuse
+     * the same families. Every refused family is listed in [ExpositionReport.refused].
+     *
+     * The whole call is refused, with nothing written, when the points exceed [ExpositionLimits.maximumSeries] or the
+     * encoded bytes exceed [ExpositionLimits.maximumBytes] of [limits]; nothing is truncated.
+     *
+     * Label values are escaped once for the format, so a hostile value can neither end a line nor add a field.
+     * The call keeps no state and is safe to make from many threads.
+     *
+     * @param format the format.
+     * @param snapshot the snapshot.
+     * @return [ExpositionResult.Written] with the payload in the content type of [format] and the report, or
+     *   [ExpositionResult.Refused] that names the limit the call exceeded.
+     * @since 2.1.0
+     */
+    public fun encode(format: SiemFormat, snapshot: MetricsSnapshot): ExpositionResult {
+        val writer = SiemSnapshotWriter(format = format, device = device, limits = limits, redaction = redaction)
+        return writer.write(snapshot)
+    }
 
     /**
      * Writes a registry event as one record.
