@@ -16,11 +16,15 @@
 
 package com.davils.kollect.core.internal.log
 
+import com.davils.kollect.core.Payload
 import com.davils.kollect.core.export.DropReason
+import com.davils.kollect.core.exposition.ExpositionReport
+import com.davils.kollect.core.exposition.ExpositionResult
 import com.davils.kollect.core.fixture.DisabledLogger
 import com.davils.kollect.core.fixture.counterOf
 import com.davils.kollect.core.fixture.loggingTo
 import com.davils.kollect.core.fixture.testRegistry
+import com.davils.kollect.core.siem.SiemFormat
 import com.davils.kollect.core.snapshot.MetricsSnapshot
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.comparables.shouldBeLessThan
@@ -33,7 +37,7 @@ import com.sun.management.ThreadMXBean as AllocationBean
 private const val WARM_UP: Int = 20_000
 private const val CALLS: Int = 200_000
 private const val BUDGET_BYTES: Long = 64L * 1024L
-private const val RECORDS_PER_CALL: Long = 11L
+private const val RECORDS_PER_CALL: Long = 12L
 private const val POINTS: Long = 10L
 private const val SERIES: Int = 3
 
@@ -55,6 +59,9 @@ class LoggingCostTest : FunSpec({
         val export = ExportLog(writer)
         val health = HealthLog(writer)
         val ingest = IngestLog(writer)
+        val siem = SiemLog(writer)
+        val payload = Payload(ByteArray(0), "text/plain")
+        val written = ExpositionResult.Written(payload, ExpositionReport(0, 0, emptyList()))
         val snapshot = MetricsSnapshot(Instant.fromEpochSeconds(0L), emptyList())
         val cause = IllegalStateException("failed")
         val tick = 1.milliseconds
@@ -71,6 +78,7 @@ class LoggingCostTest : FunSpec({
                 registry.snapshot(snapshot, SERIES)
                 health.indicatorTimedOut(path = "db", timeout = tick)
                 ingest.expired(1L)
+                siem.wrote(SiemFormat.Ecs, written)
             }
         }
         val allocated = allocatedBy { calls ->

@@ -64,6 +64,9 @@ internal const val FORMAT_KEY: String = "kollect.exposition.format"
 internal const val PROBLEMS_KEY: String = "kollect.exposition.problems"
 internal const val REFUSED_FAMILIES_KEY: String = "kollect.exposition.refused_families"
 
+internal const val SIEM_FORMAT_KEY: String = "kollect.siem.format"
+internal const val RECORDS_KEY: String = "kollect.siem.records"
+
 internal const val BINDER_KEY: String = "kollect.binder"
 internal const val DISPATCHER_KEY: String = "kollect.binder.dispatcher"
 internal const val MONITOR_KEY: String = "kollect.binder.monitor"

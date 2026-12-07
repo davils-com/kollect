@@ -24,6 +24,7 @@ import com.davils.kollect.core.exposition.ExpositionResult
 import com.davils.kollect.core.exposition.FamilyProblem
 import com.davils.kollect.core.exposition.LabelRedaction
 import com.davils.kollect.core.internal.log.LogWriter
+import com.davils.kollect.core.internal.log.SiemLog
 import com.davils.kollect.core.internal.siem.EventRecords
 import com.davils.kollect.core.internal.siem.SiemRecord
 import com.davils.kollect.core.internal.siem.SiemSnapshotWriter
@@ -56,14 +57,14 @@ public class SiemEncoder internal constructor(
     public val redaction: LabelRedaction,
     logging: MetricLogging,
 ) {
-    private val writer: LogWriter = LogWriter(logging)
+    private val log: SiemLog = SiemLog(LogWriter(logging))
 
     /**
      * The calls of the logger of [SiemEncoderBuilder.logging] that threw; such a call never disturbs an encoding.
      *
      * @since 2.1.0
      */
-    public val loggingFailures: Long get() = writer.failureCount
+    public val loggingFailures: Long get() = log.writer.failureCount
 
     /**
      * Writes every point of [snapshot] as one record, one line per point, in the order of its families and points.
@@ -91,7 +92,9 @@ public class SiemEncoder internal constructor(
      */
     public fun encode(format: SiemFormat, snapshot: MetricsSnapshot): ExpositionResult {
         val writer = SiemSnapshotWriter(format = format, device = device, limits = limits, redaction = redaction)
-        return writer.write(snapshot)
+        val result = writer.write(snapshot)
+        log.wrote(format, result)
+        return result
     }
 
     /**
