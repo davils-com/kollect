@@ -141,8 +141,57 @@ same way, and `siem.encode(SiemFormat.Ecs, registry.snapshot())` writes one reco
   never refused.
 - **Numbers in Elasticsearch.** kollect writes whole numbers without a decimal point, such as `3` rather than `3.0`.
   Elasticsearch maps a field from the first document that carries it, so a counter that starts at `3` becomes a
-  `long` field and later values such as `2.5` lose their fraction. Map the numeric fields of `kollect.metric`, that is
-  `value`, `sum`, `min`, `max` and `bounds`, as `double` in an index template before the first record arrives.
+  `long` field and later values such as `2.5` lose their fraction, and a field that starts with a fraction becomes a
+  32-bit `float` that rounds large counters. Map the fields of `kollect` in an index template before the first record
+  arrives.
+
+A component template for the fields of kollect, created with `PUT _component_template/kollect` and composed into the
+index template of the data stream together with the ECS templates of Elastic for `@timestamp`, `event`, `observer` and
+`labels`:
+
+```json
+{
+  "template": {
+    "mappings": {
+      "dynamic_templates": [
+        { "kollect_rejected": { "path_match": "kollect.ingestion.rejected.*", "mapping": { "type": "long" } } },
+        {
+          "kollect_text": {
+            "path_match": "kollect.*",
+            "match_mapping_type": "string",
+            "mapping": { "type": "keyword" }
+          }
+        }
+      ],
+      "properties": {
+        "kollect": {
+          "properties": {
+            "metric": {
+              "properties": {
+                "value": { "type": "double" },
+                "sum": { "type": "double" },
+                "min": { "type": "double" },
+                "max": { "type": "double" },
+                "bounds": { "type": "double" },
+                "count": { "type": "long" },
+                "bucket_counts": { "type": "long" },
+                "start": { "type": "date" },
+                "observed_at": { "type": "date" }
+              }
+            },
+            "rejection": { "properties": { "count": { "type": "long" } } },
+            "ingestion": { "properties": { "status_code": { "type": "long" }, "accepted": { "type": "long" } } }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+The numbers of a metric are `double` and its counts `long`; the rejected points of an ingestion are keyed by reason
+and mapped as `long` by the first dynamic template; every other field of kollect is a `keyword`. CEF needs nothing of
+this: its extension carries every value as text.
 
 ## Service level objectives
 
