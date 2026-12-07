@@ -47,6 +47,7 @@ import com.davils.kore.testing.HostileFragments
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
+import io.kotest.matchers.string.shouldEndWith
 import kotlin.time.Instant
 
 private val AT: Instant = Instant.fromEpochMilliseconds(1_700_000_000_000L)
@@ -66,6 +67,7 @@ private const val HEALTH_TITLE: String = "Health status changed"
 private const val INGESTION_TITLE: String = "OTLP ingestion"
 private const val LONG_NAME_LENGTH: Int = 100_000
 private const val LONG_PAYLOAD_LIMIT: Int = 2_048
+private const val CUT_MARKER: String = "…(+99744 chars)"
 private const val SIGNATURE_FIELD: Int = 4
 private const val NAME_FIELD: Int = 5
 private const val SEVERITY_FIELD: Int = 6
@@ -389,11 +391,15 @@ class EventEncodingTest : FunSpec({
         }
     }
 
-    test("bounds a very long declaration name") {
-        val event = refused("x".repeat(LONG_NAME_LENGTH))
+    test("bounds a very long declaration name and marks the cut") {
+        val longName = "x".repeat(LONG_NAME_LENGTH)
+        val event = refused(longName)
         SiemFormat.entries.forEach { format ->
-            val size = lineOf(format = format, event = event).encodeToByteArray().size
-            (size < LONG_PAYLOAD_LIMIT) shouldBe true
+            val line = lineOf(format = format, event = event)
+            (line.encodeToByteArray().size < LONG_PAYLOAD_LIMIT) shouldBe true
+            val written = kollectLeaves(format = format, line = line)[DECLARATION_NAME].orEmpty()
+            written shouldBe SafeText.text(longName)
+            written shouldEndWith CUT_MARKER
         }
     }
 
