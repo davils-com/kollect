@@ -41,13 +41,14 @@ import kotlin.time.Instant
  *
  * Every record is one line that ends in a line feed. The encoder escapes every text it writes for the format, so text
  * from a caller, such as a label value, a declaration name or a health path, can neither end a line nor add a field.
- * Caller text in an event is cut to 256 characters and written without control characters; a label value is written
- * whole, and a family with a label value that cannot be written is refused. Label values never appear in event records.
+ * Caller text in an event is cut to 256 characters with a visible marker and written without control characters; a
+ * label value is written whole, and a family with a label value that cannot be written is refused. Label values never
+ * appear in event records.
  *
  * An encoder is immutable and safe to use from many threads.
  *
  * @property device the device the records claim to come from.
- * @property limits the limits of every encoding.
+ * @property limits the limits of every snapshot encoding; events and ingestions are bounded by construction.
  * @property redaction which label values are redacted.
  * @since 2.1.0
  */
@@ -102,6 +103,10 @@ public class SiemEncoder internal constructor(
     /**
      * Writes a registry event as one record.
      *
+     * Caller text, such as a declaration name or a refusal detail, is cut to 256 characters with a visible marker and
+     * written without control characters, so the record stays bounded by construction; [limits] does not apply. The
+     * call never throws, keeps no state and is safe to make from many threads.
+     *
      * @param format the format.
      * @param event the event.
      * @param at the time of the event.
@@ -114,6 +119,10 @@ public class SiemEncoder internal constructor(
     /**
      * Writes a health event as one record.
      *
+     * The path of the member, which is caller text, is cut to 256 characters with a visible marker and written without
+     * control characters, so the record stays bounded by construction; [limits] does not apply. The call never throws,
+     * keeps no state and is safe to make from many threads.
+     *
      * @param format the format.
      * @param event the event.
      * @param at the time of the event.
@@ -125,6 +134,11 @@ public class SiemEncoder internal constructor(
 
     /**
      * Writes the result of an OTLP ingestion as one record.
+     *
+     * Unlike an event record, this record holds no caller text that is cut to 256 characters with a visible marker:
+     * the source has at most 128 characters of ASCII letters, digits, `.`, `_` and `-`, and every other field is a name
+     * of kollect or a count. The record is bounded by construction and [limits] does not apply. The call never throws,
+     * keeps no state and is safe to make from many threads.
      *
      * @param format the format.
      * @param ingestion the result.

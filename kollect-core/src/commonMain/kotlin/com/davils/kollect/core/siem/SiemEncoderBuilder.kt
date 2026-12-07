@@ -37,7 +37,8 @@ public class SiemEncoderBuilder internal constructor() {
     public var device: Device? = null
 
     /**
-     * The limits of every encoding; [ExpositionLimits.Default] by default.
+     * The limits of every snapshot encoding; [ExpositionLimits.Default] by default. They apply to snapshots only:
+     * events and ingestions are bounded by construction, since their caller text is cut to 256 characters.
      *
      * @since 2.1.0
      */
