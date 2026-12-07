@@ -99,14 +99,14 @@ class DecodingTest : FunSpec({
     test("a counter that restarts twice keeps its total") {
         val ingestion = otlpIngestion(testClock()) { acceptFamily(ITEMS, MeterKind.Counter, MeasureUnit.NONE) }
         listOf(
-            THREE to NOW_NANOS - THREE_NANOS,
-            1.0 to NOW_NANOS - 2L,
-            HALF to NOW_NANOS - 1L,
-        ).forEach { (value, time) ->
+            NumberSpec(THREE, time = NOW_NANOS - THREE_NANOS),
+            NumberSpec(1.0, time = NOW_NANOS - 2L),
+            NumberSpec(HALF, time = NOW_NANOS - 1L),
+        ).forEach { point ->
             val body = requestWithResource(resource = {}) {
                 metric(
                     ITEMS,
-                ) { sum(isMonotonic = true, temporality = CUMULATIVE) { number(NumberSpec(value, time = time)) } }
+                ) { sum(isMonotonic = true, temporality = CUMULATIVE) { number(point) } }
             }
             ingestion.ingest(tenant, PROTOBUF, body)
         }

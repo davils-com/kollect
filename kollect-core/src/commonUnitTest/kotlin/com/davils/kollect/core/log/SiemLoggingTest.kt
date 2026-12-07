@@ -82,10 +82,10 @@ private fun gauge(name: String, labels: Labels): FamilySnapshot {
     return FamilySnapshot(descriptor, Temporality.Cumulative, listOf(point))
 }
 
-private fun plain(name: String): FamilySnapshot = gauge(name, Labels.EMPTY)
+private fun plainFamily(): FamilySnapshot = gauge(QUEUE_SIZE, Labels.EMPTY)
 
-private fun colliding(name: String): FamilySnapshot =
-    gauge(name, Labels(listOf(LabelKey.of("a.b"), LabelKey.of("a_b")), listOf("x", "y")))
+private fun collidingFamily(): FamilySnapshot =
+    gauge(BAD_FAMILY, Labels(listOf(LabelKey.of("a.b"), LabelKey.of("a_b")), listOf("x", "y")))
 
 private fun snapshotOf(vararg families: FamilySnapshot): MetricsSnapshot = MetricsSnapshot(AT, families.asList())
 
@@ -98,7 +98,7 @@ class SiemLoggingTest : FunSpec({
     test("a written snapshot logs one debug record and one warning for refused families") {
         val logger = RecordingLogger()
         val encoder = encoderTo(logger)
-        val result = encoder.encode(SiemFormat.Ecs, snapshotOf(plain(QUEUE_SIZE), colliding(BAD_FAMILY)))
+        val result = encoder.encode(SiemFormat.Ecs, snapshotOf(plainFamily(), collidingFamily()))
         val bytes = result.shouldBeInstanceOf<ExpositionResult.Written>().payload.size
         logger.lines shouldContainExactly listOf(
             "Debug kollect.siem: $WRITTEN",
@@ -123,7 +123,7 @@ class SiemLoggingTest : FunSpec({
             device = DEVICE
             logging = loggingTo(logger) { silence(BAD_FAMILY) }
         }
-        encoder.encode(SiemFormat.Cef, snapshotOf(plain(QUEUE_SIZE), colliding(BAD_FAMILY)))
+        encoder.encode(SiemFormat.Cef, snapshotOf(plainFamily(), collidingFamily()))
         logger.of(FAMILIES_REFUSED).size shouldBe 0
     }
 
@@ -134,7 +134,7 @@ class SiemLoggingTest : FunSpec({
             limits = expositionLimits { maximumBytes = SMALL }
             logging = loggingTo(logger)
         }
-        encoder.encode(SiemFormat.Cef, snapshotOf(plain(QUEUE_SIZE)))
+        encoder.encode(SiemFormat.Cef, snapshotOf(plainFamily()))
         logger.lines shouldContainExactly listOf("Warn kollect.siem: $REFUSED")
         val refused = logger.single(REFUSED)
         refused.level shouldBe LogLevel.Warn
@@ -164,7 +164,7 @@ class SiemLoggingTest : FunSpec({
         val logger = RecordingLogger()
         val encoder = encoderTo(logger)
         val labels = Labels(listOf(LabelKey.of("user")), listOf(SECRET_VALUE))
-        val snapshot = snapshotOf(gauge(QUEUE_SIZE, labels), colliding(BAD_FAMILY))
+        val snapshot = snapshotOf(gauge(QUEUE_SIZE, labels), collidingFamily())
         SiemFormat.entries.forEach { format -> encoder.encode(format, snapshot) }
         logger.records.forEach { record -> record.fields.toString() shouldNotContain SECRET_VALUE }
         logger.records.forEach { record -> record.message shouldNotContain SECRET_VALUE }

@@ -34,8 +34,7 @@ private const val GATEWAY_TIMEOUT: Int = 504
 
 private val RETRYABLE: Set<Int> = setOf(REQUEST_TIMEOUT, TOO_MANY_REQUESTS, BAD_GATEWAY, UNAVAILABLE, GATEWAY_TIMEOUT)
 private val THROTTLING: Set<Int> = setOf(TOO_MANY_REQUESTS, UNAVAILABLE)
-private val CLIENT_ERRORS: IntRange = 400..499
-private val SERVER_ERRORS: IntRange = 500..599
+private val ERROR_STATUSES: IntRange = 400..599
 private const val BIG: Int = 70_000
 
 class DeliveryTest : FunSpec({
@@ -54,7 +53,7 @@ class DeliveryTest : FunSpec({
     }
 
     test("retries exactly the statuses of the OTLP table and rejects every other 4xx and 5xx") {
-        (CLIENT_ERRORS + SERVER_ERRORS).forEach { status ->
+        ERROR_STATUSES.forEach { status ->
             val delivery = OtlpResponses.deliveryOf(status, retryAfter = 2.seconds)
             withClue("status $status") { delivery::class shouldBe expectedOf(status) }
         }
