@@ -47,5 +47,5 @@ internal fun LoggedRecord.texts(key: String): List<String> {
 
 internal fun LoggedRecord.counts(key: String): Map<String, Long> {
     val entries = fields[key] as? LogValue.Entries ?: return emptyMap()
-    return entries.values.mapValues { entry -> (entry.value as LogValue.Integer).value }
+    return entries.values.mapValues { (_, value) -> (value as LogValue.Integer).value }
 }

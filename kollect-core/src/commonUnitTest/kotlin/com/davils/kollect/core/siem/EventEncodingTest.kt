@@ -158,11 +158,6 @@ private val REFUSALS: List<Triple<Refusal, String, String?>> = listOf(
     Triple(first = Refusal.Closed, second = "Closed", third = null),
 )
 
-private fun refusalLeavesOf(row: Triple<Refusal, String, String?>): Map<String, String> {
-    val detail = row.third?.let { value -> REFUSAL_DETAIL to value }
-    return listOfNotNull(REFUSAL_KIND to row.second, detail).toMap()
-}
-
 private fun registryRow(
     event: RegistryEvent,
     action: String,
@@ -351,12 +346,12 @@ class EventEncodingTest : FunSpec({
     }
 
     test("writes the kind and the detail of every refusal") {
-        REFUSALS.forEach { row ->
-            val expected = refusalLeavesOf(row)
+        REFUSALS.forEach { (refusal, kind, detail) ->
+            val expected = listOfNotNull(REFUSAL_KIND to kind, detail?.let { value -> REFUSAL_DETAIL to value })
             SiemFormat.entries.forEach { format ->
-                val payload = encoder.encode(format = format, event = detailOf(row.first), at = AT)
+                val payload = encoder.encode(format = format, event = detailOf(refusal), at = AT)
                 val leaves = leavesOf(format = format, payload = payload)
-                leaves.filterKeys { key -> key.startsWith("kollect.refusal.") } shouldBe expected
+                leaves.filterKeys { key -> key.startsWith("kollect.refusal.") } shouldBe expected.toMap()
             }
         }
     }

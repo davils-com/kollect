@@ -34,9 +34,9 @@ internal fun jsonValue(document: Any?, path: String): Any? =
 
 internal fun jsonKeyPaths(value: Any?, prefix: String = ""): List<String> {
     if (value !is Map<*, *>) return emptyList()
-    return value.entries.flatMap { entry ->
-        val path = "$prefix${keyOf(checkNotNull(entry.key))}"
-        listOf(path) + jsonKeyPaths(value = entry.value, prefix = "$path.")
+    return value.entries.flatMap { (key, child) ->
+        val path = "$prefix${keyOf(checkNotNull(key))}"
+        listOf(path) + jsonKeyPaths(value = child, prefix = "$path.")
     }
 }
 
@@ -81,8 +81,8 @@ private fun decodeCef(raw: String): String =
 
 private fun flatten(prefix: String, value: Any?): Map<String, String> {
     if (value !is Map<*, *>) return mapOf(prefix to (value?.toString() ?: NULL_TEXT))
-    return value.entries.fold(emptyMap()) { leaves, entry ->
-        leaves + flatten(prefix = "$prefix.${keyOf(checkNotNull(entry.key))}", value = entry.value)
+    return value.entries.fold(emptyMap()) { leaves, (key, child) ->
+        leaves + flatten(prefix = "$prefix.${keyOf(checkNotNull(key))}", value = child)
     }
 }
 

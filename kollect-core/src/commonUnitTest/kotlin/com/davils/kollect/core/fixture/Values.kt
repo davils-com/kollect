@@ -21,8 +21,7 @@ import io.kotest.matchers.shouldNotBe
 import io.kotest.matchers.string.shouldNotBeEmpty
 
 internal fun checkValue(equal: Pair<Any, Any>, vararg different: Any) {
-    val value = equal.first
-    val same = equal.second
+    val (value, same) = equal
     value shouldBe same
     value.hashCode() shouldBe same.hashCode()
     (value == "other") shouldBe false
