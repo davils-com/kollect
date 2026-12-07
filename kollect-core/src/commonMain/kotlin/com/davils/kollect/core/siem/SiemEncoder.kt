@@ -24,11 +24,10 @@ import com.davils.kollect.core.exposition.ExpositionResult
 import com.davils.kollect.core.exposition.FamilyProblem
 import com.davils.kollect.core.exposition.LabelRedaction
 import com.davils.kollect.core.internal.log.LogWriter
-import com.davils.kollect.core.internal.siem.CefLine
-import com.davils.kollect.core.internal.siem.EcsLine
 import com.davils.kollect.core.internal.siem.EventRecords
 import com.davils.kollect.core.internal.siem.SiemRecord
 import com.davils.kollect.core.internal.siem.SiemSnapshotWriter
+import com.davils.kollect.core.internal.siem.siemLine
 import com.davils.kollect.core.limit.ExpositionLimits
 import com.davils.kollect.core.log.MetricLogging
 import com.davils.kollect.core.otlp.Ingestion
@@ -141,10 +140,7 @@ public class SiemEncoder internal constructor(
     override fun toString(): String = "SiemEncoder($device)"
 
     private fun payloadOf(format: SiemFormat, record: SiemRecord): Payload {
-        val line = when (format) {
-            SiemFormat.Ecs -> EcsLine.of(record = record, device = device)
-            SiemFormat.Cef -> CefLine.of(record = record, device = device)
-        }
+        val line = siemLine(format = format, record = record, device = device)
         return Payload(line.encodeToByteArray(), format.contentType)
     }
 }

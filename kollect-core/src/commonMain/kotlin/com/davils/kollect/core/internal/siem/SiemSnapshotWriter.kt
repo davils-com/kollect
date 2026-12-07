@@ -92,10 +92,7 @@ internal class SiemSnapshotWriter(
         families += 1
     }
 
-    private fun lineOf(record: SiemRecord): String = when (format) {
-        SiemFormat.Ecs -> EcsLine.of(record = record, device = device)
-        SiemFormat.Cef -> CefLine.of(record = record, device = device)
-    }
+    private fun lineOf(record: SiemRecord): String = siemLine(format = format, record = record, device = device)
 
     private fun refuse(family: FamilySnapshot, problem: FamilyProblem) {
         refused.add(RefusedFamily(family.descriptor.name, problem))

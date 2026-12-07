@@ -43,6 +43,8 @@ import com.davils.kollect.core.snapshot.Point
 import com.davils.kollect.core.snapshot.StateSetPoint
 import com.davils.kollect.core.snapshot.SumPoint
 import com.davils.kollect.core.snapshot.Temporality
+import com.davils.kollect.core.snapshot.Unreadability
+import com.davils.kollect.core.snapshot.Unreadable
 import com.davils.kore.testing.HostileFragments
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
@@ -331,7 +333,7 @@ class SnapshotEncodingTest : FunSpec({
 
     test("refuses a family whose labels or states cannot be written") {
         val badLabel = snapshotOf(gaugeFamily(labelsOf(VALUE to UNWRITABLE)))
-        val badState = snapshotOf(stateFamily(listOf("Idle", "Bu\nsy")))
+        val badState = snapshotOf(stateFamily(listOf("Bu\nsy", "Idle")))
         SiemFormat.entries.forEach { format ->
             problemOf(format, badLabel) shouldBe FamilyProblem.InvalidText
             problemOf(format, badState) shouldBe FamilyProblem.InvalidText
@@ -372,6 +374,31 @@ class SnapshotEncodingTest : FunSpec({
         SiemFormat.entries.forEach { format ->
             seriesLimited(SERIES_LIMIT).written(format, snapshot).report.series shouldBe SERIES_LIMIT
             seriesLimited(SERIES_LIMIT - 1).refusedLimit(format, snapshot) shouldBe MAXIMUM_SERIES
+        }
+    }
+
+    test("writes the families after a refused one") {
+        val snapshot = snapshotOf(
+            gaugeFamily(labelsOf(VALUE to UNWRITABLE)),
+            stateFamily(Mode.entries.map(Mode::name)),
+        )
+        SiemFormat.entries.forEach { format ->
+            val written = encoder.written(format, snapshot)
+            linesOf(written.payload.copyBytes().decodeToString()).size shouldBe 1
+            val report = written.report
+            report.families shouldBe 1
+            report.refused.size shouldBe 1
+            report.refused.single().name shouldBe MetricName.of(GAUGE)
+        }
+    }
+
+    test("writes no record for an unreadable family") {
+        val unreadable = Unreadable(name = MetricName.of(GAUGE), reason = Unreadability.Stalled)
+        val snapshot = MetricsSnapshot(AT, emptyList(), listOf(unreadable))
+        SiemFormat.entries.forEach { format ->
+            val written = encoder.written(format, snapshot)
+            written.payload.size shouldBe 0
+            written.report.families shouldBe 0
         }
     }
 
