@@ -45,6 +45,15 @@ private val targets: Arb<Double> =
     Arb.numericDouble(min = Objective.MINIMUM_TARGET, max = Objective.MAXIMUM_TARGET)
 private val THRESHOLD: Duration = 300.milliseconds
 
+private fun builderKeptBeyondItsBlock(): ObjectiveBuilder? {
+    var captured: ObjectiveBuilder? = null
+    objective {
+        target = THREE_NINES
+        captured = this
+    }
+    return captured
+}
+
 private fun codeOf(configure: ObjectiveBuilder.() -> Unit): ViolationCode {
     val failure = shouldThrow<ValidationException> { objective(configure) }
     val violations = failure.report.violations
@@ -98,12 +107,7 @@ class ObjectiveTest : FunSpec({
     }
 
     test("cannot be changed once it was built") {
-        var captured: ObjectiveBuilder? = null
-        objective {
-            target = THREE_NINES
-            captured = this
-        }
-        val builder = captured.shouldBeInstanceOf<ObjectiveBuilder>()
+        val builder = builderKeptBeyondItsBlock().shouldBeInstanceOf<ObjectiveBuilder>()
         shouldThrow<IllegalStateException> { builder.target = TWO_NINES }
         shouldThrow<IllegalStateException> { builder.threshold = THRESHOLD }
     }

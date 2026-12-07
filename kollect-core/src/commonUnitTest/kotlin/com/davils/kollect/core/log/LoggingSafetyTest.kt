@@ -68,6 +68,12 @@ private val failures: List<() -> Throwable> = listOf(
     { CancellationException(BROKEN) },
 )
 
+private fun builderKeptBeyondItsBlock(): MetricLoggingBuilder? {
+    var opened: MetricLoggingBuilder? = null
+    metricLogging { opened = this }
+    return opened
+}
+
 private fun violationOf(configure: MetricLoggingBuilder.() -> Unit): ViolationCode {
     val report = shouldThrow<ValidationException> { metricLogging(configure) }.report
     return report.violations.single().code
@@ -111,9 +117,7 @@ class LoggingSafetyTest : FunSpec({
     }
 
     test("a closed builder refuses every change") {
-        var opened: MetricLoggingBuilder? = null
-        metricLogging { opened = this }
-        val builder = opened.shouldNotBeNull()
+        val builder = builderKeptBeyondItsBlock().shouldNotBeNull()
         shouldThrow<IllegalStateException> { builder.logger = Logger.None }
         shouldThrow<IllegalStateException> { builder.failures = FailureLogging.Full }
         shouldThrow<IllegalStateException> { builder.areSourcesLogged = true }

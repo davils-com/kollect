@@ -50,6 +50,19 @@ private fun written(block: ProtoWriter.() -> Unit): ByteArray {
     return writer.toByteArray()
 }
 
+private fun nestedTooDeep(): ByteArray {
+    val leaf = written { string(FIELD, "leaf") }
+    return (0..ProtoReader.HARD_DEPTH).fold(leaf) { nested, _ -> written { bytes(FIELD, nested) } }
+}
+
+private fun descendAll(start: ProtoReader) {
+    var reader = start
+    repeat(ProtoReader.HARD_DEPTH + 1) {
+        reader.next()
+        reader = reader.message()
+    }
+}
+
 private fun ProtoReader.skipAll() {
     while (hasMore) {
         next()
@@ -149,14 +162,7 @@ class WireTest : FunSpec({
         }
 
         test("that nests too deep or works too hard is malformed") {
-            var nested = written { string(FIELD, "leaf") }
-            repeat(ProtoReader.HARD_DEPTH + 1) { nested = written { bytes(FIELD, nested) } }
-            var reader = readerOf(nested)
-            val descend: () -> Unit = {
-                reader.next()
-                reader = reader.message()
-            }
-            shouldThrow<Malformed> { repeat(ProtoReader.HARD_DEPTH + 1) { descend() } }
+            shouldThrow<Malformed> { descendAll(readerOf(nestedTooDeep())) }
             shouldThrow<Malformed> { readerOf(written { repeat(LIMIT) { uint64(FIELD, 1L) } }, budget = 1L).skipAll() }
             val packed = readerOf(written { packedFixed64(FIELD, List(LIMIT) { 1L }) }, budget = 2L)
             packed.next()

@@ -25,6 +25,7 @@ import com.davils.kollect.core.fixture.testRegistry
 import com.davils.kollect.core.limit.registryLimits
 import com.davils.kollect.core.name.MetricName
 import com.davils.kollect.core.snapshot.Unreadability
+import com.davils.kore.testing.TestClock
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldContainExactly
@@ -32,36 +33,46 @@ import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 import kotlin.time.Duration.Companion.seconds
+import kotlin.time.Instant
 
 private const val POOL: String = "pool.size"
 private const val SENT: String = "bytes.sent"
 private const val TEN: Double = 10.0
 private const val THREE: Double = 3.0
 
+private fun gaugesAfterTheSizeChanged(registry: MeterRegistry): List<Double> {
+    var size = THREE
+    registry.observedGauge(POOL, { labelKeys("pool") }) {
+        observe(size, "main")
+        observe(size + 1.0, "spare")
+    }
+    size = TEN
+    return registry.gauges(POOL)
+}
+
+private fun startsWhileTheSumGrowsAndFalls(registry: MeterRegistry, clock: TestClock): List<Instant> {
+    var sent = TEN
+    registry.observedCounter(SENT) { observe(sent) }
+    val first = registry.points(SENT).single().start
+    clock.advanceBy(1.seconds)
+    sent = TEN + 1.0
+    val grown = registry.points(SENT).single().start
+    sent = 1.0
+    clock.advanceBy(1.seconds)
+    val fallen = registry.points(SENT).single().start
+    return listOf(first, grown, fallen)
+}
+
 class ObservedTest : FunSpec({
     test("an observed gauge reports what its callback observes at the snapshot") {
-        val registry = testRegistry()
-        var size = THREE
-        registry.observedGauge(POOL, { labelKeys("pool") }) {
-            observe(size, "main")
-            observe(size + 1.0, "spare")
-        }
-        size = TEN
-        registry.gauges(POOL) shouldContainExactly listOf(TEN, TEN + 1.0)
+        gaugesAfterTheSizeChanged(testRegistry()) shouldContainExactly listOf(TEN, TEN + 1.0)
     }
 
     test("an observed counter starts its series anew when the sum falls") {
         val clock = testClock()
-        val registry = testRegistry(clock)
-        var sent = TEN
-        registry.observedCounter(SENT) { observe(sent) }
-        val first = registry.points(SENT).single().start
-        clock.advanceBy(1.seconds)
-        sent = TEN + 1.0
-        registry.points(SENT).single().start shouldBe first
-        sent = 1.0
-        clock.advanceBy(1.seconds)
-        registry.points(SENT).single().start shouldNotBe first
+        val starts = startsWhileTheSumGrowsAndFalls(testRegistry(clock), clock)
+        starts[1] shouldBe starts.first()
+        starts.last() shouldNotBe starts.first()
     }
 
     test("an observed up-down counter reports sums that fall") {

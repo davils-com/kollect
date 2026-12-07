@@ -40,6 +40,18 @@ import kotlinx.coroutines.currentCoroutineContext
 private const val REQUESTS: String = "http.requests"
 private const val PUBLISHED: Long = 7L
 
+private suspend fun evaluateInTurn(bus: EventBus, healths: List<Health>) {
+    var health = healths.first()
+    val registry = healthRegistry {
+        events(bus)
+        indicator("pool") { health }
+    }
+    healths.forEach { next ->
+        health = next
+        registry.evaluate()
+    }
+}
+
 private suspend fun withBus(block: suspend (EventBus) -> Unit) {
     val scope = CoroutineScope(currentCoroutineContext() + Job())
     try {
@@ -82,15 +94,7 @@ class EventTest : FunSpec({
 
     test("a health registry publishes changes of a status") {
         withBus { bus ->
-            var health = Health.Up
-            val registry = healthRegistry {
-                events(bus)
-                indicator("pool") { health }
-            }
-            registry.evaluate()
-            registry.evaluate()
-            health = Health.down()
-            registry.evaluate()
+            evaluateInTurn(bus, listOf(Health.Up, Health.Up, Health.down()))
             bus[MetricTopics.HEALTH].metrics.published shouldBe 2L
         }
     }

@@ -51,6 +51,13 @@ private const val CONTINUE: Int = 100
 private const val MANY: Int = 20
 private const val FAMILIES: Int = 3
 
+private fun sinkKeptBeyondItsCallback(registry: MeterRegistry): ObservationSink? {
+    var kept: ObservationSink? = null
+    registry.observedGauge("pool.size") { kept = this }
+    registry.snapshot()
+    return kept
+}
+
 class BranchTest : FunSpec({
     coroutineTestScope = true
 
@@ -94,10 +101,7 @@ class BranchTest : FunSpec({
 
     test("a sink kept beyond its callback takes nothing") {
         val registry = testRegistry()
-        var kept: ObservationSink? = null
-        registry.observedGauge("pool.size") { kept = this }
-        registry.snapshot()
-        kept?.observe(1.0)
+        sinkKeptBeyondItsCallback(registry)?.observe(1.0)
         registry.points("pool.size").shouldBeEmpty()
     }
 

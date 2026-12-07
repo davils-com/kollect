@@ -35,6 +35,7 @@ import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 import kotlinx.coroutines.runInterruptible
 import java.util.concurrent.CountDownLatch
+import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.concurrent.TimeUnit
 import kotlin.concurrent.thread
@@ -58,6 +59,17 @@ private fun MetricsSnapshot.latency(): HistogramPoint {
     return point.shouldBeInstanceOf<HistogramPoint>()
 }
 
+private fun readWhileRecording(registry: MeterRegistry, pool: ExecutorService) {
+    var previous = 0L
+    while (!pool.isTerminated) {
+        val point = registry.snapshot().latency()
+        point.bucketCounts.sum() shouldBe point.count
+        (point.count >= previous) shouldBe true
+        previous = point.count
+        pool.shutdown()
+    }
+}
+
 class ConcurrencyTest : FunSpec({
     test("a histogram stays consistent while many threads record and a reader reads") {
         val registry = meterRegistry()
@@ -71,14 +83,7 @@ class ConcurrencyTest : FunSpec({
             }
         }
         start.countDown()
-        var previous = 0L
-        while (!pool.isTerminated) {
-            val point = registry.snapshot().latency()
-            point.bucketCounts.sum() shouldBe point.count
-            (point.count >= previous) shouldBe true
-            previous = point.count
-            pool.shutdown()
-        }
+        readWhileRecording(registry, pool)
         runInterruptible { pool.awaitTermination(WAIT_SECONDS, TimeUnit.SECONDS) }
         val final = registry.snapshot().latency()
         final.count shouldBe (THREADS * RECORDS).toLong()

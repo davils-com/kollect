@@ -40,6 +40,18 @@ private const val STATUS: String = "kollect.health.status"
 private const val SWITCH: String = "switch"
 private const val NOT_UP_EVALUATIONS: Int = 3
 
+private suspend fun evaluateInTurn(logger: RecordingLogger, healths: List<Health>) {
+    var health = healths.first()
+    val registry = healthRegistry {
+        logging = loggingTo(logger)
+        indicator(SWITCH) { health }
+    }
+    healths.forEach { next ->
+        health = next
+        registry.evaluate()
+    }
+}
+
 class HealthLoggingTest : FunSpec({
     coroutineTestScope = true
 
@@ -63,19 +75,8 @@ class HealthLoggingTest : FunSpec({
 
     test("a change of status is written at the level of the new status, once per change") {
         val logger = RecordingLogger()
-        var health = Health.Up
-        val registry = healthRegistry {
-            logging = loggingTo(logger)
-            indicator(SWITCH) { health }
-        }
-        registry.evaluate()
-        health = Health.degraded(ReasonCode.Reported)
-        registry.evaluate()
-        registry.evaluate()
-        health = Health.down()
-        registry.evaluate()
-        health = Health.Up
-        registry.evaluate()
+        val degraded = Health.degraded(ReasonCode.Reported)
+        evaluateInTurn(logger, listOf(Health.Up, degraded, degraded, Health.down(), Health.Up))
         val changes = logger.of(CHANGED)
         changes.map { record -> record.level } shouldContainExactly listOf(
             LogLevel.Warn,
