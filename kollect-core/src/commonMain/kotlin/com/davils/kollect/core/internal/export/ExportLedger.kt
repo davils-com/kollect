@@ -22,6 +22,8 @@ import com.davils.kollect.core.export.DropReason
 import com.davils.kollect.core.export.ExportAccounting
 import kotlin.concurrent.atomics.AtomicLong
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
+import kotlin.concurrent.atomics.minusAssign
+import kotlin.concurrent.atomics.plusAssign
 
 internal class ExportLedger {
     private val produced: AtomicLong = AtomicLong(0L)
@@ -31,20 +33,20 @@ internal class ExportLedger {
     private val dropped: List<AtomicLong> = DropReason.entries.map { AtomicLong(0L) }
 
     fun produced(points: Long) {
-        produced.addAndFetch(points)
-        pending.addAndFetch(points)
+        produced += points
+        pending += points
     }
 
     fun delivered(points: Long, rejectedPoints: Long) {
         val refused = rejectedPoints.coerceIn(minimumValue = 0L, maximumValue = points)
-        pending.addAndFetch(-points)
-        delivered.addAndFetch(points - refused)
-        rejected.addAndFetch(refused)
+        pending -= points
+        delivered += points - refused
+        rejected += refused
     }
 
     fun dropped(points: Long, reason: DropReason) {
-        pending.addAndFetch(-points)
-        dropped[reason.ordinal].addAndFetch(points)
+        pending -= points
+        dropped[reason.ordinal] += points
     }
 
     fun accounting(): ExportAccounting = ExportAccounting(

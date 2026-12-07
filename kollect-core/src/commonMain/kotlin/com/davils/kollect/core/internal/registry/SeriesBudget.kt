@@ -20,6 +20,7 @@ package com.davils.kollect.core.internal.registry
 
 import kotlin.concurrent.atomics.AtomicInt
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
+import kotlin.concurrent.atomics.minusAssign
 
 internal class SeriesBudget(private val limit: Int) {
     private val used: AtomicInt = AtomicInt(0)
@@ -35,6 +36,6 @@ internal class SeriesBudget(private val limit: Int) {
     private fun taken(current: Int): Boolean = used.compareAndSet(expectedValue = current, newValue = current + 1)
 
     fun release(count: Int) {
-        used.addAndFetch(-count)
+        used -= count
     }
 }

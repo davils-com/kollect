@@ -29,6 +29,7 @@ import com.davils.kore.core.concurrency.guard
 import com.davils.kore.core.failure.isolated
 import kotlin.concurrent.atomics.AtomicLong
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
+import kotlin.concurrent.atomics.plusAssign
 
 private const val MAXIMUM_PENDING: Int = 1_024
 
@@ -50,14 +51,14 @@ internal class Outbox<T : Event>(bus: EventBus, key: TopicKey<T>) {
                 }
             }
         }
-        if (!isAdded) rejectedCount.addAndFetch(1L)
+        if (!isAdded) rejectedCount += 1L
     }
 
     fun flush() {
         val events = guard.locked { pending.toList().also { pending.clear() } }
         events.forEach { event ->
             val result = isolated { topic.offer(event) }.getOrNull()
-            if (result !is PublishResult.Published) rejectedCount.addAndFetch(1L)
+            if (result !is PublishResult.Published) rejectedCount += 1L
         }
     }
 
