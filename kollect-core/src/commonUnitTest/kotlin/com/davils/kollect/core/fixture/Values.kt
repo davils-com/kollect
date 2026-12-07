@@ -21,13 +21,14 @@ import io.kotest.matchers.shouldNotBe
 import io.kotest.matchers.string.shouldNotBeEmpty
 
 internal fun checkValue(equal: Pair<Any, Any>, vararg different: Any) {
-    val (value, same) = equal
+    val value = equal.first
+    val same = equal.second
     value shouldBe same
     value.hashCode() shouldBe same.hashCode()
     (value == "other") shouldBe false
     value.toString().shouldNotBeEmpty()
     different.forEach { other ->
         value shouldNotBe other
-        other.hashCode()
+        val _ = other.hashCode()
     }
 }

@@ -21,6 +21,7 @@ package com.davils.kollect.core.internal.cell
 import kotlin.concurrent.atomics.AtomicLong
 import kotlin.concurrent.atomics.AtomicLongArray
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
+import kotlin.concurrent.atomics.plusAssign
 
 internal class PhasedBuffer(bucketCount: Int) {
     val buckets: AtomicLongArray = AtomicLongArray(bucketCount)
@@ -30,19 +31,21 @@ internal class PhasedBuffer(bucketCount: Int) {
     val max: AtomicLong = AtomicLong(Double.NEGATIVE_INFINITY.toRawBits())
 
     fun record(bucket: Int, value: Double) {
-        buckets.addAndFetchAt(bucket, 1L)
+        val _ = buckets.addAndFetchAt(bucket, 1L)
         sum.addDouble(value)
         min.lowerTo(value)
         max.raiseTo(value)
-        count.addAndFetch(1L)
+        count += 1L
     }
 
     fun mergeInto(other: PhasedBuffer, copy: LongArray) {
-        copy.forEachIndexed { bucket, counted -> other.buckets.addAndFetchAt(bucket, counted) }
+        copy.forEachIndexed { bucket, counted ->
+            val _ = other.buckets.addAndFetchAt(bucket, counted)
+        }
         other.sum.addDouble(sum.loadDouble())
         other.min.lowerTo(min.loadDouble())
         other.max.raiseTo(max.loadDouble())
-        other.count.addAndFetch(count.load())
+        other.count += count.load()
     }
 
     fun copyBuckets(): LongArray = LongArray(buckets.size) { bucket -> buckets.loadAt(bucket) }
