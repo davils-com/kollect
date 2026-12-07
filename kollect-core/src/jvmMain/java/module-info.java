@@ -39,6 +39,7 @@ module com.davils.kollect.core {
     exports com.davils.kollect.core.meter;
     exports com.davils.kollect.core.name;
     exports com.davils.kollect.core.otlp;
+    exports com.davils.kollect.core.siem;
     exports com.davils.kollect.core.slo;
     exports com.davils.kollect.core.snapshot;
     exports com.davils.kollect.core.trace;

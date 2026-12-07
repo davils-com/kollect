@@ -199,6 +199,19 @@ final enum class com.davils.kollect.core.otlp/IngestVerdict : kotlin/Enum<com.da
     final fun values(): kotlin/Array<com.davils.kollect.core.otlp/IngestVerdict> // com.davils.kollect.core.otlp/IngestVerdict.values|values#static(){}[0]
 }
 
+final enum class com.davils.kollect.core.siem/SiemFormat : kotlin/Enum<com.davils.kollect.core.siem/SiemFormat> { // com.davils.kollect.core.siem/SiemFormat|null[0]
+    enum entry Cef // com.davils.kollect.core.siem/SiemFormat.Cef|null[0]
+    enum entry Ecs // com.davils.kollect.core.siem/SiemFormat.Ecs|null[0]
+
+    final val contentType // com.davils.kollect.core.siem/SiemFormat.contentType|{}contentType[0]
+        final fun <get-contentType>(): kotlin/String // com.davils.kollect.core.siem/SiemFormat.contentType.<get-contentType>|<get-contentType>(){}[0]
+    final val entries // com.davils.kollect.core.siem/SiemFormat.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kollect.core.siem/SiemFormat> // com.davils.kollect.core.siem/SiemFormat.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.davils.kollect.core.siem/SiemFormat // com.davils.kollect.core.siem/SiemFormat.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.davils.kollect.core.siem/SiemFormat> // com.davils.kollect.core.siem/SiemFormat.values|values#static(){}[0]
+}
+
 final enum class com.davils.kollect.core.snapshot/Temporality : kotlin/Enum<com.davils.kollect.core.snapshot/Temporality> { // com.davils.kollect.core.snapshot/Temporality|null[0]
     enum entry Cumulative // com.davils.kollect.core.snapshot/Temporality.Cumulative|null[0]
     enum entry Delta // com.davils.kollect.core.snapshot/Temporality.Delta|null[0]
@@ -1471,6 +1484,53 @@ final class com.davils.kollect.core.otlp/ResourceBuilder { // com.davils.kollect
     final fun attribute(kotlin/String, kotlin/String) // com.davils.kollect.core.otlp/ResourceBuilder.attribute|attribute(kotlin.String;kotlin.String){}[0]
 }
 
+final class com.davils.kollect.core.siem/Device { // com.davils.kollect.core.siem/Device|null[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin/String) // com.davils.kollect.core.siem/Device.<init>|<init>(kotlin.String;kotlin.String;kotlin.String){}[0]
+
+    final val product // com.davils.kollect.core.siem/Device.product|{}product[0]
+        final fun <get-product>(): kotlin/String // com.davils.kollect.core.siem/Device.product.<get-product>|<get-product>(){}[0]
+    final val vendor // com.davils.kollect.core.siem/Device.vendor|{}vendor[0]
+        final fun <get-vendor>(): kotlin/String // com.davils.kollect.core.siem/Device.vendor.<get-vendor>|<get-vendor>(){}[0]
+    final val version // com.davils.kollect.core.siem/Device.version|{}version[0]
+        final fun <get-version>(): kotlin/String // com.davils.kollect.core.siem/Device.version.<get-version>|<get-version>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kollect.core.siem/Device.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kollect.core.siem/Device.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kollect.core.siem/Device.toString|toString(){}[0]
+}
+
+final class com.davils.kollect.core.siem/SiemEncoder { // com.davils.kollect.core.siem/SiemEncoder|null[0]
+    final val device // com.davils.kollect.core.siem/SiemEncoder.device|{}device[0]
+        final fun <get-device>(): com.davils.kollect.core.siem/Device // com.davils.kollect.core.siem/SiemEncoder.device.<get-device>|<get-device>(){}[0]
+    final val limits // com.davils.kollect.core.siem/SiemEncoder.limits|{}limits[0]
+        final fun <get-limits>(): com.davils.kollect.core.limit/ExpositionLimits // com.davils.kollect.core.siem/SiemEncoder.limits.<get-limits>|<get-limits>(){}[0]
+    final val loggingFailures // com.davils.kollect.core.siem/SiemEncoder.loggingFailures|{}loggingFailures[0]
+        final fun <get-loggingFailures>(): kotlin/Long // com.davils.kollect.core.siem/SiemEncoder.loggingFailures.<get-loggingFailures>|<get-loggingFailures>(){}[0]
+    final val redaction // com.davils.kollect.core.siem/SiemEncoder.redaction|{}redaction[0]
+        final fun <get-redaction>(): com.davils.kollect.core.exposition/LabelRedaction // com.davils.kollect.core.siem/SiemEncoder.redaction.<get-redaction>|<get-redaction>(){}[0]
+
+    final fun encode(com.davils.kollect.core.siem/SiemFormat, com.davils.kollect.core.event/HealthEvent, kotlin.time/Instant): com.davils.kollect.core/Payload // com.davils.kollect.core.siem/SiemEncoder.encode|encode(com.davils.kollect.core.siem.SiemFormat;com.davils.kollect.core.event.HealthEvent;kotlin.time.Instant){}[0]
+    final fun encode(com.davils.kollect.core.siem/SiemFormat, com.davils.kollect.core.event/RegistryEvent, kotlin.time/Instant): com.davils.kollect.core/Payload // com.davils.kollect.core.siem/SiemEncoder.encode|encode(com.davils.kollect.core.siem.SiemFormat;com.davils.kollect.core.event.RegistryEvent;kotlin.time.Instant){}[0]
+    final fun encode(com.davils.kollect.core.siem/SiemFormat, com.davils.kollect.core.otlp/Ingestion, com.davils.kollect.core.otlp/Source, kotlin.time/Instant): com.davils.kollect.core/Payload // com.davils.kollect.core.siem/SiemEncoder.encode|encode(com.davils.kollect.core.siem.SiemFormat;com.davils.kollect.core.otlp.Ingestion;com.davils.kollect.core.otlp.Source;kotlin.time.Instant){}[0]
+    final fun encode(com.davils.kollect.core.siem/SiemFormat, com.davils.kollect.core.snapshot/MetricsSnapshot): com.davils.kollect.core.exposition/ExpositionResult // com.davils.kollect.core.siem/SiemEncoder.encode|encode(com.davils.kollect.core.siem.SiemFormat;com.davils.kollect.core.snapshot.MetricsSnapshot){}[0]
+    final fun toString(): kotlin/String // com.davils.kollect.core.siem/SiemEncoder.toString|toString(){}[0]
+}
+
+final class com.davils.kollect.core.siem/SiemEncoderBuilder { // com.davils.kollect.core.siem/SiemEncoderBuilder|null[0]
+    final var device // com.davils.kollect.core.siem/SiemEncoderBuilder.device|{}device[0]
+        final fun <get-device>(): com.davils.kollect.core.siem/Device? // com.davils.kollect.core.siem/SiemEncoderBuilder.device.<get-device>|<get-device>(){}[0]
+        final fun <set-device>(com.davils.kollect.core.siem/Device?) // com.davils.kollect.core.siem/SiemEncoderBuilder.device.<set-device>|<set-device>(com.davils.kollect.core.siem.Device?){}[0]
+    final var limits // com.davils.kollect.core.siem/SiemEncoderBuilder.limits|{}limits[0]
+        final fun <get-limits>(): com.davils.kollect.core.limit/ExpositionLimits // com.davils.kollect.core.siem/SiemEncoderBuilder.limits.<get-limits>|<get-limits>(){}[0]
+        final fun <set-limits>(com.davils.kollect.core.limit/ExpositionLimits) // com.davils.kollect.core.siem/SiemEncoderBuilder.limits.<set-limits>|<set-limits>(com.davils.kollect.core.limit.ExpositionLimits){}[0]
+    final var logging // com.davils.kollect.core.siem/SiemEncoderBuilder.logging|{}logging[0]
+        final fun <get-logging>(): com.davils.kollect.core.log/MetricLogging // com.davils.kollect.core.siem/SiemEncoderBuilder.logging.<get-logging>|<get-logging>(){}[0]
+        final fun <set-logging>(com.davils.kollect.core.log/MetricLogging) // com.davils.kollect.core.siem/SiemEncoderBuilder.logging.<set-logging>|<set-logging>(com.davils.kollect.core.log.MetricLogging){}[0]
+    final var redaction // com.davils.kollect.core.siem/SiemEncoderBuilder.redaction|{}redaction[0]
+        final fun <get-redaction>(): com.davils.kollect.core.exposition/LabelRedaction // com.davils.kollect.core.siem/SiemEncoderBuilder.redaction.<get-redaction>|<get-redaction>(){}[0]
+        final fun <set-redaction>(com.davils.kollect.core.exposition/LabelRedaction) // com.davils.kollect.core.siem/SiemEncoderBuilder.redaction.<set-redaction>|<set-redaction>(com.davils.kollect.core.exposition.LabelRedaction){}[0]
+}
+
 final class com.davils.kollect.core.slo/BurnCheck { // com.davils.kollect.core.slo/BurnCheck|null[0]
     final val firing // com.davils.kollect.core.slo/BurnCheck.firing|{}firing[0]
         final fun <get-firing>(): kotlin.collections/List<com.davils.kollect.core.slo/BurnWindow> // com.davils.kollect.core.slo/BurnCheck.firing.<get-firing>|<get-firing>(){}[0]
@@ -1868,6 +1928,7 @@ final fun com.davils.kollect.core.log/metricLogging(kotlin/Function1<com.davils.
 final fun com.davils.kollect.core.otlp/encodeOtlp(com.davils.kollect.core.snapshot/MetricsSnapshot, com.davils.kollect.core.otlp/Resource, com.davils.kollect.core.limit/ExportLimits = ...): com.davils.kollect.core.otlp/OtlpBatch // com.davils.kollect.core.otlp/encodeOtlp|encodeOtlp(com.davils.kollect.core.snapshot.MetricsSnapshot;com.davils.kollect.core.otlp.Resource;com.davils.kollect.core.limit.ExportLimits){}[0]
 final fun com.davils.kollect.core.otlp/otlpIngestion(kotlin.time/Clock = ..., kotlin/Function1<com.davils.kollect.core.otlp/OtlpIngestionBuilder, kotlin/Unit>): com.davils.kollect.core.otlp/OtlpIngestion // com.davils.kollect.core.otlp/otlpIngestion|otlpIngestion(kotlin.time.Clock;kotlin.Function1<com.davils.kollect.core.otlp.OtlpIngestionBuilder,kotlin.Unit>){}[0]
 final fun com.davils.kollect.core.otlp/resource(kotlin/String, kotlin/Function1<com.davils.kollect.core.otlp/ResourceBuilder, kotlin/Unit> = ...): com.davils.kollect.core.otlp/Resource // com.davils.kollect.core.otlp/resource|resource(kotlin.String;kotlin.Function1<com.davils.kollect.core.otlp.ResourceBuilder,kotlin.Unit>){}[0]
+final fun com.davils.kollect.core.siem/siemEncoder(kotlin/Function1<com.davils.kollect.core.siem/SiemEncoderBuilder, kotlin/Unit>): com.davils.kollect.core.siem/SiemEncoder // com.davils.kollect.core.siem/siemEncoder|siemEncoder(kotlin.Function1<com.davils.kollect.core.siem.SiemEncoderBuilder,kotlin.Unit>){}[0]
 final fun com.davils.kollect.core.slo/objective(kotlin/Function1<com.davils.kollect.core.slo/ObjectiveBuilder, kotlin/Unit>): com.davils.kollect.core.slo/Objective // com.davils.kollect.core.slo/objective|objective(kotlin.Function1<com.davils.kollect.core.slo.ObjectiveBuilder,kotlin.Unit>){}[0]
 final fun com.davils.kollect.core/meterRegistry(kotlin.time/Clock = ..., kotlin.time/TimeSource.WithComparableMarks = ..., kotlin/Function1<com.davils.kollect.core/MeterRegistryBuilder, kotlin/Unit> = ...): com.davils.kollect.core/MeterRegistry // com.davils.kollect.core/meterRegistry|meterRegistry(kotlin.time.Clock;kotlin.time.TimeSource.WithComparableMarks;kotlin.Function1<com.davils.kollect.core.MeterRegistryBuilder,kotlin.Unit>){}[0]
 final inline fun <#A: kotlin/Any?> (com.davils.kollect.core.meter/Timer).com.davils.kollect.core.meter/time(kotlin/Function0<#A>): #A // com.davils.kollect.core.meter/time|time@com.davils.kollect.core.meter.Timer(kotlin.Function0<0:0>){0§<kotlin.Any?>}[0]
