@@ -31,6 +31,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     collide once `.` becomes `_`, is refused and reported. A snapshot past the series or bytes of its
     `ExpositionLimits` is refused as a whole and never truncated; an event record is bounded by construction.
 
+### Changed
+
+- **kollect is built with Kotlin 2.5.0** and compiled with language and API version 2.5, so it needs Kotlin 2.5 or
+  newer. It ships with Kore 3.2.0, konfetti 2.0.0 and kotlinx-coroutines 1.11.0, is built with Kreate 5.7.2 and
+  Gradle 9.9.3, and the pipeline runs kotlin-workflow 1.2.2. The Wasm tests run on Node.js 24.22.1, the default of
+  Kotlin 2.5.0.
+
 ## 2.0.0 - 2026-12-06
 
 ### Changed
