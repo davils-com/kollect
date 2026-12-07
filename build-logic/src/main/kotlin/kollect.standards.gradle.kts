@@ -60,6 +60,14 @@ kreate {
             draft("draft-inadarei-api-health-check") {
                 note = "Health Check Response Format for HTTP APIs: the application/health+json bodies of ProbeRenderer."
             }
+            github("elastic/ecs") {
+                note = "Elastic Common Schema: the fields of the ECS JSON lines of SiemEncoder."
+                tags = """^v\d+\.\d+\.\d+$"""
+            }
+            document("ArcSight Common Event Format") {
+                note = "CEF: the header, its escaping and the extension of the CEF records of SiemEncoder."
+                url = "https://www.microfocus.com/documentation/arcsight/arcsight-smartconnectors-25.1/pdfdoc/cef-implementation-standard/cef-implementation-standard.pdf"
+            }
             rfc(9110) {
                 note = "The Accept header that negotiateExposition reads and the status codes of ingestion and export."
             }

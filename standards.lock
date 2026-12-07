@@ -2,6 +2,19 @@
     "schemaVersion": 1,
     "standards": [
         {
+            "id": "document:arcsight-common-event-format",
+            "reviewedOn": "2026-12-07",
+            "note": "SiemEncoder writes CEF:0 records of Implementing ArcSight CEF Version 27: the seven header fields with backslash and pipe escaped, an integer severity from 0 to 10, and an extension of rt and kollect.* keys with backslash, equals sign and line breaks escaped.",
+            "snapshot": {
+                "title": "document:arcsight-common-event-format",
+                "withdrawn": false,
+                "replacedBy": [],
+                "updatedBy": [],
+                "errata": {},
+                "fingerprint": "sha256:2cc1372ae52758004691be23732c37165e08740fa25d04541851c72f21ad8e0c"
+            }
+        },
+        {
             "id": "document:protocol-buffers-encoding",
             "reviewedOn": "2026-11-21",
             "note": "The bounded ProtoWriter and ProtoReader: varints of at most ten bytes, length-delimited fields checked before allocation, groups refused, unknown fields skipped without recursion.",
@@ -23,6 +36,20 @@
                 "status": "Expired",
                 "revision": "06",
                 "published": "2022-04-19",
+                "withdrawn": false,
+                "replacedBy": [],
+                "updatedBy": [],
+                "errata": {}
+            }
+        },
+        {
+            "id": "github:elastic/ecs",
+            "reviewedOn": "2026-12-07",
+            "note": "SiemEncoder writes @timestamp, ecs.version, event.*, observer.* and labels of ECS 9.5.0, and its own fields under kollect.",
+            "snapshot": {
+                "title": "elastic/ecs",
+                "revision": "v9.5.0",
+                "published": "2026-08-04",
                 "withdrawn": false,
                 "replacedBy": [],
                 "updatedBy": [],
