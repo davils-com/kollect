@@ -113,6 +113,7 @@ libraries:
       - '**/slo/ErrorBudget.kt'
       - '**/slo/Objective.kt'
       - '**/slo/RatioSample.kt'
+      - '**/siem/Device.kt'
   # The compiler rejects an explicit Unit return type as redundant under warnings as errors.
   LibraryCodeMustSpecifyReturnType:
     active: true
@@ -178,6 +179,7 @@ style:
       - '**/slo/ErrorBudget.kt'
       - '**/slo/Objective.kt'
       - '**/slo/RatioSample.kt'
+      - '**/siem/Device.kt'
   # The compiler rejects an explicit Unit return type as redundant under warnings as errors.
   OptionalUnit:
     active: false
