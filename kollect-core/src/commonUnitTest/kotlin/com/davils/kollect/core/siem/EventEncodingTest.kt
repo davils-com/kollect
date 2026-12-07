@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+@file:OptIn(DavilsInternal::class)
+
 package com.davils.kollect.core.siem
 
 import com.davils.kollect.core.Payload
@@ -21,9 +23,12 @@ import com.davils.kollect.core.Refusal
 import com.davils.kollect.core.event.HealthEvent
 import com.davils.kollect.core.event.RegistryEvent
 import com.davils.kollect.core.fixture.EventRow
-import com.davils.kollect.core.fixture.cefExtensionKeys
+import com.davils.kollect.core.fixture.HostileCase
+import com.davils.kollect.core.fixture.cefFields
 import com.davils.kollect.core.fixture.cefHeader
-import com.davils.kollect.core.fixture.ecsTopLevelKeys
+import com.davils.kollect.core.fixture.jsonKeyPaths
+import com.davils.kollect.core.fixture.kollectLeaves
+import com.davils.kollect.core.fixture.parseJson
 import com.davils.kollect.core.health.HealthStatus
 import com.davils.kollect.core.internal.siem.ECS_VERSION
 import com.davils.kollect.core.meter.Descriptor
@@ -36,6 +41,8 @@ import com.davils.kollect.core.otlp.IngestVerdict
 import com.davils.kollect.core.otlp.Ingestion
 import com.davils.kollect.core.otlp.Source
 import com.davils.kollect.core.snapshot.Unreadability
+import com.davils.kore.core.annotation.DavilsInternal
+import com.davils.kore.core.text.SafeText
 import com.davils.kore.testing.HostileFragments
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
@@ -62,12 +69,84 @@ private val OUTCOME: Regex = Regex(""""outcome":"([^"]*)"""")
 
 private val encoder: SiemEncoder = siemEncoder { device = DEVICE }
 
-private val descriptor: Descriptor = Descriptor(
+private val ECS_COMMON_PATHS: List<String> = listOf(
+    "@timestamp",
+    "ecs",
+    "ecs.version",
+    "event",
+    "event.kind",
+    "event.dataset",
+    "event.action",
+    "event.severity",
+    "event.outcome",
+    "observer",
+    "observer.vendor",
+    "observer.product",
+    "observer.version",
+    "kollect",
+)
+private const val DECLARATION_NAME: String = "kollect.declaration.name"
+private const val REFUSAL_KIND: String = "kollect.refusal.kind"
+private const val REFUSAL_DETAIL: String = "kollect.refusal.detail"
+private const val HEALTH_MEMBER: String = "kollect.health.member"
+private const val HEALTH_FROM: String = "kollect.health.from"
+private const val HEALTH_TO: String = "kollect.health.to"
+private const val METRIC_NAME: String = "kollect.metric.name"
+private const val METRIC_KIND: String = "kollect.metric.kind"
+private const val BAD_NAME: String = "bad name"
+private const val SERIES: String = "series"
+
+private fun descriptorOf(unit: MeasureUnit): Descriptor = Descriptor(
     name = NAME,
     kind = MeterKind.Counter,
-    unit = MeasureUnit.SECONDS,
+    unit = unit,
     description = "",
     labelKeys = emptyList(),
+)
+
+private val descriptor: Descriptor = descriptorOf(MeasureUnit.SECONDS)
+
+private fun detailOf(refusal: Refusal): RegistryEvent = RegistryEvent.DeclarationRefused(name = "a", refusal = refusal)
+
+private fun statusChanged(path: String?, to: HealthStatus): HealthEvent =
+    HealthEvent.StatusChanged(path = path, from = HealthStatus.Degraded, to = to)
+
+private val HOSTILE_CASES: List<HostileCase> = listOf(
+    HostileCase(
+        leaf = DECLARATION_NAME,
+        leaves = listOf(DECLARATION_NAME, REFUSAL_KIND),
+        encode = { siem, format, text -> siem.encode(format = format, event = refused(text), at = AT) },
+    ),
+    HostileCase(
+        leaf = REFUSAL_DETAIL,
+        leaves = listOf(DECLARATION_NAME, REFUSAL_KIND, REFUSAL_DETAIL),
+        encode = { siem, format, text ->
+            siem.encode(format = format, event = detailOf(Refusal.Invalid(text)), at = AT)
+        },
+    ),
+    HostileCase(
+        leaf = REFUSAL_DETAIL,
+        leaves = listOf(DECLARATION_NAME, REFUSAL_KIND, REFUSAL_DETAIL),
+        encode = { siem, format, text ->
+            siem.encode(format = format, event = detailOf(Refusal.LimitReached(text)), at = AT)
+        },
+    ),
+    HostileCase(
+        leaf = HEALTH_MEMBER,
+        leaves = listOf(HEALTH_MEMBER, HEALTH_FROM, HEALTH_TO),
+        encode = { siem, format, text ->
+            siem.encode(format = format, event = statusChanged(text, HealthStatus.Down), at = AT)
+        },
+    ),
+)
+
+private val REFUSALS: List<Triple<Refusal, String, String?>> = listOf(
+    Triple(first = Refusal.Invalid(BAD_NAME), second = "Invalid", third = BAD_NAME),
+    Triple(first = Refusal.Conflict(descriptor), second = "Conflict", third = FAMILY),
+    Triple(first = Refusal.LimitReached(SERIES), second = "LimitReached", third = SERIES),
+    Triple(first = Refusal.Denied, second = "Denied", third = null),
+    Triple(first = Refusal.FilterFailed, second = "FilterFailed", third = null),
+    Triple(first = Refusal.Closed, second = "Closed", third = null),
 )
 
 private fun registryRow(event: RegistryEvent, action: String, severity: Int, outcome: String): EventRow = EventRow(
@@ -155,6 +234,26 @@ private fun textOf(payload: Payload): String = payload.copyBytes().decodeToStrin
 
 private fun captured(pattern: Regex, text: String): String? = pattern.find(text)?.let { match -> match.groupValues[1] }
 
+private fun leavesOf(format: SiemFormat, payload: Payload): Map<String, String> =
+    kollectLeaves(format = format, line = textOf(payload))
+
+private fun checkHostile(case: HostileCase, format: SiemFormat, fragment: String) {
+    val line = textOf(case.encode(encoder, format, fragment))
+    line.indexOf('\n') shouldBe line.length - 1
+    val leaves = kollectLeaves(format = format, line = line)
+    leaves[case.leaf] shouldBe SafeText.text(fragment)
+    leaves.keys.toList() shouldBe case.leaves
+    when (format) {
+        SiemFormat.Ecs -> jsonKeyPaths(parseJson(line.removeSuffix("\n"))) shouldBe
+            ECS_COMMON_PATHS + groupedPaths(case.leaves)
+
+        SiemFormat.Cef -> cefFields(line).keys.toList() shouldBe listOf("rt") + case.leaves
+    }
+}
+
+private fun groupedPaths(leaves: List<String>): List<String> =
+    leaves.flatMap { leaf -> listOf(leaf.substringBeforeLast('.'), leaf) }.distinct()
+
 private fun lineOf(format: SiemFormat, event: RegistryEvent): String =
     textOf(encoder.encode(format = format, event = event, at = AT))
 
@@ -209,13 +308,57 @@ class EventEncodingTest : FunSpec({
         cef.contains("OutOfTime") shouldBe false
     }
 
-    test("keeps hostile declaration names inside one field") {
+    test("round-trips hostile text of every caller-text field through both formats") {
         HostileFragments.all.forEach { fragment ->
-            val ecs = lineOf(format = SiemFormat.Ecs, event = refused(fragment))
-            val cef = lineOf(format = SiemFormat.Cef, event = refused(fragment))
-            listOf(ecs, cef).forEach { line -> line.indexOf('\n') shouldBe line.length - 1 }
-            ecsTopLevelKeys(ecs) shouldBe listOf("@timestamp", "ecs", "event", "observer", "kollect")
-            cefExtensionKeys(cef) shouldBe listOf("rt", "kollect.declaration.name", "kollect.refusal.kind")
+            HOSTILE_CASES.forEach { case ->
+                SiemFormat.entries.forEach { format -> checkHostile(case = case, format = format, fragment = fragment) }
+            }
+        }
+    }
+
+    test("writes the kind and the detail of every refusal") {
+        REFUSALS.forEach { (refusal, kind, detail) ->
+            val expected = listOfNotNull(REFUSAL_KIND to kind, detail?.let { value -> REFUSAL_DETAIL to value })
+            SiemFormat.entries.forEach { format ->
+                val payload = encoder.encode(format = format, event = detailOf(refusal), at = AT)
+                val leaves = leavesOf(format = format, payload = payload)
+                leaves.filterKeys { key -> key.startsWith("kollect.refusal.") } shouldBe expected.toMap()
+            }
+        }
+    }
+
+    test("names the member of a health change, or the registry without a path") {
+        val member = mapOf(HEALTH_MEMBER to DATABASE, HEALTH_FROM to "Degraded", HEALTH_TO to "Up")
+        val registry = mapOf(HEALTH_MEMBER to "registry", HEALTH_FROM to "Degraded", HEALTH_TO to "Down")
+        SiemFormat.entries.forEach { format ->
+            val named = encoder.encode(format = format, event = statusChanged(DATABASE, HealthStatus.Up), at = AT)
+            leavesOf(format = format, payload = named) shouldBe member
+            val unnamed = encoder.encode(format = format, event = statusChanged(null, HealthStatus.Down), at = AT)
+            leavesOf(format = format, payload = unnamed) shouldBe registry
+        }
+    }
+
+    test("leaves the unit out of a declared family without one") {
+        val withUnit = mapOf(METRIC_NAME to FAMILY, METRIC_KIND to "Counter", "kollect.metric.unit" to "s")
+        val withoutUnit = mapOf(METRIC_NAME to FAMILY, METRIC_KIND to "Counter")
+        SiemFormat.entries.forEach { format ->
+            val seconds = RegistryEvent.FamilyDeclared(descriptorOf(MeasureUnit.SECONDS))
+            val none = RegistryEvent.FamilyDeclared(descriptorOf(MeasureUnit.NONE))
+            leavesOf(format, encoder.encode(format = format, event = seconds, at = AT)) shouldBe withUnit
+            leavesOf(format, encoder.encode(format = format, event = none, at = AT)) shouldBe withoutUnit
+        }
+    }
+
+    test("writes why a family is unreadable and which measurements were rejected") {
+        val unreadable = RegistryEvent.FamilyUnreadable(NAME, Unreadability.Stalled)
+        val rejected = RegistryEvent.MeasurementsRejected(Rejection.Negative, 3L)
+        SiemFormat.entries.forEach { format ->
+            val unreadablePayload = encoder.encode(format = format, event = unreadable, at = AT)
+            leavesOf(format, unreadablePayload) shouldBe
+                mapOf(METRIC_NAME to FAMILY, "kollect.metric.unreadability" to "Stalled")
+            val rejectedPayload = encoder.encode(format = format, event = rejected, at = AT)
+            leavesOf(format, rejectedPayload) shouldBe
+                mapOf("kollect.rejection.reason" to "Negative", "kollect.rejection.count" to "3")
         }
     }
 
