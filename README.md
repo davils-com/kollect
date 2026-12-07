@@ -10,7 +10,7 @@ infrastructure. It is published under the [Apache License 2.0](LICENSE).
 |---|---|---|
 | `kollect-core` | `com.davils:kollect-core` | The registry and its meters, filters, snapshots, Prometheus and OpenMetrics exposition, OTLP encoding and ingestion, SIEM records in ECS and CEF, the export pipeline, health, service level objectives, tracing, events on konfetti topics, structured logging through kore-kheck and the binders for konfetti, coroutines and the JVM |
 
-kollect is a Kotlin Multiplatform library for `jvm` and `wasmJs`, written for Kotlin 2.4 or newer. On the JVM it
+kollect is a Kotlin Multiplatform library for `jvm` and `wasmJs`, written for Kotlin 2.5 or newer. On the JVM it
 requires JDK 25; `kollect-core` is the named Java module `com.davils.kollect.core`. On Wasm it is tested under Node.js.
 
 kollect speaks no HTTP. It writes and reads bytes with a content type and tells you which status to answer with; your
