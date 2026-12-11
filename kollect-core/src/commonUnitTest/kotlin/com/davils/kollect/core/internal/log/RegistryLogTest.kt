@@ -14,12 +14,15 @@
  * limitations under the License.
  */
 
+@file:OptIn(DavilsInternal::class)
+
 package com.davils.kollect.core.internal.log
 
 import com.davils.kollect.core.fixture.RecordingLogger
 import com.davils.kollect.core.fixture.loggingTo
 import com.davils.kollect.core.fixture.number
 import com.davils.kollect.core.name.MetricName
+import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.kheck.LogLevel
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContainExactly

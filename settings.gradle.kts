@@ -138,3 +138,6 @@ dependencyResolutionManagement {
 rootProject.name = "kollect"
 
 include(":kollect-core")
+include(":kollect-exposition")
+include(":kollect-otlp")
+include(":kollect-siem")

@@ -17,26 +17,16 @@
 package com.davils.kollect.core.log
 
 import com.davils.kollect.core.MetricViolationCodes
-import com.davils.kollect.core.export.Delivery
-import com.davils.kollect.core.export.metricExporter
-import com.davils.kollect.core.exposition.ExpositionFormat
-import com.davils.kollect.core.exposition.exposition
 import com.davils.kollect.core.fixture.BrokenLogger
 import com.davils.kollect.core.fixture.RecordingLogger
-import com.davils.kollect.core.fixture.ScriptedTransport
 import com.davils.kollect.core.fixture.checkValue
 import com.davils.kollect.core.fixture.counterOf
 import com.davils.kollect.core.fixture.loggingTo
 import com.davils.kollect.core.fixture.sums
-import com.davils.kollect.core.fixture.testClock
 import com.davils.kollect.core.fixture.testRegistry
 import com.davils.kollect.core.fixture.text
-import com.davils.kollect.core.fixture.withoutOwnFamilies
 import com.davils.kollect.core.health.Health
 import com.davils.kollect.core.health.healthRegistry
-import com.davils.kollect.core.otlp.Source
-import com.davils.kollect.core.otlp.otlpIngestion
-import com.davils.kollect.core.otlp.resource
 import com.davils.kore.core.validation.report.ValidationException
 import com.davils.kore.core.validation.violation.ViolationCode
 import com.davils.kore.kheck.Logger
@@ -50,13 +40,8 @@ import io.kotest.matchers.doubles.shouldBeGreaterThan
 import io.kotest.matchers.longs.shouldBeGreaterThan
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
-import io.kotest.matchers.string.shouldNotContain
 import io.kotest.matchers.string.shouldStartWith
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.cancel
 import kotlin.coroutines.cancellation.CancellationException
-import kotlin.time.Duration.Companion.hours
 
 private const val REQUESTS: String = "app.requests"
 private const val BROKEN: String = "broken"
@@ -135,40 +120,19 @@ class LoggingSafetyTest : FunSpec({
             registry.sums(REQUESTS) shouldContainExactly listOf(1.0)
             registry.loggingFailures shouldBeGreaterThan 0L
             registry.sums("kollect.logging.failures").single() shouldBeGreaterThan 0.0
-            val written = exposition { logging = failing }.write(ExpositionFormat.OpenMetrics, registry.snapshot())
-            written.toString() shouldNotContain BROKEN
         }
     }
 
-    test("a logger whose children cannot be made is counted by every component") {
+    test("a logger whose children cannot be made is counted by the registry and the health") {
         val broken = loggingTo(BrokenLogger { IllegalStateException(BROKEN) })
         val registry = testRegistry { logging = broken }
         registry.loggingFailures shouldBeGreaterThan 0L
-        val exposition = exposition { logging = broken }
-        exposition.write(ExpositionFormat.PrometheusText, registry.snapshot().withoutOwnFamilies())
-        exposition.loggingFailures shouldBeGreaterThan 0L
-        val ingestion = otlpIngestion(testClock()) { logging = broken }
-        ingestion.ingest(Source.of("tenant-1"), "application/x-protobuf", ByteArray(0))
-        ingestion.loggingFailures shouldBeGreaterThan 0L
         val health = healthRegistry {
             logging = broken
             indicator("up") { Health.Up }
         }
         health.evaluate()
         health.loggingFailures shouldBeGreaterThan 0L
-        val scope = CoroutineScope(coroutineContext + Job())
-        val exporter = metricExporter(
-            scope = scope,
-            registry = registry,
-            resource = resource("shop"),
-            transport = ScriptedTransport(listOf(Delivery.Accepted())),
-        ) {
-            interval = 1.hours
-            logging = broken
-        }
-        exporter.flush(1.hours)
-        exporter.loggingFailures shouldBeGreaterThan 0L
-        scope.cancel()
     }
 
     test("hostile names reach only the values of fields, never a message") {

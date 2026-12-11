@@ -14,10 +14,13 @@
  * limitations under the License.
  */
 
+@file:OptIn(DavilsInternal::class)
+
 package com.davils.kollect.core.slo
 
 import com.davils.kollect.core.MetricViolationCodes
 import com.davils.kollect.core.internal.text.Decimals
+import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.validation.Validatable
 import com.davils.kore.core.validation.ValidationScope
 import com.davils.kore.core.validation.validateOrThrow

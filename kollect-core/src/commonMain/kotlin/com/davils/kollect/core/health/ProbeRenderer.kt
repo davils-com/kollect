@@ -14,10 +14,13 @@
  * limitations under the License.
  */
 
+@file:OptIn(DavilsInternal::class)
+
 package com.davils.kollect.core.health
 
 import com.davils.kollect.core.Payload
 import com.davils.kollect.core.internal.health.Json
+import com.davils.kore.core.annotation.DavilsInternal
 
 private const val CONTENT_TYPE: String = "application/health+json"
 private const val OK: Int = 200

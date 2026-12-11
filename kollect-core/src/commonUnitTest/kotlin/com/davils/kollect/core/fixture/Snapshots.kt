@@ -14,12 +14,11 @@
  * limitations under the License.
  */
 
+@file:OptIn(DavilsInternal::class)
+
 package com.davils.kollect.core.fixture
 
 import com.davils.kollect.core.MeterRegistry
-import com.davils.kollect.core.exposition.ExpositionFormat
-import com.davils.kollect.core.exposition.ExpositionResult
-import com.davils.kollect.core.exposition.exposition
 import com.davils.kollect.core.name.MetricName
 import com.davils.kollect.core.snapshot.FamilySnapshot
 import com.davils.kollect.core.snapshot.GaugePoint
@@ -27,6 +26,7 @@ import com.davils.kollect.core.snapshot.HistogramPoint
 import com.davils.kollect.core.snapshot.MetricsSnapshot
 import com.davils.kollect.core.snapshot.Point
 import com.davils.kollect.core.snapshot.SumPoint
+import com.davils.kore.core.annotation.DavilsInternal
 
 internal fun MetricsSnapshot.familyNamed(name: String): FamilySnapshot? = family(MetricName.of(name))
 
@@ -46,11 +46,6 @@ internal val MetricsSnapshot.userFamilies: List<FamilySnapshot>
         family.descriptor.name.value
             .startsWith("kollect.")
     }
-
-internal fun MetricsSnapshot.text(format: ExpositionFormat = ExpositionFormat.PrometheusText): String {
-    val result = exposition().write(format, this) as ExpositionResult.Written
-    return result.payload.copyBytes().decodeToString()
-}
 
 internal fun MetricsSnapshot.withoutOwnFamilies(): MetricsSnapshot = MetricsSnapshot(
     timestamp,

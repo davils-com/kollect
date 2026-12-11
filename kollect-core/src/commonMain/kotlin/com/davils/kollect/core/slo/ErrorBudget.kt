@@ -14,9 +14,12 @@
  * limitations under the License.
  */
 
+@file:OptIn(DavilsInternal::class)
+
 package com.davils.kollect.core.slo
 
 import com.davils.kollect.core.internal.text.Decimals
+import com.davils.kore.core.annotation.DavilsInternal
 
 private const val HASH_FACTOR: Int = 31
 

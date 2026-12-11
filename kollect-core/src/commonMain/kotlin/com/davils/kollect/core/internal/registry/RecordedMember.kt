@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+@file:OptIn(DavilsInternal::class)
+
 package com.davils.kollect.core.internal.registry
 
 import com.davils.kollect.core.internal.cell.LongTaskCell
@@ -24,6 +26,7 @@ import com.davils.kollect.core.snapshot.GaugePoint
 import com.davils.kollect.core.snapshot.Temporality
 import com.davils.kollect.core.snapshot.Unreadability
 import com.davils.kollect.core.snapshot.Unreadable
+import com.davils.kore.core.annotation.DavilsInternal
 import kotlin.time.Instant
 
 internal class RecordedMember(

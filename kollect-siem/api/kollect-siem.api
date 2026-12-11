@@ -1,0 +1,46 @@
+public final class com/davils/kollect/siem/Device {
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getProduct ()Ljava/lang/String;
+	public final fun getVendor ()Ljava/lang/String;
+	public final fun getVersion ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kollect/siem/SiemEncoder {
+	public final fun encode (Lcom/davils/kollect/siem/SiemFormat;Lcom/davils/kollect/core/event/HealthEvent;Lkotlin/time/Instant;)Lcom/davils/kollect/core/Payload;
+	public final fun encode (Lcom/davils/kollect/siem/SiemFormat;Lcom/davils/kollect/core/event/RegistryEvent;Lkotlin/time/Instant;)Lcom/davils/kollect/core/Payload;
+	public final fun encode (Lcom/davils/kollect/siem/SiemFormat;Lcom/davils/kollect/core/snapshot/MetricsSnapshot;)Lcom/davils/kollect/exposition/ExpositionResult;
+	public final fun encode-Qlfv14g (Lcom/davils/kollect/siem/SiemFormat;Lcom/davils/kollect/otlp/Ingestion;Ljava/lang/String;Lkotlin/time/Instant;)Lcom/davils/kollect/core/Payload;
+	public final fun getDevice ()Lcom/davils/kollect/siem/Device;
+	public final fun getLimits ()Lcom/davils/kollect/exposition/ExpositionLimits;
+	public final fun getLoggingFailures ()J
+	public final fun getRedaction ()Lcom/davils/kollect/exposition/LabelRedaction;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kollect/siem/SiemEncoderBuilder {
+	public final fun getDevice ()Lcom/davils/kollect/siem/Device;
+	public final fun getLimits ()Lcom/davils/kollect/exposition/ExpositionLimits;
+	public final fun getLogging ()Lcom/davils/kollect/core/log/MetricLogging;
+	public final fun getRedaction ()Lcom/davils/kollect/exposition/LabelRedaction;
+	public final fun setDevice (Lcom/davils/kollect/siem/Device;)V
+	public final fun setLimits (Lcom/davils/kollect/exposition/ExpositionLimits;)V
+	public final fun setLogging (Lcom/davils/kollect/core/log/MetricLogging;)V
+	public final fun setRedaction (Lcom/davils/kollect/exposition/LabelRedaction;)V
+}
+
+public final class com/davils/kollect/siem/SiemEncodersKt {
+	public static final fun siemEncoder (Lkotlin/jvm/functions/Function1;)Lcom/davils/kollect/siem/SiemEncoder;
+}
+
+public final class com/davils/kollect/siem/SiemFormat : java/lang/Enum {
+	public static final field Cef Lcom/davils/kollect/siem/SiemFormat;
+	public static final field Ecs Lcom/davils/kollect/siem/SiemFormat;
+	public final fun getContentType ()Ljava/lang/String;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kollect/siem/SiemFormat;
+	public static fun values ()[Lcom/davils/kollect/siem/SiemFormat;
+}
+

@@ -40,7 +40,7 @@ public sealed interface RegistryEvent : Event {
      * @property descriptor the family.
      * @since 1.0.0
      */
-    public class FamilyDeclared internal constructor(public val descriptor: Descriptor) : RegistryEvent {
+    public class FamilyDeclared @DavilsInternal public constructor(public val descriptor: Descriptor) : RegistryEvent {
         /**
          * Shows the event.
          *
@@ -56,7 +56,7 @@ public sealed interface RegistryEvent : Event {
      * @property name the name of the family.
      * @since 1.0.0
      */
-    public class FamilyRemoved internal constructor(public val name: MetricName) : RegistryEvent {
+    public class FamilyRemoved @DavilsInternal public constructor(public val name: MetricName) : RegistryEvent {
         /**
          * Shows the event.
          *
@@ -73,7 +73,10 @@ public sealed interface RegistryEvent : Event {
      * @property refusal why it was refused.
      * @since 1.0.0
      */
-    public class DeclarationRefused internal constructor(public val name: String, public val refusal: Refusal) :
+    public class DeclarationRefused @DavilsInternal public constructor(
+        public val name: String,
+        public val refusal: Refusal
+    ) :
         RegistryEvent {
         /**
          * Shows the event, the name escaped.
@@ -91,7 +94,7 @@ public sealed interface RegistryEvent : Event {
      * @property name the name of the family.
      * @since 1.0.0
      */
-    public class FamilyOverflowed internal constructor(public val name: MetricName) : RegistryEvent {
+    public class FamilyOverflowed @DavilsInternal public constructor(public val name: MetricName) : RegistryEvent {
         /**
          * Shows the event.
          *
@@ -108,7 +111,10 @@ public sealed interface RegistryEvent : Event {
      * @property reason why.
      * @since 1.0.0
      */
-    public class FamilyUnreadable internal constructor(public val name: MetricName, public val reason: Unreadability) :
+    public class FamilyUnreadable @DavilsInternal public constructor(
+        public val name: MetricName,
+        public val reason: Unreadability
+    ) :
         RegistryEvent {
         /**
          * Shows the event.
@@ -126,7 +132,10 @@ public sealed interface RegistryEvent : Event {
      * @property count how many.
      * @since 1.0.0
      */
-    public class MeasurementsRejected internal constructor(public val rejection: Rejection, public val count: Long) :
+    public class MeasurementsRejected @DavilsInternal public constructor(
+        public val rejection: Rejection,
+        public val count: Long
+    ) :
         RegistryEvent {
         /**
          * Shows the event.

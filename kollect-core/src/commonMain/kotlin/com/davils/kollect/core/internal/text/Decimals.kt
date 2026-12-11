@@ -22,15 +22,36 @@ import com.davils.kore.core.annotation.DavilsInternal
 private const val PLAIN_FROM: Int = -6
 private const val PLAIN_UNTIL: Int = 20
 
+/**
+ * Writes numbers as text that is identical on every target, through the shortest decimal of Kore. Internal to the
+ * kollect modules: it may change in any release.
+ *
+ * @since 3.0.0
+ */
 @OptIn(DavilsInternal::class)
-internal object Decimals {
-    fun text(value: Double): String {
+@DavilsInternal
+public object Decimals {
+    /**
+     * Writes a number as its shortest decimal, `NaN`, `+Inf` or `-Inf`.
+     *
+     * @param value the number.
+     * @return the text.
+     * @since 3.0.0
+     */
+    public fun text(value: Double): String {
         if (value.isFinite()) return finiteText(value)
         val infinite = "+Inf".takeIf { value > 0.0 } ?: "-Inf"
         return "NaN".takeIf { value.isNaN() } ?: infinite
     }
 
-    fun boundText(value: Double): String {
+    /**
+     * Writes the bound of a bucket like [text], with `.0` after a whole finite number, as OpenMetrics wants it.
+     *
+     * @param value the bound.
+     * @return the text.
+     * @since 3.0.0
+     */
+    public fun boundText(value: Double): String {
         val shown = text(value)
         if (!value.isFinite() || hasPointOrExponent(shown)) return shown
         return "$shown.0"

@@ -43,7 +43,7 @@ public sealed interface Refusal {
      * @property problem what was invalid, with every text from the caller escaped.
      * @since 1.0.0
      */
-    public class Invalid internal constructor(public val problem: String) : Refusal {
+    public class Invalid @DavilsInternal public constructor(public val problem: String) : Refusal {
         override val label: String get() = "invalid"
 
         /**
@@ -62,7 +62,7 @@ public sealed interface Refusal {
      * @property existing the family the declaration conflicts with.
      * @since 1.0.0
      */
-    public class Conflict internal constructor(public val existing: Descriptor) : Refusal {
+    public class Conflict @DavilsInternal public constructor(public val existing: Descriptor) : Refusal {
         override val label: String get() = "conflict"
 
         /**
@@ -80,7 +80,7 @@ public sealed interface Refusal {
      * @property limit the name of the limit, such as `maximumFamilies`.
      * @since 1.0.0
      */
-    public class LimitReached internal constructor(public val limit: String) : Refusal {
+    public class LimitReached @DavilsInternal public constructor(public val limit: String) : Refusal {
         override val label: String get() = "limit_reached"
 
         /**

@@ -28,8 +28,6 @@ module com.davils.kollect.core {
     exports com.davils.kollect.core.binder;
     exports com.davils.kollect.core.declare;
     exports com.davils.kollect.core.event;
-    exports com.davils.kollect.core.export;
-    exports com.davils.kollect.core.exposition;
     exports com.davils.kollect.core.filter;
     exports com.davils.kollect.core.health;
     exports com.davils.kollect.core.health.rule;
@@ -38,9 +36,14 @@ module com.davils.kollect.core {
     exports com.davils.kollect.core.log;
     exports com.davils.kollect.core.meter;
     exports com.davils.kollect.core.name;
-    exports com.davils.kollect.core.otlp;
-    exports com.davils.kollect.core.siem;
     exports com.davils.kollect.core.slo;
     exports com.davils.kollect.core.snapshot;
     exports com.davils.kollect.core.trace;
+
+    exports com.davils.kollect.core.internal.limit
+        to com.davils.kollect.exposition, com.davils.kollect.otlp, com.davils.kollect.siem;
+    exports com.davils.kollect.core.internal.log
+        to com.davils.kollect.exposition, com.davils.kollect.otlp, com.davils.kollect.siem;
+    exports com.davils.kollect.core.internal.text
+        to com.davils.kollect.exposition, com.davils.kollect.otlp, com.davils.kollect.siem;
 }

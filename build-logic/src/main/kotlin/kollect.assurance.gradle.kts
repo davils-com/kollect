@@ -84,7 +84,7 @@ kreate {
 
         aggregate {
             enabled = isRoot
-            members = setOf(":", ":kollect-core")
+            members = setOf(":", ":kollect-core", ":kollect-exposition", ":kollect-otlp", ":kollect-siem")
         }
 
         reports {

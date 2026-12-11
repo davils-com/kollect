@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+@file:OptIn(DavilsInternal::class)
+
 package com.davils.kollect.core.limit
 
 import com.davils.kollect.core.internal.limit.Bound
@@ -22,6 +24,7 @@ import com.davils.kollect.core.internal.limit.boundedAll
 import com.davils.kollect.core.internal.limit.hashOfBounds
 import com.davils.kollect.core.internal.limit.sameBounds
 import com.davils.kollect.core.internal.limit.showBounds
+import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.validation.Validatable
 import com.davils.kore.core.validation.ValidationScope
 import com.davils.kore.core.validation.validateOrThrow

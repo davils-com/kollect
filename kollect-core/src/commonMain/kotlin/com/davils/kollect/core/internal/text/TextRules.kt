@@ -16,17 +16,41 @@
 
 package com.davils.kollect.core.internal.text
 
+import com.davils.kore.core.annotation.DavilsInternal
+
 private const val LAST_C0: Char = '\u001F'
 private const val DELETE: Char = '\u007F'
 private const val LAST_C1: Char = '\u009F'
 
-internal object TextRules {
-    fun isValidText(text: CharSequence, maximumLength: Int): Boolean {
+/**
+ * The rules for text kollect writes into a sink: no control characters and no lone surrogates. Internal to the kollect
+ * modules: it may change in any release.
+ *
+ * @since 3.0.0
+ */
+@DavilsInternal
+public object TextRules {
+    /**
+     * Tells whether a text is at most [maximumLength] characters long and follows the rules.
+     *
+     * @param text the text.
+     * @param maximumLength the most characters it may have.
+     * @return whether the text is valid.
+     * @since 3.0.0
+     */
+    public fun isValidText(text: CharSequence, maximumLength: Int): Boolean {
         if (text.length > maximumLength) return false
         return firstInvalidIndex(text) < 0
     }
 
-    fun firstInvalidIndex(text: CharSequence): Int {
+    /**
+     * Finds the first character that breaks the rules.
+     *
+     * @param text the text.
+     * @return its index, or -1 if the text follows the rules.
+     * @since 3.0.0
+     */
+    public fun firstInvalidIndex(text: CharSequence): Int {
         var index = 0
         var invalid = -1
         while (invalid < 0 && index < text.length) {

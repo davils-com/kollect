@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+@file:OptIn(DavilsInternal::class)
+
 package com.davils.kollect.core.internal.cell
 
 import com.davils.kollect.core.internal.platform.Striped
@@ -23,6 +25,7 @@ import com.davils.kollect.core.meter.Rejection
 import com.davils.kollect.core.name.Labels
 import com.davils.kollect.core.snapshot.Point
 import com.davils.kollect.core.snapshot.SumPoint
+import com.davils.kore.core.annotation.DavilsInternal
 import kotlin.time.Instant
 
 internal class CounterCell(private val rejections: Rejections) : Counter, Cell {

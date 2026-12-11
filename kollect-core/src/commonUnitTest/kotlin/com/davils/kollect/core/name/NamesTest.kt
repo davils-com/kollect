@@ -14,12 +14,15 @@
  * limitations under the License.
  */
 
+@file:OptIn(DavilsInternal::class)
+
 package com.davils.kollect.core.name
 
 import com.davils.kollect.core.meter.Descriptor
 import com.davils.kollect.core.meter.ExplicitBounds
 import com.davils.kollect.core.meter.MeasureUnit
 import com.davils.kollect.core.meter.MeterKind
+import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.testing.HostileFragments
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec

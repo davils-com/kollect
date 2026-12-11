@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-@file:OptIn(ExperimentalAtomicApi::class)
+@file:OptIn(ExperimentalAtomicApi::class, DavilsInternal::class)
 
 package com.davils.kollect.core.internal.cell
 
@@ -22,6 +22,7 @@ import com.davils.kollect.core.meter.StateSet
 import com.davils.kollect.core.name.Labels
 import com.davils.kollect.core.snapshot.Point
 import com.davils.kollect.core.snapshot.StateSetPoint
+import com.davils.kore.core.annotation.DavilsInternal
 import kotlin.concurrent.atomics.AtomicInt
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
 import kotlin.time.Instant

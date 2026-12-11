@@ -14,11 +14,14 @@
  * limitations under the License.
  */
 
+@file:OptIn(DavilsInternal::class)
+
 package com.davils.kollect.core.slo
 
 import com.davils.kollect.core.meter.ExplicitBounds
 import com.davils.kollect.core.name.Labels
 import com.davils.kollect.core.snapshot.HistogramPoint
+import com.davils.kore.core.annotation.DavilsInternal
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.doubles.plusOrMinus

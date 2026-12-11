@@ -14,8 +14,11 @@
  * limitations under the License.
  */
 
+@file:OptIn(DavilsInternal::class)
+
 package com.davils.kollect.core.internal.log
 
+import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.kheck.LogLevel
 import com.davils.kore.kheck.Logger
 

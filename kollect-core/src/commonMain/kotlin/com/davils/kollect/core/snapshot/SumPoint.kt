@@ -14,10 +14,13 @@
  * limitations under the License.
  */
 
+@file:OptIn(DavilsInternal::class)
+
 package com.davils.kollect.core.snapshot
 
 import com.davils.kollect.core.internal.text.Decimals
 import com.davils.kollect.core.name.Labels
+import com.davils.kore.core.annotation.DavilsInternal
 import kotlin.time.Instant
 
 private const val HASH_FACTOR: Int = 31
@@ -30,7 +33,7 @@ private const val HASH_FACTOR: Int = 31
  * @property value the sum.
  * @since 1.0.0
  */
-public class SumPoint internal constructor(
+public class SumPoint @DavilsInternal public constructor(
     override val labels: Labels,
     override val start: Instant,
     public val value: Double,

@@ -38,9 +38,10 @@ private const val HASH_FACTOR: Int = 31
  * @property sum the sum of the values.
  * @property min the smallest value, or null if no value was recorded.
  * @property max the largest value, or null if no value was recorded.
+ * @param bucketCounts the number of values in each bucket, in the order of the bounds of the family.
  * @since 1.0.0
  */
-public class HistogramPoint internal constructor(
+public class HistogramPoint @DavilsInternal public constructor(
     override val labels: Labels,
     override val start: Instant,
     public val count: Long,

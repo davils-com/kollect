@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+@file:OptIn(DavilsInternal::class)
+
 package com.davils.kollect.core.internal.event
 
 import com.davils.kollect.core.Refusal
@@ -25,6 +27,7 @@ import com.davils.kollect.core.meter.Rejection
 import com.davils.kollect.core.name.MetricName
 import com.davils.kollect.core.snapshot.Unreadable
 import com.davils.konfetti.core.EventBus
+import com.davils.kore.core.annotation.DavilsInternal
 
 internal class RegistryEvents(bus: EventBus) : RegistryListener {
     private val outbox: Outbox<RegistryEvent> = Outbox(bus, MetricTopics.REGISTRY)

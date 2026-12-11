@@ -32,9 +32,11 @@ private const val HASH_FACTOR: Int = 31
  * A snapshot is immutable and safe to share; exposition, OTLP export and health rules all read the same model.
  *
  * @property timestamp when the snapshot was taken.
+ * @param families every family that could be read, ordered by name.
+ * @param unreadable the families that could not be read.
  * @since 1.0.0
  */
-public class MetricsSnapshot internal constructor(
+public class MetricsSnapshot @DavilsInternal public constructor(
     public val timestamp: Instant,
     families: List<FamilySnapshot>,
     unreadable: List<Unreadable> = emptyList(),

@@ -16,7 +16,22 @@
 
 package com.davils.kollect.core.internal.limit
 
+import com.davils.kore.core.annotation.DavilsInternal
 import kotlin.reflect.KProperty0
 import kotlin.time.Duration
 
-internal data class DurationBound(val property: KProperty0<*>, val value: Duration, val ceiling: Duration)
+/**
+ * A duration limit of a limits class with its hard ceiling. Internal to the kollect modules: it may change in any
+ * release.
+ *
+ * @property property the property of the limits class, whose name appears in a violation.
+ * @property value the configured limit.
+ * @property ceiling the hard ceiling the limit must not exceed.
+ * @since 3.0.0
+ */
+@DavilsInternal
+public class DurationBound(
+    public val property: KProperty0<*>,
+    public val value: Duration,
+    public val ceiling: Duration,
+)

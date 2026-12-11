@@ -41,7 +41,7 @@ private const val HASH_FACTOR: Int = 31
  * @param states the states of a [MeterKind.StateSet] in their order, empty for every other kind.
  * @since 1.0.0
  */
-public class Descriptor internal constructor(
+public class Descriptor @DavilsInternal public constructor(
     public val name: MetricName,
     public val kind: MeterKind,
     public val unit: MeasureUnit,
@@ -64,7 +64,14 @@ public class Descriptor internal constructor(
      */
     public val states: List<String> = states.immutableList()
 
-    internal val boundValues: List<Double> get() = bounds?.values.orEmpty()
+    /**
+     * The upper bounds of the buckets of a histogram, empty for every other kind. Internal to the kollect modules: it
+     * may change in any release.
+     *
+     * @since 3.0.0
+     */
+    @DavilsInternal
+    public val boundValues: List<Double> get() = bounds?.values.orEmpty()
 
     /**
      * Tells whether [other] describes the same family.

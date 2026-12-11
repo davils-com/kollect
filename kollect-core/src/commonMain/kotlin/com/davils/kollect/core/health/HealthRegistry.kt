@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+@file:OptIn(DavilsInternal::class)
+
 package com.davils.kollect.core.health
 
 import com.davils.kollect.core.MeterRegistry
@@ -25,6 +27,7 @@ import com.davils.kollect.core.internal.log.LogWriter
 import com.davils.kollect.core.limit.HealthLimits
 import com.davils.kollect.core.log.MetricLogging
 import com.davils.kollect.core.snapshot.MetricsSnapshot
+import com.davils.kore.core.annotation.DavilsInternal
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock

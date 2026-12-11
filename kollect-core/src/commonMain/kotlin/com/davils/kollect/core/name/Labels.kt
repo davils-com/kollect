@@ -32,7 +32,10 @@ private const val HASH_FACTOR: Int = 31
  *
  * @since 1.0.0
  */
-public class Labels internal constructor(keys: List<LabelKey>, values: List<String>) : Comparable<Labels> {
+public class Labels @DavilsInternal public constructor(
+    keys: List<LabelKey>,
+    values: List<String>
+) : Comparable<Labels> {
     /**
      * The keys, in their order.
      *

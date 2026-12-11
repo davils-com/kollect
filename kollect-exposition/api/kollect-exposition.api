@@ -1,0 +1,118 @@
+public final class com/davils/kollect/exposition/Exposition {
+	public final fun getLimits ()Lcom/davils/kollect/exposition/ExpositionLimits;
+	public final fun getLoggingFailures ()J
+	public final fun getRedaction ()Lcom/davils/kollect/exposition/LabelRedaction;
+	public fun toString ()Ljava/lang/String;
+	public final fun write (Lcom/davils/kollect/exposition/ExpositionFormat;[Lcom/davils/kollect/core/snapshot/MetricsSnapshot;)Lcom/davils/kollect/exposition/ExpositionResult;
+}
+
+public final class com/davils/kollect/exposition/ExpositionBuilder {
+	public final fun getLimits ()Lcom/davils/kollect/exposition/ExpositionLimits;
+	public final fun getLogging ()Lcom/davils/kollect/core/log/MetricLogging;
+	public final fun getRedaction ()Lcom/davils/kollect/exposition/LabelRedaction;
+	public final fun setLimits (Lcom/davils/kollect/exposition/ExpositionLimits;)V
+	public final fun setLogging (Lcom/davils/kollect/core/log/MetricLogging;)V
+	public final fun setRedaction (Lcom/davils/kollect/exposition/LabelRedaction;)V
+}
+
+public final class com/davils/kollect/exposition/ExpositionFormat : java/lang/Enum {
+	public static final field OpenMetrics Lcom/davils/kollect/exposition/ExpositionFormat;
+	public static final field PrometheusText Lcom/davils/kollect/exposition/ExpositionFormat;
+	public final fun getContentType ()Ljava/lang/String;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kollect/exposition/ExpositionFormat;
+	public static fun values ()[Lcom/davils/kollect/exposition/ExpositionFormat;
+}
+
+public final class com/davils/kollect/exposition/ExpositionLimits : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/kollect/exposition/ExpositionLimits$Companion;
+	public static final field HARD_BYTES I
+	public static final field HARD_SERIES I
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaximumBytes ()I
+	public final fun getMaximumSeries ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/kollect/exposition/ExpositionLimits$Companion {
+	public final fun getDefault ()Lcom/davils/kollect/exposition/ExpositionLimits;
+}
+
+public final class com/davils/kollect/exposition/ExpositionLimitsBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getMaximumBytes ()I
+	public final fun getMaximumSeries ()I
+	public final fun setMaximumBytes (I)V
+	public final fun setMaximumSeries (I)V
+}
+
+public final class com/davils/kollect/exposition/ExpositionLimitsBuilderKt {
+	public static final fun expositionLimits (Lcom/davils/kollect/exposition/ExpositionLimits;Lkotlin/jvm/functions/Function1;)Lcom/davils/kollect/exposition/ExpositionLimits;
+	public static synthetic fun expositionLimits$default (Lcom/davils/kollect/exposition/ExpositionLimits;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/kollect/exposition/ExpositionLimits;
+}
+
+public final class com/davils/kollect/exposition/ExpositionReport {
+	public fun <init> (IILjava/util/List;)V
+	public final fun getFamilies ()I
+	public final fun getRefused ()Ljava/util/List;
+	public final fun getSeries ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public abstract interface class com/davils/kollect/exposition/ExpositionResult {
+}
+
+public final class com/davils/kollect/exposition/ExpositionResult$Refused : com/davils/kollect/exposition/ExpositionResult {
+	public fun <init> (Ljava/lang/String;)V
+	public final fun getLimit ()Ljava/lang/String;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kollect/exposition/ExpositionResult$Written : com/davils/kollect/exposition/ExpositionResult {
+	public fun <init> (Lcom/davils/kollect/core/Payload;Lcom/davils/kollect/exposition/ExpositionReport;)V
+	public final fun getPayload ()Lcom/davils/kollect/core/Payload;
+	public final fun getReport ()Lcom/davils/kollect/exposition/ExpositionReport;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kollect/exposition/ExpositionsKt {
+	public static final fun exposition (Lkotlin/jvm/functions/Function1;)Lcom/davils/kollect/exposition/Exposition;
+	public static synthetic fun exposition$default (Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/kollect/exposition/Exposition;
+	public static final fun negotiateExposition (Ljava/lang/String;)Lcom/davils/kollect/exposition/ExpositionFormat;
+}
+
+public final class com/davils/kollect/exposition/FamilyProblem : java/lang/Enum {
+	public static final field DuplicateSeries Lcom/davils/kollect/exposition/FamilyProblem;
+	public static final field InvalidText Lcom/davils/kollect/exposition/FamilyProblem;
+	public static final field NameCollision Lcom/davils/kollect/exposition/FamilyProblem;
+	public static fun getEntries ()Lkotlin/enums/EnumEntries;
+	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kollect/exposition/FamilyProblem;
+	public static fun values ()[Lcom/davils/kollect/exposition/FamilyProblem;
+}
+
+public abstract interface class com/davils/kollect/exposition/LabelRedaction {
+	public static final field Companion Lcom/davils/kollect/exposition/LabelRedaction$Companion;
+	public abstract fun redacts-CR_CoHg (Ljava/lang/String;)Z
+}
+
+public final class com/davils/kollect/exposition/LabelRedaction$Companion {
+	public final fun getNone ()Lcom/davils/kollect/exposition/LabelRedaction;
+	public final fun getSensitive ()Lcom/davils/kollect/exposition/LabelRedaction;
+}
+
+public final class com/davils/kollect/exposition/RefusedFamily {
+	public synthetic fun <init> (Ljava/lang/String;Lcom/davils/kollect/exposition/FamilyProblem;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getName-7M4EZ9g ()Ljava/lang/String;
+	public final fun getProblem ()Lcom/davils/kollect/exposition/FamilyProblem;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kollect/exposition/internal/RefusedFamiliesKt {
+	public static final fun refusedFamilyFields (Lcom/davils/kore/kheck/record/LogEventBuilder;Ljava/util/List;)V
+	public static final fun shownFamilies (Lcom/davils/kollect/core/internal/log/LogWriter;Ljava/util/List;)Ljava/util/List;
+}
+

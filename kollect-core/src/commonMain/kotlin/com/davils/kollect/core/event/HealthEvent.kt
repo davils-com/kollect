@@ -18,6 +18,7 @@ package com.davils.kollect.core.event
 
 import com.davils.kollect.core.health.HealthStatus
 import com.davils.konfetti.core.Event
+import com.davils.kore.core.annotation.DavilsInternal
 
 /**
  * What a health registry publishes on [MetricTopics.HEALTH].
@@ -33,7 +34,7 @@ public sealed interface HealthEvent : Event {
      * @property to the status now.
      * @since 1.0.0
      */
-    public class StatusChanged internal constructor(
+    public class StatusChanged @DavilsInternal public constructor(
         public val path: String?,
         public val from: HealthStatus,
         public val to: HealthStatus,

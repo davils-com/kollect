@@ -16,8 +16,30 @@
 
 package com.davils.kollect.core.internal.limit
 
+import com.davils.kore.core.annotation.DavilsInternal
 import kotlin.reflect.KProperty0
 
-internal data class Bound(val property: KProperty0<*>, val value: Long, val ceiling: Long) {
-    constructor(property: KProperty0<*>, value: Int, ceiling: Int) : this(property, value.toLong(), ceiling.toLong())
+/**
+ * A count limit of a limits class with its hard ceiling. Internal to the kollect modules: it may change in any release.
+ *
+ * @property property the property of the limits class, whose name appears in a violation.
+ * @property value the configured limit.
+ * @property ceiling the hard ceiling the limit must not exceed.
+ * @since 3.0.0
+ */
+@DavilsInternal
+public class Bound(public val property: KProperty0<*>, public val value: Long, public val ceiling: Long) {
+    /**
+     * Creates the bound of an [Int] limit.
+     *
+     * @param property the property of the limits class.
+     * @param value the configured limit.
+     * @param ceiling the hard ceiling.
+     * @since 3.0.0
+     */
+    public constructor(
+        property: KProperty0<*>,
+        value: Int,
+        ceiling: Int,
+    ) : this(property = property, value = value.toLong(), ceiling = ceiling.toLong())
 }

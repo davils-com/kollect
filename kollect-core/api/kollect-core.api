@@ -66,6 +66,7 @@ public final class com/davils/kollect/core/ObservedFamily : java/lang/AutoClosea
 }
 
 public final class com/davils/kollect/core/Payload {
+	public fun <init> ([BLjava/lang/String;)V
 	public final fun copyBytes ()[B
 	public final fun getContentType ()Ljava/lang/String;
 	public final fun getSize ()I
@@ -84,6 +85,7 @@ public final class com/davils/kollect/core/Refusal$Closed : com/davils/kollect/c
 }
 
 public final class com/davils/kollect/core/Refusal$Conflict : com/davils/kollect/core/Refusal {
+	public fun <init> (Lcom/davils/kollect/core/meter/Descriptor;)V
 	public final fun getExisting ()Lcom/davils/kollect/core/meter/Descriptor;
 	public fun getLabel ()Ljava/lang/String;
 	public fun toString ()Ljava/lang/String;
@@ -102,12 +104,14 @@ public final class com/davils/kollect/core/Refusal$FilterFailed : com/davils/kol
 }
 
 public final class com/davils/kollect/core/Refusal$Invalid : com/davils/kollect/core/Refusal {
+	public fun <init> (Ljava/lang/String;)V
 	public fun getLabel ()Ljava/lang/String;
 	public final fun getProblem ()Ljava/lang/String;
 	public fun toString ()Ljava/lang/String;
 }
 
 public final class com/davils/kollect/core/Refusal$LimitReached : com/davils/kollect/core/Refusal {
+	public fun <init> (Ljava/lang/String;)V
 	public fun getLabel ()Ljava/lang/String;
 	public final fun getLimit ()Ljava/lang/String;
 	public fun toString ()Ljava/lang/String;
@@ -183,6 +187,7 @@ public abstract interface class com/davils/kollect/core/event/HealthEvent : com/
 }
 
 public final class com/davils/kollect/core/event/HealthEvent$StatusChanged : com/davils/kollect/core/event/HealthEvent {
+	public fun <init> (Ljava/lang/String;Lcom/davils/kollect/core/health/HealthStatus;Lcom/davils/kollect/core/health/HealthStatus;)V
 	public final fun getFrom ()Lcom/davils/kollect/core/health/HealthStatus;
 	public final fun getPath ()Ljava/lang/String;
 	public final fun getTo ()Lcom/davils/kollect/core/health/HealthStatus;
@@ -199,235 +204,41 @@ public abstract interface class com/davils/kollect/core/event/RegistryEvent : co
 }
 
 public final class com/davils/kollect/core/event/RegistryEvent$DeclarationRefused : com/davils/kollect/core/event/RegistryEvent {
+	public fun <init> (Ljava/lang/String;Lcom/davils/kollect/core/Refusal;)V
 	public final fun getName ()Ljava/lang/String;
 	public final fun getRefusal ()Lcom/davils/kollect/core/Refusal;
 	public fun toString ()Ljava/lang/String;
 }
 
 public final class com/davils/kollect/core/event/RegistryEvent$FamilyDeclared : com/davils/kollect/core/event/RegistryEvent {
+	public fun <init> (Lcom/davils/kollect/core/meter/Descriptor;)V
 	public final fun getDescriptor ()Lcom/davils/kollect/core/meter/Descriptor;
 	public fun toString ()Ljava/lang/String;
 }
 
 public final class com/davils/kollect/core/event/RegistryEvent$FamilyOverflowed : com/davils/kollect/core/event/RegistryEvent {
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getName-7M4EZ9g ()Ljava/lang/String;
 	public fun toString ()Ljava/lang/String;
 }
 
 public final class com/davils/kollect/core/event/RegistryEvent$FamilyRemoved : com/davils/kollect/core/event/RegistryEvent {
+	public synthetic fun <init> (Ljava/lang/String;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getName-7M4EZ9g ()Ljava/lang/String;
 	public fun toString ()Ljava/lang/String;
 }
 
 public final class com/davils/kollect/core/event/RegistryEvent$FamilyUnreadable : com/davils/kollect/core/event/RegistryEvent {
+	public synthetic fun <init> (Ljava/lang/String;Lcom/davils/kollect/core/snapshot/Unreadability;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public final fun getName-7M4EZ9g ()Ljava/lang/String;
 	public final fun getReason ()Lcom/davils/kollect/core/snapshot/Unreadability;
 	public fun toString ()Ljava/lang/String;
 }
 
 public final class com/davils/kollect/core/event/RegistryEvent$MeasurementsRejected : com/davils/kollect/core/event/RegistryEvent {
+	public fun <init> (Lcom/davils/kollect/core/meter/Rejection;J)V
 	public final fun getCount ()J
 	public final fun getRejection ()Lcom/davils/kollect/core/meter/Rejection;
-	public fun toString ()Ljava/lang/String;
-}
-
-public abstract interface class com/davils/kollect/core/export/Delivery {
-}
-
-public final class com/davils/kollect/core/export/Delivery$Accepted : com/davils/kollect/core/export/Delivery {
-	public fun <init> ()V
-	public fun <init> (J)V
-	public synthetic fun <init> (JILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun getRejectedPoints ()J
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class com/davils/kollect/core/export/Delivery$Rejected : com/davils/kollect/core/export/Delivery {
-	public static final field INSTANCE Lcom/davils/kollect/core/export/Delivery$Rejected;
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class com/davils/kollect/core/export/Delivery$Retryable : com/davils/kollect/core/export/Delivery {
-	public static final field INSTANCE Lcom/davils/kollect/core/export/Delivery$Retryable;
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class com/davils/kollect/core/export/Delivery$Throttled : com/davils/kollect/core/export/Delivery {
-	public fun <init> ()V
-	public synthetic fun <init> (Lkotlin/time/Duration;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public synthetic fun <init> (Lkotlin/time/Duration;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
-	public final fun getRetryAfter-FghU774 ()Lkotlin/time/Duration;
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class com/davils/kollect/core/export/DropReason : java/lang/Enum {
-	public static final field QueueFull Lcom/davils/kollect/core/export/DropReason;
-	public static final field Rejected Lcom/davils/kollect/core/export/DropReason;
-	public static final field RetriesExhausted Lcom/davils/kollect/core/export/DropReason;
-	public static final field ShutdownDeadline Lcom/davils/kollect/core/export/DropReason;
-	public static final field Superseded Lcom/davils/kollect/core/export/DropReason;
-	public static final field TooLarge Lcom/davils/kollect/core/export/DropReason;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kollect/core/export/DropReason;
-	public static fun values ()[Lcom/davils/kollect/core/export/DropReason;
-}
-
-public final class com/davils/kollect/core/export/ExportAccounting {
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getDelivered ()J
-	public final fun getDropped ()Ljava/util/Map;
-	public final fun getPending ()J
-	public final fun getProduced ()J
-	public final fun getRejected ()J
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public abstract interface class com/davils/kollect/core/export/ExportEvent {
-}
-
-public final class com/davils/kollect/core/export/ExportEvent$Delivered : com/davils/kollect/core/export/ExportEvent {
-	public final fun getPoints ()J
-	public final fun getRejectedPoints ()J
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class com/davils/kollect/core/export/ExportEvent$Dropped : com/davils/kollect/core/export/ExportEvent {
-	public final fun getPoints ()J
-	public final fun getReason ()Lcom/davils/kollect/core/export/DropReason;
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class com/davils/kollect/core/export/ExportEvent$Retrying : com/davils/kollect/core/export/ExportEvent {
-	public final fun getAttempt ()I
-	public final fun getDelay-UwyO8pc ()J
-	public fun toString ()Ljava/lang/String;
-}
-
-public abstract interface class com/davils/kollect/core/export/ExportObserver {
-	public static final field Companion Lcom/davils/kollect/core/export/ExportObserver$Companion;
-	public abstract fun observe (Lcom/davils/kollect/core/export/ExportEvent;)V
-}
-
-public final class com/davils/kollect/core/export/ExportObserver$Companion {
-	public final fun getNone ()Lcom/davils/kollect/core/export/ExportObserver;
-}
-
-public final class com/davils/kollect/core/export/ExporterBuilder {
-	public final fun getEntropy ()Lcom/davils/konfetti/core/bus/Entropy;
-	public final fun getInterval-UwyO8pc ()J
-	public final fun getLimits ()Lcom/davils/kollect/core/limit/ExportLimits;
-	public final fun getLogging ()Lcom/davils/kollect/core/log/MetricLogging;
-	public final fun getObserver ()Lcom/davils/kollect/core/export/ExportObserver;
-	public final fun getTemporality ()Lcom/davils/kollect/core/snapshot/Temporality;
-	public final fun setEntropy (Lcom/davils/konfetti/core/bus/Entropy;)V
-	public final fun setInterval-LRDsOJo (J)V
-	public final fun setLimits (Lcom/davils/kollect/core/limit/ExportLimits;)V
-	public final fun setLogging (Lcom/davils/kollect/core/log/MetricLogging;)V
-	public final fun setObserver (Lcom/davils/kollect/core/export/ExportObserver;)V
-	public final fun setTemporality (Lcom/davils/kollect/core/snapshot/Temporality;)V
-}
-
-public final class com/davils/kollect/core/export/MetricExporter {
-	public final fun accounting ()Lcom/davils/kollect/core/export/ExportAccounting;
-	public final fun flush-VtjQ1oo (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public final fun getLoggingFailures ()J
-	public final fun shutdown-VtjQ1oo (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class com/davils/kollect/core/export/MetricExportersKt {
-	public static final fun metricExporter (Lkotlinx/coroutines/CoroutineScope;Lcom/davils/kollect/core/MeterRegistry;Lcom/davils/kollect/core/otlp/Resource;Lcom/davils/kollect/core/export/Transport;Lkotlin/jvm/functions/Function1;)Lcom/davils/kollect/core/export/MetricExporter;
-	public static synthetic fun metricExporter$default (Lkotlinx/coroutines/CoroutineScope;Lcom/davils/kollect/core/MeterRegistry;Lcom/davils/kollect/core/otlp/Resource;Lcom/davils/kollect/core/export/Transport;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/kollect/core/export/MetricExporter;
-}
-
-public final class com/davils/kollect/core/export/OtlpResponses {
-	public static final field INSTANCE Lcom/davils/kollect/core/export/OtlpResponses;
-	public final fun deliveryOf-moChb0s (I[BLkotlin/time/Duration;)Lcom/davils/kollect/core/export/Delivery;
-	public static synthetic fun deliveryOf-moChb0s$default (Lcom/davils/kollect/core/export/OtlpResponses;I[BLkotlin/time/Duration;ILjava/lang/Object;)Lcom/davils/kollect/core/export/Delivery;
-}
-
-public abstract interface class com/davils/kollect/core/export/Transport {
-	public abstract fun send (Lcom/davils/kollect/core/Payload;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-}
-
-public final class com/davils/kollect/core/exposition/Exposition {
-	public final fun getLimits ()Lcom/davils/kollect/core/limit/ExpositionLimits;
-	public final fun getLoggingFailures ()J
-	public final fun getRedaction ()Lcom/davils/kollect/core/exposition/LabelRedaction;
-	public fun toString ()Ljava/lang/String;
-	public final fun write (Lcom/davils/kollect/core/exposition/ExpositionFormat;[Lcom/davils/kollect/core/snapshot/MetricsSnapshot;)Lcom/davils/kollect/core/exposition/ExpositionResult;
-}
-
-public final class com/davils/kollect/core/exposition/ExpositionBuilder {
-	public final fun getLimits ()Lcom/davils/kollect/core/limit/ExpositionLimits;
-	public final fun getLogging ()Lcom/davils/kollect/core/log/MetricLogging;
-	public final fun getRedaction ()Lcom/davils/kollect/core/exposition/LabelRedaction;
-	public final fun setLimits (Lcom/davils/kollect/core/limit/ExpositionLimits;)V
-	public final fun setLogging (Lcom/davils/kollect/core/log/MetricLogging;)V
-	public final fun setRedaction (Lcom/davils/kollect/core/exposition/LabelRedaction;)V
-}
-
-public final class com/davils/kollect/core/exposition/ExpositionFormat : java/lang/Enum {
-	public static final field OpenMetrics Lcom/davils/kollect/core/exposition/ExpositionFormat;
-	public static final field PrometheusText Lcom/davils/kollect/core/exposition/ExpositionFormat;
-	public final fun getContentType ()Ljava/lang/String;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kollect/core/exposition/ExpositionFormat;
-	public static fun values ()[Lcom/davils/kollect/core/exposition/ExpositionFormat;
-}
-
-public final class com/davils/kollect/core/exposition/ExpositionReport {
-	public final fun getFamilies ()I
-	public final fun getRefused ()Ljava/util/List;
-	public final fun getSeries ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public abstract interface class com/davils/kollect/core/exposition/ExpositionResult {
-}
-
-public final class com/davils/kollect/core/exposition/ExpositionResult$Refused : com/davils/kollect/core/exposition/ExpositionResult {
-	public final fun getLimit ()Ljava/lang/String;
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class com/davils/kollect/core/exposition/ExpositionResult$Written : com/davils/kollect/core/exposition/ExpositionResult {
-	public final fun getPayload ()Lcom/davils/kollect/core/Payload;
-	public final fun getReport ()Lcom/davils/kollect/core/exposition/ExpositionReport;
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class com/davils/kollect/core/exposition/ExpositionsKt {
-	public static final fun exposition (Lkotlin/jvm/functions/Function1;)Lcom/davils/kollect/core/exposition/Exposition;
-	public static synthetic fun exposition$default (Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/kollect/core/exposition/Exposition;
-	public static final fun negotiateExposition (Ljava/lang/String;)Lcom/davils/kollect/core/exposition/ExpositionFormat;
-}
-
-public final class com/davils/kollect/core/exposition/FamilyProblem : java/lang/Enum {
-	public static final field DuplicateSeries Lcom/davils/kollect/core/exposition/FamilyProblem;
-	public static final field InvalidText Lcom/davils/kollect/core/exposition/FamilyProblem;
-	public static final field NameCollision Lcom/davils/kollect/core/exposition/FamilyProblem;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kollect/core/exposition/FamilyProblem;
-	public static fun values ()[Lcom/davils/kollect/core/exposition/FamilyProblem;
-}
-
-public abstract interface class com/davils/kollect/core/exposition/LabelRedaction {
-	public static final field Companion Lcom/davils/kollect/core/exposition/LabelRedaction$Companion;
-	public abstract fun redacts-CR_CoHg (Ljava/lang/String;)Z
-}
-
-public final class com/davils/kollect/core/exposition/LabelRedaction$Companion {
-	public final fun getNone ()Lcom/davils/kollect/core/exposition/LabelRedaction;
-	public final fun getSensitive ()Lcom/davils/kollect/core/exposition/LabelRedaction;
-}
-
-public final class com/davils/kollect/core/exposition/RefusedFamily {
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getName-7M4EZ9g ()Ljava/lang/String;
-	public final fun getProblem ()Lcom/davils/kollect/core/exposition/FamilyProblem;
-	public fun hashCode ()I
 	public fun toString ()Ljava/lang/String;
 }
 
@@ -654,6 +465,80 @@ public final class com/davils/kollect/core/health/rule/Undetermined : java/lang/
 	public static fun values ()[Lcom/davils/kollect/core/health/rule/Undetermined;
 }
 
+public final class com/davils/kollect/core/internal/limit/Bound {
+	public fun <init> (Lkotlin/reflect/KProperty0;II)V
+	public fun <init> (Lkotlin/reflect/KProperty0;JJ)V
+	public final fun getCeiling ()J
+	public final fun getProperty ()Lkotlin/reflect/KProperty0;
+	public final fun getValue ()J
+}
+
+public final class com/davils/kollect/core/internal/limit/BoundingKt {
+	public static final fun boundedAll (Lcom/davils/kore/core/validation/ValidationScope;Ljava/util/List;Ljava/util/List;)V
+	public static final fun hashOfBounds (Ljava/util/List;Ljava/util/List;)I
+	public static final fun sameBounds (Ljava/util/List;Ljava/util/List;Ljava/util/List;Ljava/util/List;)Z
+	public static final fun showBounds (Ljava/lang/String;Ljava/util/List;Ljava/util/List;)Ljava/lang/String;
+}
+
+public final class com/davils/kollect/core/internal/limit/DurationBound {
+	public synthetic fun <init> (Lkotlin/reflect/KProperty0;JJLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun getCeiling-UwyO8pc ()J
+	public final fun getProperty ()Lkotlin/reflect/KProperty0;
+	public final fun getValue-UwyO8pc ()J
+}
+
+public final class com/davils/kollect/core/internal/log/LogFieldsKt {
+	public static final fun counts (Lcom/davils/kore/kheck/record/LogEventBuilder;Ljava/lang/String;Ljava/util/Map;)V
+	public static final fun failure (Lcom/davils/kore/kheck/record/LogEventBuilder;Ljava/lang/Throwable;Lcom/davils/kollect/core/log/MetricLogging;)V
+	public static final fun family (Lcom/davils/kore/kheck/record/LogEventBuilder;Ljava/lang/String;)V
+	public static final fun getLogName (Lkotlin/reflect/KClass;)Ljava/lang/String;
+	public static final fun hookFailure (Lcom/davils/kore/kheck/record/LogEventBuilder;Ljava/lang/Object;Ljava/lang/Throwable;Lcom/davils/kollect/core/log/MetricLogging;)V
+}
+
+public final class com/davils/kollect/core/internal/log/LogKeysKt {
+	public static final field BYTES_KEY Ljava/lang/String;
+	public static final field COUNT_KEY Ljava/lang/String;
+	public static final field FAMILIES_KEY Ljava/lang/String;
+	public static final field HOOK_TYPE_KEY Ljava/lang/String;
+	public static final field LIMIT_KEY Ljava/lang/String;
+	public static final field METRIC_NAME_KEY Ljava/lang/String;
+	public static final field REASON_KEY Ljava/lang/String;
+	public static final field REJECTIONS_KEY Ljava/lang/String;
+	public static final field SERIES_KEY Ljava/lang/String;
+	public static final field TIMEOUT_KEY Ljava/lang/String;
+}
+
+public final class com/davils/kollect/core/internal/log/LogWriter {
+	public fun <init> (Lcom/davils/kollect/core/log/MetricLogging;)V
+	public final fun child (Ljava/lang/String;)Lcom/davils/kore/kheck/Logger;
+	public final fun countFailure ()V
+	public final fun getFailureCount ()J
+	public final fun getSettings ()Lcom/davils/kollect/core/log/MetricLogging;
+	public final fun isActive ()Z
+	public final fun isEnabled (Lcom/davils/kore/kheck/Logger;Lcom/davils/kore/kheck/LogLevel;)Z
+	public final fun isSilenced (Ljava/lang/String;)Z
+	public final fun write (Lcom/davils/kore/kheck/Logger;Lcom/davils/kore/kheck/LogLevel;Lkotlin/jvm/functions/Function1;)V
+	public final fun writeAbout (Ljava/lang/String;Lcom/davils/kore/kheck/Logger;Lcom/davils/kore/kheck/LogLevel;Lkotlin/jvm/functions/Function1;)V
+}
+
+public final class com/davils/kollect/core/internal/text/BoundedBytes {
+	public fun <init> (I)V
+	public final fun append (Ljava/lang/String;)Z
+	public final fun toByteArray ()[B
+}
+
+public final class com/davils/kollect/core/internal/text/Decimals {
+	public static final field INSTANCE Lcom/davils/kollect/core/internal/text/Decimals;
+	public final fun boundText (D)Ljava/lang/String;
+	public final fun text (D)Ljava/lang/String;
+}
+
+public final class com/davils/kollect/core/internal/text/TextRules {
+	public static final field INSTANCE Lcom/davils/kollect/core/internal/text/TextRules;
+	public final fun firstInvalidIndex (Ljava/lang/CharSequence;)I
+	public final fun isValidText (Ljava/lang/CharSequence;I)Z
+}
+
 public final class com/davils/kollect/core/jvm/JvmBindingsKt {
 	public static final fun bindJvmMetrics (Lcom/davils/kollect/core/MeterRegistry;Ljava/util/Set;)Lcom/davils/kollect/core/jvm/JvmMetrics;
 	public static synthetic fun bindJvmMetrics$default (Lcom/davils/kollect/core/MeterRegistry;Ljava/util/Set;ILjava/lang/Object;)Lcom/davils/kollect/core/jvm/JvmMetrics;
@@ -675,69 +560,6 @@ public final class com/davils/kollect/core/jvm/JvmMetrics : java/lang/AutoClosea
 	public fun close ()V
 	public final fun getRegistrations ()Ljava/util/List;
 	public fun toString ()Ljava/lang/String;
-}
-
-public final class com/davils/kollect/core/limit/ExportLimits : com/davils/kore/core/validation/Validatable {
-	public static final field Companion Lcom/davils/kollect/core/limit/ExportLimits$Companion;
-	public static final field HARD_ATTEMPTS I
-	public static final field HARD_PAYLOAD_BYTES I
-	public static final field HARD_POINTS_PER_PAYLOAD I
-	public static final field HARD_QUEUED_BATCHES I
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getMaximumAttempts ()I
-	public final fun getMaximumBackoff-UwyO8pc ()J
-	public final fun getMaximumPayloadBytes ()I
-	public final fun getMaximumPointsPerPayload ()I
-	public final fun getMaximumQueuedBatches ()I
-	public final fun getMaximumRetryAfter-UwyO8pc ()J
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
-}
-
-public final class com/davils/kollect/core/limit/ExportLimits$Companion {
-	public final fun getDefault ()Lcom/davils/kollect/core/limit/ExportLimits;
-	public final fun getHARD_BACKOFF-UwyO8pc ()J
-}
-
-public final class com/davils/kollect/core/limit/ExportLimitsBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
-	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
-	public final fun getMaximumAttempts ()I
-	public final fun getMaximumBackoff-UwyO8pc ()J
-	public final fun getMaximumPayloadBytes ()I
-	public final fun getMaximumPointsPerPayload ()I
-	public final fun getMaximumQueuedBatches ()I
-	public final fun getMaximumRetryAfter-UwyO8pc ()J
-	public final fun setMaximumAttempts (I)V
-	public final fun setMaximumBackoff-LRDsOJo (J)V
-	public final fun setMaximumPayloadBytes (I)V
-	public final fun setMaximumPointsPerPayload (I)V
-	public final fun setMaximumQueuedBatches (I)V
-	public final fun setMaximumRetryAfter-LRDsOJo (J)V
-}
-
-public final class com/davils/kollect/core/limit/ExpositionLimits : com/davils/kore/core/validation/Validatable {
-	public static final field Companion Lcom/davils/kollect/core/limit/ExpositionLimits$Companion;
-	public static final field HARD_BYTES I
-	public static final field HARD_SERIES I
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getMaximumBytes ()I
-	public final fun getMaximumSeries ()I
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
-}
-
-public final class com/davils/kollect/core/limit/ExpositionLimits$Companion {
-	public final fun getDefault ()Lcom/davils/kollect/core/limit/ExpositionLimits;
-}
-
-public final class com/davils/kollect/core/limit/ExpositionLimitsBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
-	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
-	public final fun getMaximumBytes ()I
-	public final fun getMaximumSeries ()I
-	public final fun setMaximumBytes (I)V
-	public final fun setMaximumSeries (I)V
 }
 
 public final class com/davils/kollect/core/limit/HealthLimits : com/davils/kore/core/validation/Validatable {
@@ -776,83 +598,9 @@ public final class com/davils/kollect/core/limit/HealthLimitsBuilder : com/davil
 	public final fun setMaximumMembers (I)V
 }
 
-public final class com/davils/kollect/core/limit/IngestLimits : com/davils/kore/core/validation/Validatable {
-	public static final field Companion Lcom/davils/kollect/core/limit/IngestLimits$Companion;
-	public static final field HARD_ATTRIBUTES I
-	public static final field HARD_BUCKETS I
-	public static final field HARD_PAYLOAD_BYTES I
-	public static final field HARD_POINTS_PER_MINUTE I
-	public static final field HARD_POINTS_PER_REQUEST I
-	public static final field HARD_SERIES I
-	public static final field HARD_SERIES_PER_SOURCE I
-	public static final field HARD_SOURCES I
-	public static final field HARD_STRING_BYTES I
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getInstanceExpiry-UwyO8pc ()J
-	public final fun getMaximumAttributes ()I
-	public final fun getMaximumBuckets ()I
-	public final fun getMaximumClockSkew-UwyO8pc ()J
-	public final fun getMaximumPayloadBytes ()I
-	public final fun getMaximumPointAge-UwyO8pc ()J
-	public final fun getMaximumPointsPerMinute ()I
-	public final fun getMaximumPointsPerRequest ()I
-	public final fun getMaximumSeries ()I
-	public final fun getMaximumSeriesPerSource ()I
-	public final fun getMaximumSources ()I
-	public final fun getMaximumStringBytes ()I
-	public final fun getSeriesExpiry-UwyO8pc ()J
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
-}
-
-public final class com/davils/kollect/core/limit/IngestLimits$Companion {
-	public final fun getDefault ()Lcom/davils/kollect/core/limit/IngestLimits;
-	public final fun getHARD_CLOCK_SKEW-UwyO8pc ()J
-	public final fun getHARD_INSTANCE_EXPIRY-UwyO8pc ()J
-	public final fun getHARD_POINT_AGE-UwyO8pc ()J
-	public final fun getHARD_SERIES_EXPIRY-UwyO8pc ()J
-}
-
-public final class com/davils/kollect/core/limit/IngestLimitsBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
-	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
-	public final fun getInstanceExpiry-UwyO8pc ()J
-	public final fun getMaximumAttributes ()I
-	public final fun getMaximumBuckets ()I
-	public final fun getMaximumClockSkew-UwyO8pc ()J
-	public final fun getMaximumPayloadBytes ()I
-	public final fun getMaximumPointAge-UwyO8pc ()J
-	public final fun getMaximumPointsPerMinute ()I
-	public final fun getMaximumPointsPerRequest ()I
-	public final fun getMaximumSeries ()I
-	public final fun getMaximumSeriesPerSource ()I
-	public final fun getMaximumSources ()I
-	public final fun getMaximumStringBytes ()I
-	public final fun getSeriesExpiry-UwyO8pc ()J
-	public final fun setInstanceExpiry-LRDsOJo (J)V
-	public final fun setMaximumAttributes (I)V
-	public final fun setMaximumBuckets (I)V
-	public final fun setMaximumClockSkew-LRDsOJo (J)V
-	public final fun setMaximumPayloadBytes (I)V
-	public final fun setMaximumPointAge-LRDsOJo (J)V
-	public final fun setMaximumPointsPerMinute (I)V
-	public final fun setMaximumPointsPerRequest (I)V
-	public final fun setMaximumSeries (I)V
-	public final fun setMaximumSeriesPerSource (I)V
-	public final fun setMaximumSources (I)V
-	public final fun setMaximumStringBytes (I)V
-	public final fun setSeriesExpiry-LRDsOJo (J)V
-}
-
 public final class com/davils/kollect/core/limit/LimitsDslKt {
-	public static final fun exportLimits (Lcom/davils/kollect/core/limit/ExportLimits;Lkotlin/jvm/functions/Function1;)Lcom/davils/kollect/core/limit/ExportLimits;
-	public static synthetic fun exportLimits$default (Lcom/davils/kollect/core/limit/ExportLimits;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/kollect/core/limit/ExportLimits;
-	public static final fun expositionLimits (Lcom/davils/kollect/core/limit/ExpositionLimits;Lkotlin/jvm/functions/Function1;)Lcom/davils/kollect/core/limit/ExpositionLimits;
-	public static synthetic fun expositionLimits$default (Lcom/davils/kollect/core/limit/ExpositionLimits;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/kollect/core/limit/ExpositionLimits;
 	public static final fun healthLimits (Lcom/davils/kollect/core/limit/HealthLimits;Lkotlin/jvm/functions/Function1;)Lcom/davils/kollect/core/limit/HealthLimits;
 	public static synthetic fun healthLimits$default (Lcom/davils/kollect/core/limit/HealthLimits;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/kollect/core/limit/HealthLimits;
-	public static final fun ingestLimits (Lcom/davils/kollect/core/limit/IngestLimits;Lkotlin/jvm/functions/Function1;)Lcom/davils/kollect/core/limit/IngestLimits;
-	public static synthetic fun ingestLimits$default (Lcom/davils/kollect/core/limit/IngestLimits;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/kollect/core/limit/IngestLimits;
 	public static final fun registryLimits (Lcom/davils/kollect/core/limit/RegistryLimits;Lkotlin/jvm/functions/Function1;)Lcom/davils/kollect/core/limit/RegistryLimits;
 	public static synthetic fun registryLimits$default (Lcom/davils/kollect/core/limit/RegistryLimits;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/kollect/core/limit/RegistryLimits;
 }
@@ -975,7 +723,9 @@ public final class com/davils/kollect/core/meter/Counter$Companion {
 
 public final class com/davils/kollect/core/meter/Descriptor {
 	public synthetic fun <init> (Ljava/lang/String;Lcom/davils/kollect/core/meter/MeterKind;Lcom/davils/kollect/core/meter/MeasureUnit;Ljava/lang/String;Ljava/util/List;Lcom/davils/kollect/core/meter/ExplicitBounds;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Lcom/davils/kollect/core/meter/MeterKind;Lcom/davils/kollect/core/meter/MeasureUnit;Ljava/lang/String;Ljava/util/List;Lcom/davils/kollect/core/meter/ExplicitBounds;Ljava/util/List;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBoundValues ()Ljava/util/List;
 	public final fun getBounds ()Lcom/davils/kollect/core/meter/ExplicitBounds;
 	public final fun getDescription ()Ljava/lang/String;
 	public final fun getKind ()Lcom/davils/kollect/core/meter/MeterKind;
@@ -1126,6 +876,7 @@ public final class com/davils/kollect/core/name/LabelKey$Companion {
 
 public final class com/davils/kollect/core/name/Labels : java/lang/Comparable {
 	public static final field Companion Lcom/davils/kollect/core/name/Labels$Companion;
+	public fun <init> (Ljava/util/List;Ljava/util/List;)V
 	public fun compareTo (Lcom/davils/kollect/core/name/Labels;)I
 	public synthetic fun compareTo (Ljava/lang/Object;)I
 	public fun equals (Ljava/lang/Object;)Z
@@ -1171,164 +922,6 @@ public final class com/davils/kollect/core/name/PrometheusNaming {
 	public final fun isReserved (Lcom/davils/kollect/core/meter/Descriptor;)Z
 	public final fun labelName-CR_CoHg (Ljava/lang/String;)Ljava/lang/String;
 	public final fun sampleNames (Lcom/davils/kollect/core/meter/Descriptor;)Ljava/util/List;
-}
-
-public final class com/davils/kollect/core/otlp/IngestRejection : java/lang/Enum {
-	public static final field InvalidLabels Lcom/davils/kollect/core/otlp/IngestRejection;
-	public static final field InvalidValue Lcom/davils/kollect/core/otlp/IngestRejection;
-	public static final field Mismatch Lcom/davils/kollect/core/otlp/IngestRejection;
-	public static final field OutOfOrder Lcom/davils/kollect/core/otlp/IngestRejection;
-	public static final field OutOfTime Lcom/davils/kollect/core/otlp/IngestRejection;
-	public static final field SeriesLimit Lcom/davils/kollect/core/otlp/IngestRejection;
-	public static final field UndeclaredFamily Lcom/davils/kollect/core/otlp/IngestRejection;
-	public static final field UnsupportedType Lcom/davils/kollect/core/otlp/IngestRejection;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kollect/core/otlp/IngestRejection;
-	public static fun values ()[Lcom/davils/kollect/core/otlp/IngestRejection;
-}
-
-public final class com/davils/kollect/core/otlp/IngestVerdict : java/lang/Enum {
-	public static final field Accepted Lcom/davils/kollect/core/otlp/IngestVerdict;
-	public static final field Malformed Lcom/davils/kollect/core/otlp/IngestVerdict;
-	public static final field PartiallyAccepted Lcom/davils/kollect/core/otlp/IngestVerdict;
-	public static final field Throttled Lcom/davils/kollect/core/otlp/IngestVerdict;
-	public static final field TooLarge Lcom/davils/kollect/core/otlp/IngestVerdict;
-	public static final field UnsupportedContent Lcom/davils/kollect/core/otlp/IngestVerdict;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public final fun getStatusCode ()I
-	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kollect/core/otlp/IngestVerdict;
-	public static fun values ()[Lcom/davils/kollect/core/otlp/IngestVerdict;
-}
-
-public final class com/davils/kollect/core/otlp/Ingestion {
-	public final fun getAccepted ()J
-	public final fun getRejected ()Ljava/util/Map;
-	public final fun getResponse ()Lcom/davils/kollect/core/Payload;
-	public final fun getVerdict ()Lcom/davils/kollect/core/otlp/IngestVerdict;
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class com/davils/kollect/core/otlp/OtlpBatch {
-	public final fun getDroppedPoints ()I
-	public final fun getPayloads ()Ljava/util/List;
-	public final fun getPoints ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class com/davils/kollect/core/otlp/OtlpEncodingKt {
-	public static final fun encodeOtlp (Lcom/davils/kollect/core/snapshot/MetricsSnapshot;Lcom/davils/kollect/core/otlp/Resource;Lcom/davils/kollect/core/limit/ExportLimits;)Lcom/davils/kollect/core/otlp/OtlpBatch;
-	public static synthetic fun encodeOtlp$default (Lcom/davils/kollect/core/snapshot/MetricsSnapshot;Lcom/davils/kollect/core/otlp/Resource;Lcom/davils/kollect/core/limit/ExportLimits;ILjava/lang/Object;)Lcom/davils/kollect/core/otlp/OtlpBatch;
-}
-
-public final class com/davils/kollect/core/otlp/OtlpIngestion {
-	public final fun forget-Vt-zVBY (Ljava/lang/String;)Z
-	public final fun getLimits ()Lcom/davils/kollect/core/limit/IngestLimits;
-	public final fun getLoggingFailures ()J
-	public final fun getSourceCount ()I
-	public final fun ingest-xvjZZLQ (Ljava/lang/String;Ljava/lang/String;[B)Lcom/davils/kollect/core/otlp/Ingestion;
-	public final fun snapshot ()Lcom/davils/kollect/core/snapshot/MetricsSnapshot;
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class com/davils/kollect/core/otlp/OtlpIngestionBuilder {
-	public final fun acceptAnyFamily (Ljava/lang/String;)V
-	public final fun acceptFamily (Ljava/lang/String;Lcom/davils/kollect/core/meter/MeterKind;Lcom/davils/kollect/core/meter/MeasureUnit;[Ljava/lang/String;)V
-	public static synthetic fun acceptFamily$default (Lcom/davils/kollect/core/otlp/OtlpIngestionBuilder;Ljava/lang/String;Lcom/davils/kollect/core/meter/MeterKind;Lcom/davils/kollect/core/meter/MeasureUnit;[Ljava/lang/String;ILjava/lang/Object;)V
-	public final fun getLimits ()Lcom/davils/kollect/core/limit/IngestLimits;
-	public final fun getLogging ()Lcom/davils/kollect/core/log/MetricLogging;
-	public final fun setLimits (Lcom/davils/kollect/core/limit/IngestLimits;)V
-	public final fun setLogging (Lcom/davils/kollect/core/log/MetricLogging;)V
-}
-
-public final class com/davils/kollect/core/otlp/OtlpIngestionsKt {
-	public static final fun otlpIngestion (Lkotlin/time/Clock;Lkotlin/jvm/functions/Function1;)Lcom/davils/kollect/core/otlp/OtlpIngestion;
-	public static synthetic fun otlpIngestion$default (Lkotlin/time/Clock;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/kollect/core/otlp/OtlpIngestion;
-}
-
-public final class com/davils/kollect/core/otlp/Resource {
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun get (Ljava/lang/String;)Ljava/lang/String;
-	public final fun getAttributes ()Ljava/util/List;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class com/davils/kollect/core/otlp/ResourceBuilder {
-	public final fun allow (Ljava/lang/String;)V
-	public final fun attribute (Ljava/lang/String;Ljava/lang/String;)V
-}
-
-public final class com/davils/kollect/core/otlp/ResourcesKt {
-	public static final fun resource (Ljava/lang/String;Lkotlin/jvm/functions/Function1;)Lcom/davils/kollect/core/otlp/Resource;
-	public static synthetic fun resource$default (Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/kollect/core/otlp/Resource;
-}
-
-public final class com/davils/kollect/core/otlp/Source : java/lang/Comparable {
-	public static final field Companion Lcom/davils/kollect/core/otlp/Source$Companion;
-	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/kollect/core/otlp/Source;
-	public synthetic fun compareTo (Ljava/lang/Object;)I
-	public fun compareTo-Vt-zVBY (Ljava/lang/String;)I
-	public static fun compareTo-Vt-zVBY (Ljava/lang/String;Ljava/lang/String;)I
-	public fun equals (Ljava/lang/Object;)Z
-	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
-	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
-	public final fun getId ()Ljava/lang/String;
-	public fun hashCode ()I
-	public static fun hashCode-impl (Ljava/lang/String;)I
-	public fun toString ()Ljava/lang/String;
-	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
-	public final synthetic fun unbox-impl ()Ljava/lang/String;
-}
-
-public final class com/davils/kollect/core/otlp/Source$Companion {
-	public final fun of-pMcF_bc (Ljava/lang/String;)Ljava/lang/String;
-	public final fun ofOrNull-t4gXDtg (Ljava/lang/String;)Ljava/lang/String;
-}
-
-public final class com/davils/kollect/core/siem/Device {
-	public fun <init> (Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-	public fun equals (Ljava/lang/Object;)Z
-	public final fun getProduct ()Ljava/lang/String;
-	public final fun getVendor ()Ljava/lang/String;
-	public final fun getVersion ()Ljava/lang/String;
-	public fun hashCode ()I
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class com/davils/kollect/core/siem/SiemEncoder {
-	public final fun encode (Lcom/davils/kollect/core/siem/SiemFormat;Lcom/davils/kollect/core/event/HealthEvent;Lkotlin/time/Instant;)Lcom/davils/kollect/core/Payload;
-	public final fun encode (Lcom/davils/kollect/core/siem/SiemFormat;Lcom/davils/kollect/core/event/RegistryEvent;Lkotlin/time/Instant;)Lcom/davils/kollect/core/Payload;
-	public final fun encode (Lcom/davils/kollect/core/siem/SiemFormat;Lcom/davils/kollect/core/snapshot/MetricsSnapshot;)Lcom/davils/kollect/core/exposition/ExpositionResult;
-	public final fun encode-Pa3SUAo (Lcom/davils/kollect/core/siem/SiemFormat;Lcom/davils/kollect/core/otlp/Ingestion;Ljava/lang/String;Lkotlin/time/Instant;)Lcom/davils/kollect/core/Payload;
-	public final fun getDevice ()Lcom/davils/kollect/core/siem/Device;
-	public final fun getLimits ()Lcom/davils/kollect/core/limit/ExpositionLimits;
-	public final fun getLoggingFailures ()J
-	public final fun getRedaction ()Lcom/davils/kollect/core/exposition/LabelRedaction;
-	public fun toString ()Ljava/lang/String;
-}
-
-public final class com/davils/kollect/core/siem/SiemEncoderBuilder {
-	public final fun getDevice ()Lcom/davils/kollect/core/siem/Device;
-	public final fun getLimits ()Lcom/davils/kollect/core/limit/ExpositionLimits;
-	public final fun getLogging ()Lcom/davils/kollect/core/log/MetricLogging;
-	public final fun getRedaction ()Lcom/davils/kollect/core/exposition/LabelRedaction;
-	public final fun setDevice (Lcom/davils/kollect/core/siem/Device;)V
-	public final fun setLimits (Lcom/davils/kollect/core/limit/ExpositionLimits;)V
-	public final fun setLogging (Lcom/davils/kollect/core/log/MetricLogging;)V
-	public final fun setRedaction (Lcom/davils/kollect/core/exposition/LabelRedaction;)V
-}
-
-public final class com/davils/kollect/core/siem/SiemEncodersKt {
-	public static final fun siemEncoder (Lkotlin/jvm/functions/Function1;)Lcom/davils/kollect/core/siem/SiemEncoder;
-}
-
-public final class com/davils/kollect/core/siem/SiemFormat : java/lang/Enum {
-	public static final field Cef Lcom/davils/kollect/core/siem/SiemFormat;
-	public static final field Ecs Lcom/davils/kollect/core/siem/SiemFormat;
-	public final fun getContentType ()Ljava/lang/String;
-	public static fun getEntries ()Lkotlin/enums/EnumEntries;
-	public static fun valueOf (Ljava/lang/String;)Lcom/davils/kollect/core/siem/SiemFormat;
-	public static fun values ()[Lcom/davils/kollect/core/siem/SiemFormat;
 }
 
 public final class com/davils/kollect/core/slo/BurnCheck {
@@ -1447,6 +1040,7 @@ public final class com/davils/kollect/core/slo/RatioSample {
 }
 
 public final class com/davils/kollect/core/snapshot/FamilySnapshot {
+	public fun <init> (Lcom/davils/kollect/core/meter/Descriptor;Lcom/davils/kollect/core/snapshot/Temporality;Ljava/util/List;)V
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getDescriptor ()Lcom/davils/kollect/core/meter/Descriptor;
 	public final fun getPoints ()Ljava/util/List;
@@ -1456,6 +1050,7 @@ public final class com/davils/kollect/core/snapshot/FamilySnapshot {
 }
 
 public final class com/davils/kollect/core/snapshot/GaugePoint : com/davils/kollect/core/snapshot/Point {
+	public fun <init> (Lcom/davils/kollect/core/name/Labels;Lkotlin/time/Instant;DLkotlin/time/Instant;)V
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getLabels ()Lcom/davils/kollect/core/name/Labels;
 	public final fun getObservedAt ()Lkotlin/time/Instant;
@@ -1466,6 +1061,7 @@ public final class com/davils/kollect/core/snapshot/GaugePoint : com/davils/koll
 }
 
 public final class com/davils/kollect/core/snapshot/HistogramPoint : com/davils/kollect/core/snapshot/Point {
+	public fun <init> (Lcom/davils/kollect/core/name/Labels;Lkotlin/time/Instant;JDLjava/lang/Double;Ljava/lang/Double;Ljava/util/List;)V
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getBucketCounts ()Ljava/util/List;
 	public final fun getCount ()J
@@ -1479,6 +1075,7 @@ public final class com/davils/kollect/core/snapshot/HistogramPoint : com/davils/
 }
 
 public final class com/davils/kollect/core/snapshot/InfoPoint : com/davils/kollect/core/snapshot/Point {
+	public fun <init> (Lcom/davils/kollect/core/name/Labels;Lkotlin/time/Instant;)V
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getLabels ()Lcom/davils/kollect/core/name/Labels;
 	public fun getStart ()Lkotlin/time/Instant;
@@ -1487,6 +1084,8 @@ public final class com/davils/kollect/core/snapshot/InfoPoint : com/davils/kolle
 }
 
 public final class com/davils/kollect/core/snapshot/MetricsSnapshot {
+	public fun <init> (Lkotlin/time/Instant;Ljava/util/List;Ljava/util/List;)V
+	public synthetic fun <init> (Lkotlin/time/Instant;Ljava/util/List;Ljava/util/List;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun family-frbcguE (Ljava/lang/String;)Lcom/davils/kollect/core/snapshot/FamilySnapshot;
 	public final fun getFamilies ()Ljava/util/List;
@@ -1502,6 +1101,7 @@ public abstract interface class com/davils/kollect/core/snapshot/Point {
 }
 
 public final class com/davils/kollect/core/snapshot/StateSetPoint : com/davils/kollect/core/snapshot/Point {
+	public fun <init> (Lcom/davils/kollect/core/name/Labels;Lkotlin/time/Instant;I)V
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getActive ()I
 	public fun getLabels ()Lcom/davils/kollect/core/name/Labels;
@@ -1511,6 +1111,7 @@ public final class com/davils/kollect/core/snapshot/StateSetPoint : com/davils/k
 }
 
 public final class com/davils/kollect/core/snapshot/SumPoint : com/davils/kollect/core/snapshot/Point {
+	public fun <init> (Lcom/davils/kollect/core/name/Labels;Lkotlin/time/Instant;D)V
 	public fun equals (Ljava/lang/Object;)Z
 	public fun getLabels ()Lcom/davils/kollect/core/name/Labels;
 	public fun getStart ()Lkotlin/time/Instant;
@@ -1536,6 +1137,7 @@ public final class com/davils/kollect/core/snapshot/Unreadability : java/lang/En
 }
 
 public final class com/davils/kollect/core/snapshot/Unreadable {
+	public synthetic fun <init> (Ljava/lang/String;Lcom/davils/kollect/core/snapshot/Unreadability;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun getName-7M4EZ9g ()Ljava/lang/String;
 	public final fun getReason ()Lcom/davils/kollect/core/snapshot/Unreadability;

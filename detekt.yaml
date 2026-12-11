@@ -94,6 +94,8 @@ libraries:
   UseDataClass:
     active: true
     excludes:
+      - '**/internal/limit/Bound.kt'
+      - '**/internal/limit/DurationBound.kt'
       - '**/core/Registration.kt'
       - '**/core/ObservedFamily.kt'
       - '**/exposition/ExpositionBuilder.kt'
@@ -168,6 +170,8 @@ style:
   UseDataClass:
     active: true
     excludes:
+      - '**/internal/limit/Bound.kt'
+      - '**/internal/limit/DurationBound.kt'
       - '**/core/Registration.kt'
       - '**/core/ObservedFamily.kt'
       - '**/exposition/ExpositionBuilder.kt'

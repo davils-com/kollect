@@ -6,46 +6,6 @@
 // - Show declarations: true
 
 // Library unique name: <com.davils:kollect-core>
-final enum class com.davils.kollect.core.export/DropReason : kotlin/Enum<com.davils.kollect.core.export/DropReason> { // com.davils.kollect.core.export/DropReason|null[0]
-    enum entry QueueFull // com.davils.kollect.core.export/DropReason.QueueFull|null[0]
-    enum entry Rejected // com.davils.kollect.core.export/DropReason.Rejected|null[0]
-    enum entry RetriesExhausted // com.davils.kollect.core.export/DropReason.RetriesExhausted|null[0]
-    enum entry ShutdownDeadline // com.davils.kollect.core.export/DropReason.ShutdownDeadline|null[0]
-    enum entry Superseded // com.davils.kollect.core.export/DropReason.Superseded|null[0]
-    enum entry TooLarge // com.davils.kollect.core.export/DropReason.TooLarge|null[0]
-
-    final val entries // com.davils.kollect.core.export/DropReason.entries|#static{}entries[0]
-        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kollect.core.export/DropReason> // com.davils.kollect.core.export/DropReason.entries.<get-entries>|<get-entries>#static(){}[0]
-
-    final fun valueOf(kotlin/String): com.davils.kollect.core.export/DropReason // com.davils.kollect.core.export/DropReason.valueOf|valueOf#static(kotlin.String){}[0]
-    final fun values(): kotlin/Array<com.davils.kollect.core.export/DropReason> // com.davils.kollect.core.export/DropReason.values|values#static(){}[0]
-}
-
-final enum class com.davils.kollect.core.exposition/ExpositionFormat : kotlin/Enum<com.davils.kollect.core.exposition/ExpositionFormat> { // com.davils.kollect.core.exposition/ExpositionFormat|null[0]
-    enum entry OpenMetrics // com.davils.kollect.core.exposition/ExpositionFormat.OpenMetrics|null[0]
-    enum entry PrometheusText // com.davils.kollect.core.exposition/ExpositionFormat.PrometheusText|null[0]
-
-    final val contentType // com.davils.kollect.core.exposition/ExpositionFormat.contentType|{}contentType[0]
-        final fun <get-contentType>(): kotlin/String // com.davils.kollect.core.exposition/ExpositionFormat.contentType.<get-contentType>|<get-contentType>(){}[0]
-    final val entries // com.davils.kollect.core.exposition/ExpositionFormat.entries|#static{}entries[0]
-        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kollect.core.exposition/ExpositionFormat> // com.davils.kollect.core.exposition/ExpositionFormat.entries.<get-entries>|<get-entries>#static(){}[0]
-
-    final fun valueOf(kotlin/String): com.davils.kollect.core.exposition/ExpositionFormat // com.davils.kollect.core.exposition/ExpositionFormat.valueOf|valueOf#static(kotlin.String){}[0]
-    final fun values(): kotlin/Array<com.davils.kollect.core.exposition/ExpositionFormat> // com.davils.kollect.core.exposition/ExpositionFormat.values|values#static(){}[0]
-}
-
-final enum class com.davils.kollect.core.exposition/FamilyProblem : kotlin/Enum<com.davils.kollect.core.exposition/FamilyProblem> { // com.davils.kollect.core.exposition/FamilyProblem|null[0]
-    enum entry DuplicateSeries // com.davils.kollect.core.exposition/FamilyProblem.DuplicateSeries|null[0]
-    enum entry InvalidText // com.davils.kollect.core.exposition/FamilyProblem.InvalidText|null[0]
-    enum entry NameCollision // com.davils.kollect.core.exposition/FamilyProblem.NameCollision|null[0]
-
-    final val entries // com.davils.kollect.core.exposition/FamilyProblem.entries|#static{}entries[0]
-        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kollect.core.exposition/FamilyProblem> // com.davils.kollect.core.exposition/FamilyProblem.entries.<get-entries>|<get-entries>#static(){}[0]
-
-    final fun valueOf(kotlin/String): com.davils.kollect.core.exposition/FamilyProblem // com.davils.kollect.core.exposition/FamilyProblem.valueOf|valueOf#static(kotlin.String){}[0]
-    final fun values(): kotlin/Array<com.davils.kollect.core.exposition/FamilyProblem> // com.davils.kollect.core.exposition/FamilyProblem.values|values#static(){}[0]
-}
-
 final enum class com.davils.kollect.core.health.rule/Direction : kotlin/Enum<com.davils.kollect.core.health.rule/Direction> { // com.davils.kollect.core.health.rule/Direction|null[0]
     enum entry Above // com.davils.kollect.core.health.rule/Direction.Above|null[0]
     enum entry Below // com.davils.kollect.core.health.rule/Direction.Below|null[0]
@@ -165,53 +125,6 @@ final enum class com.davils.kollect.core.meter/Rejection : kotlin/Enum<com.davil
     final fun values(): kotlin/Array<com.davils.kollect.core.meter/Rejection> // com.davils.kollect.core.meter/Rejection.values|values#static(){}[0]
 }
 
-final enum class com.davils.kollect.core.otlp/IngestRejection : kotlin/Enum<com.davils.kollect.core.otlp/IngestRejection> { // com.davils.kollect.core.otlp/IngestRejection|null[0]
-    enum entry InvalidLabels // com.davils.kollect.core.otlp/IngestRejection.InvalidLabels|null[0]
-    enum entry InvalidValue // com.davils.kollect.core.otlp/IngestRejection.InvalidValue|null[0]
-    enum entry Mismatch // com.davils.kollect.core.otlp/IngestRejection.Mismatch|null[0]
-    enum entry OutOfOrder // com.davils.kollect.core.otlp/IngestRejection.OutOfOrder|null[0]
-    enum entry OutOfTime // com.davils.kollect.core.otlp/IngestRejection.OutOfTime|null[0]
-    enum entry SeriesLimit // com.davils.kollect.core.otlp/IngestRejection.SeriesLimit|null[0]
-    enum entry UndeclaredFamily // com.davils.kollect.core.otlp/IngestRejection.UndeclaredFamily|null[0]
-    enum entry UnsupportedType // com.davils.kollect.core.otlp/IngestRejection.UnsupportedType|null[0]
-
-    final val entries // com.davils.kollect.core.otlp/IngestRejection.entries|#static{}entries[0]
-        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kollect.core.otlp/IngestRejection> // com.davils.kollect.core.otlp/IngestRejection.entries.<get-entries>|<get-entries>#static(){}[0]
-
-    final fun valueOf(kotlin/String): com.davils.kollect.core.otlp/IngestRejection // com.davils.kollect.core.otlp/IngestRejection.valueOf|valueOf#static(kotlin.String){}[0]
-    final fun values(): kotlin/Array<com.davils.kollect.core.otlp/IngestRejection> // com.davils.kollect.core.otlp/IngestRejection.values|values#static(){}[0]
-}
-
-final enum class com.davils.kollect.core.otlp/IngestVerdict : kotlin/Enum<com.davils.kollect.core.otlp/IngestVerdict> { // com.davils.kollect.core.otlp/IngestVerdict|null[0]
-    enum entry Accepted // com.davils.kollect.core.otlp/IngestVerdict.Accepted|null[0]
-    enum entry Malformed // com.davils.kollect.core.otlp/IngestVerdict.Malformed|null[0]
-    enum entry PartiallyAccepted // com.davils.kollect.core.otlp/IngestVerdict.PartiallyAccepted|null[0]
-    enum entry Throttled // com.davils.kollect.core.otlp/IngestVerdict.Throttled|null[0]
-    enum entry TooLarge // com.davils.kollect.core.otlp/IngestVerdict.TooLarge|null[0]
-    enum entry UnsupportedContent // com.davils.kollect.core.otlp/IngestVerdict.UnsupportedContent|null[0]
-
-    final val entries // com.davils.kollect.core.otlp/IngestVerdict.entries|#static{}entries[0]
-        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kollect.core.otlp/IngestVerdict> // com.davils.kollect.core.otlp/IngestVerdict.entries.<get-entries>|<get-entries>#static(){}[0]
-    final val statusCode // com.davils.kollect.core.otlp/IngestVerdict.statusCode|{}statusCode[0]
-        final fun <get-statusCode>(): kotlin/Int // com.davils.kollect.core.otlp/IngestVerdict.statusCode.<get-statusCode>|<get-statusCode>(){}[0]
-
-    final fun valueOf(kotlin/String): com.davils.kollect.core.otlp/IngestVerdict // com.davils.kollect.core.otlp/IngestVerdict.valueOf|valueOf#static(kotlin.String){}[0]
-    final fun values(): kotlin/Array<com.davils.kollect.core.otlp/IngestVerdict> // com.davils.kollect.core.otlp/IngestVerdict.values|values#static(){}[0]
-}
-
-final enum class com.davils.kollect.core.siem/SiemFormat : kotlin/Enum<com.davils.kollect.core.siem/SiemFormat> { // com.davils.kollect.core.siem/SiemFormat|null[0]
-    enum entry Cef // com.davils.kollect.core.siem/SiemFormat.Cef|null[0]
-    enum entry Ecs // com.davils.kollect.core.siem/SiemFormat.Ecs|null[0]
-
-    final val contentType // com.davils.kollect.core.siem/SiemFormat.contentType|{}contentType[0]
-        final fun <get-contentType>(): kotlin/String // com.davils.kollect.core.siem/SiemFormat.contentType.<get-contentType>|<get-contentType>(){}[0]
-    final val entries // com.davils.kollect.core.siem/SiemFormat.entries|#static{}entries[0]
-        final fun <get-entries>(): kotlin.enums/EnumEntries<com.davils.kollect.core.siem/SiemFormat> // com.davils.kollect.core.siem/SiemFormat.entries.<get-entries>|<get-entries>#static(){}[0]
-
-    final fun valueOf(kotlin/String): com.davils.kollect.core.siem/SiemFormat // com.davils.kollect.core.siem/SiemFormat.valueOf|valueOf#static(kotlin.String){}[0]
-    final fun values(): kotlin/Array<com.davils.kollect.core.siem/SiemFormat> // com.davils.kollect.core.siem/SiemFormat.values|values#static(){}[0]
-}
-
 final enum class com.davils.kollect.core.snapshot/Temporality : kotlin/Enum<com.davils.kollect.core.snapshot/Temporality> { // com.davils.kollect.core.snapshot/Temporality|null[0]
     enum entry Cumulative // com.davils.kollect.core.snapshot/Temporality.Cumulative|null[0]
     enum entry Delta // com.davils.kollect.core.snapshot/Temporality.Delta|null[0]
@@ -259,30 +172,6 @@ final enum class com.davils.kollect.core.trace/SpanOutcome : kotlin/Enum<com.dav
 
     final fun valueOf(kotlin/String): com.davils.kollect.core.trace/SpanOutcome // com.davils.kollect.core.trace/SpanOutcome.valueOf|valueOf#static(kotlin.String){}[0]
     final fun values(): kotlin/Array<com.davils.kollect.core.trace/SpanOutcome> // com.davils.kollect.core.trace/SpanOutcome.values|values#static(){}[0]
-}
-
-abstract fun interface com.davils.kollect.core.export/ExportObserver { // com.davils.kollect.core.export/ExportObserver|null[0]
-    abstract fun observe(com.davils.kollect.core.export/ExportEvent) // com.davils.kollect.core.export/ExportObserver.observe|observe(com.davils.kollect.core.export.ExportEvent){}[0]
-
-    final object Companion { // com.davils.kollect.core.export/ExportObserver.Companion|null[0]
-        final val None // com.davils.kollect.core.export/ExportObserver.Companion.None|{}None[0]
-            final fun <get-None>(): com.davils.kollect.core.export/ExportObserver // com.davils.kollect.core.export/ExportObserver.Companion.None.<get-None>|<get-None>(){}[0]
-    }
-}
-
-abstract fun interface com.davils.kollect.core.export/Transport { // com.davils.kollect.core.export/Transport|null[0]
-    abstract suspend fun send(com.davils.kollect.core/Payload): com.davils.kollect.core.export/Delivery // com.davils.kollect.core.export/Transport.send|send(com.davils.kollect.core.Payload){}[0]
-}
-
-abstract fun interface com.davils.kollect.core.exposition/LabelRedaction { // com.davils.kollect.core.exposition/LabelRedaction|null[0]
-    abstract fun redacts(com.davils.kollect.core.name/LabelKey): kotlin/Boolean // com.davils.kollect.core.exposition/LabelRedaction.redacts|redacts(com.davils.kollect.core.name.LabelKey){}[0]
-
-    final object Companion { // com.davils.kollect.core.exposition/LabelRedaction.Companion|null[0]
-        final val None // com.davils.kollect.core.exposition/LabelRedaction.Companion.None|{}None[0]
-            final fun <get-None>(): com.davils.kollect.core.exposition/LabelRedaction // com.davils.kollect.core.exposition/LabelRedaction.Companion.None.<get-None>|<get-None>(){}[0]
-        final val Sensitive // com.davils.kollect.core.exposition/LabelRedaction.Companion.Sensitive|{}Sensitive[0]
-            final fun <get-Sensitive>(): com.davils.kollect.core.exposition/LabelRedaction // com.davils.kollect.core.exposition/LabelRedaction.Companion.Sensitive.<get-Sensitive>|<get-Sensitive>(){}[0]
-    }
 }
 
 abstract fun interface com.davils.kollect.core.filter/MeterFilter { // com.davils.kollect.core.filter/MeterFilter|null[0]
@@ -392,6 +281,8 @@ sealed interface <#A: out kotlin/Any?> com.davils.kollect.core/Registration { //
 
 sealed interface com.davils.kollect.core.event/HealthEvent : com.davils.konfetti.core/Event { // com.davils.kollect.core.event/HealthEvent|null[0]
     final class StatusChanged : com.davils.kollect.core.event/HealthEvent { // com.davils.kollect.core.event/HealthEvent.StatusChanged|null[0]
+        constructor <init>(kotlin/String?, com.davils.kollect.core.health/HealthStatus, com.davils.kollect.core.health/HealthStatus) // com.davils.kollect.core.event/HealthEvent.StatusChanged.<init>|<init>(kotlin.String?;com.davils.kollect.core.health.HealthStatus;com.davils.kollect.core.health.HealthStatus){}[0]
+
         final val from // com.davils.kollect.core.event/HealthEvent.StatusChanged.from|{}from[0]
             final fun <get-from>(): com.davils.kollect.core.health/HealthStatus // com.davils.kollect.core.event/HealthEvent.StatusChanged.from.<get-from>|<get-from>(){}[0]
         final val path // com.davils.kollect.core.event/HealthEvent.StatusChanged.path|{}path[0]
@@ -405,6 +296,8 @@ sealed interface com.davils.kollect.core.event/HealthEvent : com.davils.konfetti
 
 sealed interface com.davils.kollect.core.event/RegistryEvent : com.davils.konfetti.core/Event { // com.davils.kollect.core.event/RegistryEvent|null[0]
     final class DeclarationRefused : com.davils.kollect.core.event/RegistryEvent { // com.davils.kollect.core.event/RegistryEvent.DeclarationRefused|null[0]
+        constructor <init>(kotlin/String, com.davils.kollect.core/Refusal) // com.davils.kollect.core.event/RegistryEvent.DeclarationRefused.<init>|<init>(kotlin.String;com.davils.kollect.core.Refusal){}[0]
+
         final val name // com.davils.kollect.core.event/RegistryEvent.DeclarationRefused.name|{}name[0]
             final fun <get-name>(): kotlin/String // com.davils.kollect.core.event/RegistryEvent.DeclarationRefused.name.<get-name>|<get-name>(){}[0]
         final val refusal // com.davils.kollect.core.event/RegistryEvent.DeclarationRefused.refusal|{}refusal[0]
@@ -414,6 +307,8 @@ sealed interface com.davils.kollect.core.event/RegistryEvent : com.davils.konfet
     }
 
     final class FamilyDeclared : com.davils.kollect.core.event/RegistryEvent { // com.davils.kollect.core.event/RegistryEvent.FamilyDeclared|null[0]
+        constructor <init>(com.davils.kollect.core.meter/Descriptor) // com.davils.kollect.core.event/RegistryEvent.FamilyDeclared.<init>|<init>(com.davils.kollect.core.meter.Descriptor){}[0]
+
         final val descriptor // com.davils.kollect.core.event/RegistryEvent.FamilyDeclared.descriptor|{}descriptor[0]
             final fun <get-descriptor>(): com.davils.kollect.core.meter/Descriptor // com.davils.kollect.core.event/RegistryEvent.FamilyDeclared.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
 
@@ -421,6 +316,8 @@ sealed interface com.davils.kollect.core.event/RegistryEvent : com.davils.konfet
     }
 
     final class FamilyOverflowed : com.davils.kollect.core.event/RegistryEvent { // com.davils.kollect.core.event/RegistryEvent.FamilyOverflowed|null[0]
+        constructor <init>(com.davils.kollect.core.name/MetricName) // com.davils.kollect.core.event/RegistryEvent.FamilyOverflowed.<init>|<init>(com.davils.kollect.core.name.MetricName){}[0]
+
         final val name // com.davils.kollect.core.event/RegistryEvent.FamilyOverflowed.name|{}name[0]
             final fun <get-name>(): com.davils.kollect.core.name/MetricName // com.davils.kollect.core.event/RegistryEvent.FamilyOverflowed.name.<get-name>|<get-name>(){}[0]
 
@@ -428,6 +325,8 @@ sealed interface com.davils.kollect.core.event/RegistryEvent : com.davils.konfet
     }
 
     final class FamilyRemoved : com.davils.kollect.core.event/RegistryEvent { // com.davils.kollect.core.event/RegistryEvent.FamilyRemoved|null[0]
+        constructor <init>(com.davils.kollect.core.name/MetricName) // com.davils.kollect.core.event/RegistryEvent.FamilyRemoved.<init>|<init>(com.davils.kollect.core.name.MetricName){}[0]
+
         final val name // com.davils.kollect.core.event/RegistryEvent.FamilyRemoved.name|{}name[0]
             final fun <get-name>(): com.davils.kollect.core.name/MetricName // com.davils.kollect.core.event/RegistryEvent.FamilyRemoved.name.<get-name>|<get-name>(){}[0]
 
@@ -435,6 +334,8 @@ sealed interface com.davils.kollect.core.event/RegistryEvent : com.davils.konfet
     }
 
     final class FamilyUnreadable : com.davils.kollect.core.event/RegistryEvent { // com.davils.kollect.core.event/RegistryEvent.FamilyUnreadable|null[0]
+        constructor <init>(com.davils.kollect.core.name/MetricName, com.davils.kollect.core.snapshot/Unreadability) // com.davils.kollect.core.event/RegistryEvent.FamilyUnreadable.<init>|<init>(com.davils.kollect.core.name.MetricName;com.davils.kollect.core.snapshot.Unreadability){}[0]
+
         final val name // com.davils.kollect.core.event/RegistryEvent.FamilyUnreadable.name|{}name[0]
             final fun <get-name>(): com.davils.kollect.core.name/MetricName // com.davils.kollect.core.event/RegistryEvent.FamilyUnreadable.name.<get-name>|<get-name>(){}[0]
         final val reason // com.davils.kollect.core.event/RegistryEvent.FamilyUnreadable.reason|{}reason[0]
@@ -444,87 +345,14 @@ sealed interface com.davils.kollect.core.event/RegistryEvent : com.davils.konfet
     }
 
     final class MeasurementsRejected : com.davils.kollect.core.event/RegistryEvent { // com.davils.kollect.core.event/RegistryEvent.MeasurementsRejected|null[0]
+        constructor <init>(com.davils.kollect.core.meter/Rejection, kotlin/Long) // com.davils.kollect.core.event/RegistryEvent.MeasurementsRejected.<init>|<init>(com.davils.kollect.core.meter.Rejection;kotlin.Long){}[0]
+
         final val count // com.davils.kollect.core.event/RegistryEvent.MeasurementsRejected.count|{}count[0]
             final fun <get-count>(): kotlin/Long // com.davils.kollect.core.event/RegistryEvent.MeasurementsRejected.count.<get-count>|<get-count>(){}[0]
         final val rejection // com.davils.kollect.core.event/RegistryEvent.MeasurementsRejected.rejection|{}rejection[0]
             final fun <get-rejection>(): com.davils.kollect.core.meter/Rejection // com.davils.kollect.core.event/RegistryEvent.MeasurementsRejected.rejection.<get-rejection>|<get-rejection>(){}[0]
 
         final fun toString(): kotlin/String // com.davils.kollect.core.event/RegistryEvent.MeasurementsRejected.toString|toString(){}[0]
-    }
-}
-
-sealed interface com.davils.kollect.core.export/Delivery { // com.davils.kollect.core.export/Delivery|null[0]
-    final class Accepted : com.davils.kollect.core.export/Delivery { // com.davils.kollect.core.export/Delivery.Accepted|null[0]
-        constructor <init>(kotlin/Long = ...) // com.davils.kollect.core.export/Delivery.Accepted.<init>|<init>(kotlin.Long){}[0]
-
-        final val rejectedPoints // com.davils.kollect.core.export/Delivery.Accepted.rejectedPoints|{}rejectedPoints[0]
-            final fun <get-rejectedPoints>(): kotlin/Long // com.davils.kollect.core.export/Delivery.Accepted.rejectedPoints.<get-rejectedPoints>|<get-rejectedPoints>(){}[0]
-
-        final fun toString(): kotlin/String // com.davils.kollect.core.export/Delivery.Accepted.toString|toString(){}[0]
-    }
-
-    final class Throttled : com.davils.kollect.core.export/Delivery { // com.davils.kollect.core.export/Delivery.Throttled|null[0]
-        constructor <init>(kotlin.time/Duration? = ...) // com.davils.kollect.core.export/Delivery.Throttled.<init>|<init>(kotlin.time.Duration?){}[0]
-
-        final val retryAfter // com.davils.kollect.core.export/Delivery.Throttled.retryAfter|{}retryAfter[0]
-            final fun <get-retryAfter>(): kotlin.time/Duration? // com.davils.kollect.core.export/Delivery.Throttled.retryAfter.<get-retryAfter>|<get-retryAfter>(){}[0]
-
-        final fun toString(): kotlin/String // com.davils.kollect.core.export/Delivery.Throttled.toString|toString(){}[0]
-    }
-
-    final object Rejected : com.davils.kollect.core.export/Delivery { // com.davils.kollect.core.export/Delivery.Rejected|null[0]
-        final fun toString(): kotlin/String // com.davils.kollect.core.export/Delivery.Rejected.toString|toString(){}[0]
-    }
-
-    final object Retryable : com.davils.kollect.core.export/Delivery { // com.davils.kollect.core.export/Delivery.Retryable|null[0]
-        final fun toString(): kotlin/String // com.davils.kollect.core.export/Delivery.Retryable.toString|toString(){}[0]
-    }
-}
-
-sealed interface com.davils.kollect.core.export/ExportEvent { // com.davils.kollect.core.export/ExportEvent|null[0]
-    final class Delivered : com.davils.kollect.core.export/ExportEvent { // com.davils.kollect.core.export/ExportEvent.Delivered|null[0]
-        final val points // com.davils.kollect.core.export/ExportEvent.Delivered.points|{}points[0]
-            final fun <get-points>(): kotlin/Long // com.davils.kollect.core.export/ExportEvent.Delivered.points.<get-points>|<get-points>(){}[0]
-        final val rejectedPoints // com.davils.kollect.core.export/ExportEvent.Delivered.rejectedPoints|{}rejectedPoints[0]
-            final fun <get-rejectedPoints>(): kotlin/Long // com.davils.kollect.core.export/ExportEvent.Delivered.rejectedPoints.<get-rejectedPoints>|<get-rejectedPoints>(){}[0]
-
-        final fun toString(): kotlin/String // com.davils.kollect.core.export/ExportEvent.Delivered.toString|toString(){}[0]
-    }
-
-    final class Dropped : com.davils.kollect.core.export/ExportEvent { // com.davils.kollect.core.export/ExportEvent.Dropped|null[0]
-        final val points // com.davils.kollect.core.export/ExportEvent.Dropped.points|{}points[0]
-            final fun <get-points>(): kotlin/Long // com.davils.kollect.core.export/ExportEvent.Dropped.points.<get-points>|<get-points>(){}[0]
-        final val reason // com.davils.kollect.core.export/ExportEvent.Dropped.reason|{}reason[0]
-            final fun <get-reason>(): com.davils.kollect.core.export/DropReason // com.davils.kollect.core.export/ExportEvent.Dropped.reason.<get-reason>|<get-reason>(){}[0]
-
-        final fun toString(): kotlin/String // com.davils.kollect.core.export/ExportEvent.Dropped.toString|toString(){}[0]
-    }
-
-    final class Retrying : com.davils.kollect.core.export/ExportEvent { // com.davils.kollect.core.export/ExportEvent.Retrying|null[0]
-        final val attempt // com.davils.kollect.core.export/ExportEvent.Retrying.attempt|{}attempt[0]
-            final fun <get-attempt>(): kotlin/Int // com.davils.kollect.core.export/ExportEvent.Retrying.attempt.<get-attempt>|<get-attempt>(){}[0]
-        final val delay // com.davils.kollect.core.export/ExportEvent.Retrying.delay|{}delay[0]
-            final fun <get-delay>(): kotlin.time/Duration // com.davils.kollect.core.export/ExportEvent.Retrying.delay.<get-delay>|<get-delay>(){}[0]
-
-        final fun toString(): kotlin/String // com.davils.kollect.core.export/ExportEvent.Retrying.toString|toString(){}[0]
-    }
-}
-
-sealed interface com.davils.kollect.core.exposition/ExpositionResult { // com.davils.kollect.core.exposition/ExpositionResult|null[0]
-    final class Refused : com.davils.kollect.core.exposition/ExpositionResult { // com.davils.kollect.core.exposition/ExpositionResult.Refused|null[0]
-        final val limit // com.davils.kollect.core.exposition/ExpositionResult.Refused.limit|{}limit[0]
-            final fun <get-limit>(): kotlin/String // com.davils.kollect.core.exposition/ExpositionResult.Refused.limit.<get-limit>|<get-limit>(){}[0]
-
-        final fun toString(): kotlin/String // com.davils.kollect.core.exposition/ExpositionResult.Refused.toString|toString(){}[0]
-    }
-
-    final class Written : com.davils.kollect.core.exposition/ExpositionResult { // com.davils.kollect.core.exposition/ExpositionResult.Written|null[0]
-        final val payload // com.davils.kollect.core.exposition/ExpositionResult.Written.payload|{}payload[0]
-            final fun <get-payload>(): com.davils.kollect.core/Payload // com.davils.kollect.core.exposition/ExpositionResult.Written.payload.<get-payload>|<get-payload>(){}[0]
-        final val report // com.davils.kollect.core.exposition/ExpositionResult.Written.report|{}report[0]
-            final fun <get-report>(): com.davils.kollect.core.exposition/ExpositionReport // com.davils.kollect.core.exposition/ExpositionResult.Written.report.<get-report>|<get-report>(){}[0]
-
-        final fun toString(): kotlin/String // com.davils.kollect.core.exposition/ExpositionResult.Written.toString|toString(){}[0]
     }
 }
 
@@ -626,6 +454,8 @@ sealed interface com.davils.kollect.core/Refusal { // com.davils.kollect.core/Re
         abstract fun <get-label>(): kotlin/String // com.davils.kollect.core/Refusal.label.<get-label>|<get-label>(){}[0]
 
     final class Conflict : com.davils.kollect.core/Refusal { // com.davils.kollect.core/Refusal.Conflict|null[0]
+        constructor <init>(com.davils.kollect.core.meter/Descriptor) // com.davils.kollect.core/Refusal.Conflict.<init>|<init>(com.davils.kollect.core.meter.Descriptor){}[0]
+
         final val existing // com.davils.kollect.core/Refusal.Conflict.existing|{}existing[0]
             final fun <get-existing>(): com.davils.kollect.core.meter/Descriptor // com.davils.kollect.core/Refusal.Conflict.existing.<get-existing>|<get-existing>(){}[0]
         final val label // com.davils.kollect.core/Refusal.Conflict.label|{}label[0]
@@ -635,6 +465,8 @@ sealed interface com.davils.kollect.core/Refusal { // com.davils.kollect.core/Re
     }
 
     final class Invalid : com.davils.kollect.core/Refusal { // com.davils.kollect.core/Refusal.Invalid|null[0]
+        constructor <init>(kotlin/String) // com.davils.kollect.core/Refusal.Invalid.<init>|<init>(kotlin.String){}[0]
+
         final val label // com.davils.kollect.core/Refusal.Invalid.label|{}label[0]
             final fun <get-label>(): kotlin/String // com.davils.kollect.core/Refusal.Invalid.label.<get-label>|<get-label>(){}[0]
         final val problem // com.davils.kollect.core/Refusal.Invalid.problem|{}problem[0]
@@ -644,6 +476,8 @@ sealed interface com.davils.kollect.core/Refusal { // com.davils.kollect.core/Re
     }
 
     final class LimitReached : com.davils.kollect.core/Refusal { // com.davils.kollect.core/Refusal.LimitReached|null[0]
+        constructor <init>(kotlin/String) // com.davils.kollect.core/Refusal.LimitReached.<init>|<init>(kotlin.String){}[0]
+
         final val label // com.davils.kollect.core/Refusal.LimitReached.label|{}label[0]
             final fun <get-label>(): kotlin/String // com.davils.kollect.core/Refusal.LimitReached.label.<get-label>|<get-label>(){}[0]
         final val limit // com.davils.kollect.core/Refusal.LimitReached.limit|{}limit[0]
@@ -716,100 +550,6 @@ final class com.davils.kollect.core.declare/HistogramBuilder : com.davils.kollec
     final var isNegativeAllowed // com.davils.kollect.core.declare/HistogramBuilder.isNegativeAllowed|{}isNegativeAllowed[0]
         final fun <get-isNegativeAllowed>(): kotlin/Boolean // com.davils.kollect.core.declare/HistogramBuilder.isNegativeAllowed.<get-isNegativeAllowed>|<get-isNegativeAllowed>(){}[0]
         final fun <set-isNegativeAllowed>(kotlin/Boolean) // com.davils.kollect.core.declare/HistogramBuilder.isNegativeAllowed.<set-isNegativeAllowed>|<set-isNegativeAllowed>(kotlin.Boolean){}[0]
-}
-
-final class com.davils.kollect.core.export/ExportAccounting { // com.davils.kollect.core.export/ExportAccounting|null[0]
-    final val delivered // com.davils.kollect.core.export/ExportAccounting.delivered|{}delivered[0]
-        final fun <get-delivered>(): kotlin/Long // com.davils.kollect.core.export/ExportAccounting.delivered.<get-delivered>|<get-delivered>(){}[0]
-    final val dropped // com.davils.kollect.core.export/ExportAccounting.dropped|{}dropped[0]
-        final fun <get-dropped>(): kotlin.collections/Map<com.davils.kollect.core.export/DropReason, kotlin/Long> // com.davils.kollect.core.export/ExportAccounting.dropped.<get-dropped>|<get-dropped>(){}[0]
-    final val pending // com.davils.kollect.core.export/ExportAccounting.pending|{}pending[0]
-        final fun <get-pending>(): kotlin/Long // com.davils.kollect.core.export/ExportAccounting.pending.<get-pending>|<get-pending>(){}[0]
-    final val produced // com.davils.kollect.core.export/ExportAccounting.produced|{}produced[0]
-        final fun <get-produced>(): kotlin/Long // com.davils.kollect.core.export/ExportAccounting.produced.<get-produced>|<get-produced>(){}[0]
-    final val rejected // com.davils.kollect.core.export/ExportAccounting.rejected|{}rejected[0]
-        final fun <get-rejected>(): kotlin/Long // com.davils.kollect.core.export/ExportAccounting.rejected.<get-rejected>|<get-rejected>(){}[0]
-
-    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kollect.core.export/ExportAccounting.equals|equals(kotlin.Any?){}[0]
-    final fun hashCode(): kotlin/Int // com.davils.kollect.core.export/ExportAccounting.hashCode|hashCode(){}[0]
-    final fun toString(): kotlin/String // com.davils.kollect.core.export/ExportAccounting.toString|toString(){}[0]
-}
-
-final class com.davils.kollect.core.export/ExporterBuilder { // com.davils.kollect.core.export/ExporterBuilder|null[0]
-    final var entropy // com.davils.kollect.core.export/ExporterBuilder.entropy|{}entropy[0]
-        final fun <get-entropy>(): com.davils.konfetti.core.bus/Entropy // com.davils.kollect.core.export/ExporterBuilder.entropy.<get-entropy>|<get-entropy>(){}[0]
-        final fun <set-entropy>(com.davils.konfetti.core.bus/Entropy) // com.davils.kollect.core.export/ExporterBuilder.entropy.<set-entropy>|<set-entropy>(com.davils.konfetti.core.bus.Entropy){}[0]
-    final var interval // com.davils.kollect.core.export/ExporterBuilder.interval|{}interval[0]
-        final fun <get-interval>(): kotlin.time/Duration // com.davils.kollect.core.export/ExporterBuilder.interval.<get-interval>|<get-interval>(){}[0]
-        final fun <set-interval>(kotlin.time/Duration) // com.davils.kollect.core.export/ExporterBuilder.interval.<set-interval>|<set-interval>(kotlin.time.Duration){}[0]
-    final var limits // com.davils.kollect.core.export/ExporterBuilder.limits|{}limits[0]
-        final fun <get-limits>(): com.davils.kollect.core.limit/ExportLimits // com.davils.kollect.core.export/ExporterBuilder.limits.<get-limits>|<get-limits>(){}[0]
-        final fun <set-limits>(com.davils.kollect.core.limit/ExportLimits) // com.davils.kollect.core.export/ExporterBuilder.limits.<set-limits>|<set-limits>(com.davils.kollect.core.limit.ExportLimits){}[0]
-    final var logging // com.davils.kollect.core.export/ExporterBuilder.logging|{}logging[0]
-        final fun <get-logging>(): com.davils.kollect.core.log/MetricLogging // com.davils.kollect.core.export/ExporterBuilder.logging.<get-logging>|<get-logging>(){}[0]
-        final fun <set-logging>(com.davils.kollect.core.log/MetricLogging) // com.davils.kollect.core.export/ExporterBuilder.logging.<set-logging>|<set-logging>(com.davils.kollect.core.log.MetricLogging){}[0]
-    final var observer // com.davils.kollect.core.export/ExporterBuilder.observer|{}observer[0]
-        final fun <get-observer>(): com.davils.kollect.core.export/ExportObserver // com.davils.kollect.core.export/ExporterBuilder.observer.<get-observer>|<get-observer>(){}[0]
-        final fun <set-observer>(com.davils.kollect.core.export/ExportObserver) // com.davils.kollect.core.export/ExporterBuilder.observer.<set-observer>|<set-observer>(com.davils.kollect.core.export.ExportObserver){}[0]
-    final var temporality // com.davils.kollect.core.export/ExporterBuilder.temporality|{}temporality[0]
-        final fun <get-temporality>(): com.davils.kollect.core.snapshot/Temporality // com.davils.kollect.core.export/ExporterBuilder.temporality.<get-temporality>|<get-temporality>(){}[0]
-        final fun <set-temporality>(com.davils.kollect.core.snapshot/Temporality) // com.davils.kollect.core.export/ExporterBuilder.temporality.<set-temporality>|<set-temporality>(com.davils.kollect.core.snapshot.Temporality){}[0]
-}
-
-final class com.davils.kollect.core.export/MetricExporter { // com.davils.kollect.core.export/MetricExporter|null[0]
-    final val loggingFailures // com.davils.kollect.core.export/MetricExporter.loggingFailures|{}loggingFailures[0]
-        final fun <get-loggingFailures>(): kotlin/Long // com.davils.kollect.core.export/MetricExporter.loggingFailures.<get-loggingFailures>|<get-loggingFailures>(){}[0]
-
-    final fun accounting(): com.davils.kollect.core.export/ExportAccounting // com.davils.kollect.core.export/MetricExporter.accounting|accounting(){}[0]
-    final fun toString(): kotlin/String // com.davils.kollect.core.export/MetricExporter.toString|toString(){}[0]
-    final suspend fun flush(kotlin.time/Duration): com.davils.kollect.core.export/ExportAccounting // com.davils.kollect.core.export/MetricExporter.flush|flush(kotlin.time.Duration){}[0]
-    final suspend fun shutdown(kotlin.time/Duration): com.davils.kollect.core.export/ExportAccounting // com.davils.kollect.core.export/MetricExporter.shutdown|shutdown(kotlin.time.Duration){}[0]
-}
-
-final class com.davils.kollect.core.exposition/Exposition { // com.davils.kollect.core.exposition/Exposition|null[0]
-    final val limits // com.davils.kollect.core.exposition/Exposition.limits|{}limits[0]
-        final fun <get-limits>(): com.davils.kollect.core.limit/ExpositionLimits // com.davils.kollect.core.exposition/Exposition.limits.<get-limits>|<get-limits>(){}[0]
-    final val loggingFailures // com.davils.kollect.core.exposition/Exposition.loggingFailures|{}loggingFailures[0]
-        final fun <get-loggingFailures>(): kotlin/Long // com.davils.kollect.core.exposition/Exposition.loggingFailures.<get-loggingFailures>|<get-loggingFailures>(){}[0]
-    final val redaction // com.davils.kollect.core.exposition/Exposition.redaction|{}redaction[0]
-        final fun <get-redaction>(): com.davils.kollect.core.exposition/LabelRedaction // com.davils.kollect.core.exposition/Exposition.redaction.<get-redaction>|<get-redaction>(){}[0]
-
-    final fun toString(): kotlin/String // com.davils.kollect.core.exposition/Exposition.toString|toString(){}[0]
-    final fun write(com.davils.kollect.core.exposition/ExpositionFormat, kotlin/Array<out com.davils.kollect.core.snapshot/MetricsSnapshot>...): com.davils.kollect.core.exposition/ExpositionResult // com.davils.kollect.core.exposition/Exposition.write|write(com.davils.kollect.core.exposition.ExpositionFormat;kotlin.Array<out|com.davils.kollect.core.snapshot.MetricsSnapshot>...){}[0]
-}
-
-final class com.davils.kollect.core.exposition/ExpositionBuilder { // com.davils.kollect.core.exposition/ExpositionBuilder|null[0]
-    final var limits // com.davils.kollect.core.exposition/ExpositionBuilder.limits|{}limits[0]
-        final fun <get-limits>(): com.davils.kollect.core.limit/ExpositionLimits // com.davils.kollect.core.exposition/ExpositionBuilder.limits.<get-limits>|<get-limits>(){}[0]
-        final fun <set-limits>(com.davils.kollect.core.limit/ExpositionLimits) // com.davils.kollect.core.exposition/ExpositionBuilder.limits.<set-limits>|<set-limits>(com.davils.kollect.core.limit.ExpositionLimits){}[0]
-    final var logging // com.davils.kollect.core.exposition/ExpositionBuilder.logging|{}logging[0]
-        final fun <get-logging>(): com.davils.kollect.core.log/MetricLogging // com.davils.kollect.core.exposition/ExpositionBuilder.logging.<get-logging>|<get-logging>(){}[0]
-        final fun <set-logging>(com.davils.kollect.core.log/MetricLogging) // com.davils.kollect.core.exposition/ExpositionBuilder.logging.<set-logging>|<set-logging>(com.davils.kollect.core.log.MetricLogging){}[0]
-    final var redaction // com.davils.kollect.core.exposition/ExpositionBuilder.redaction|{}redaction[0]
-        final fun <get-redaction>(): com.davils.kollect.core.exposition/LabelRedaction // com.davils.kollect.core.exposition/ExpositionBuilder.redaction.<get-redaction>|<get-redaction>(){}[0]
-        final fun <set-redaction>(com.davils.kollect.core.exposition/LabelRedaction) // com.davils.kollect.core.exposition/ExpositionBuilder.redaction.<set-redaction>|<set-redaction>(com.davils.kollect.core.exposition.LabelRedaction){}[0]
-}
-
-final class com.davils.kollect.core.exposition/ExpositionReport { // com.davils.kollect.core.exposition/ExpositionReport|null[0]
-    final val families // com.davils.kollect.core.exposition/ExpositionReport.families|{}families[0]
-        final fun <get-families>(): kotlin/Int // com.davils.kollect.core.exposition/ExpositionReport.families.<get-families>|<get-families>(){}[0]
-    final val refused // com.davils.kollect.core.exposition/ExpositionReport.refused|{}refused[0]
-        final fun <get-refused>(): kotlin.collections/List<com.davils.kollect.core.exposition/RefusedFamily> // com.davils.kollect.core.exposition/ExpositionReport.refused.<get-refused>|<get-refused>(){}[0]
-    final val series // com.davils.kollect.core.exposition/ExpositionReport.series|{}series[0]
-        final fun <get-series>(): kotlin/Int // com.davils.kollect.core.exposition/ExpositionReport.series.<get-series>|<get-series>(){}[0]
-
-    final fun toString(): kotlin/String // com.davils.kollect.core.exposition/ExpositionReport.toString|toString(){}[0]
-}
-
-final class com.davils.kollect.core.exposition/RefusedFamily { // com.davils.kollect.core.exposition/RefusedFamily|null[0]
-    final val name // com.davils.kollect.core.exposition/RefusedFamily.name|{}name[0]
-        final fun <get-name>(): com.davils.kollect.core.name/MetricName // com.davils.kollect.core.exposition/RefusedFamily.name.<get-name>|<get-name>(){}[0]
-    final val problem // com.davils.kollect.core.exposition/RefusedFamily.problem|{}problem[0]
-        final fun <get-problem>(): com.davils.kollect.core.exposition/FamilyProblem // com.davils.kollect.core.exposition/RefusedFamily.problem.<get-problem>|<get-problem>(){}[0]
-
-    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kollect.core.exposition/RefusedFamily.equals|equals(kotlin.Any?){}[0]
-    final fun hashCode(): kotlin/Int // com.davils.kollect.core.exposition/RefusedFamily.hashCode|hashCode(){}[0]
-    final fun toString(): kotlin/String // com.davils.kollect.core.exposition/RefusedFamily.toString|toString(){}[0]
 }
 
 final class com.davils.kollect.core.health.rule/StateRuleBuilder { // com.davils.kollect.core.health.rule/StateRuleBuilder|null[0]
@@ -927,92 +667,52 @@ final class com.davils.kollect.core.health/ProbeResponse { // com.davils.kollect
     final fun toString(): kotlin/String // com.davils.kollect.core.health/ProbeResponse.toString|toString(){}[0]
 }
 
-final class com.davils.kollect.core.limit/ExportLimits : com.davils.kore.core.validation/Validatable { // com.davils.kollect.core.limit/ExportLimits|null[0]
-    final val maximumAttempts // com.davils.kollect.core.limit/ExportLimits.maximumAttempts|{}maximumAttempts[0]
-        final fun <get-maximumAttempts>(): kotlin/Int // com.davils.kollect.core.limit/ExportLimits.maximumAttempts.<get-maximumAttempts>|<get-maximumAttempts>(){}[0]
-    final val maximumBackoff // com.davils.kollect.core.limit/ExportLimits.maximumBackoff|{}maximumBackoff[0]
-        final fun <get-maximumBackoff>(): kotlin.time/Duration // com.davils.kollect.core.limit/ExportLimits.maximumBackoff.<get-maximumBackoff>|<get-maximumBackoff>(){}[0]
-    final val maximumPayloadBytes // com.davils.kollect.core.limit/ExportLimits.maximumPayloadBytes|{}maximumPayloadBytes[0]
-        final fun <get-maximumPayloadBytes>(): kotlin/Int // com.davils.kollect.core.limit/ExportLimits.maximumPayloadBytes.<get-maximumPayloadBytes>|<get-maximumPayloadBytes>(){}[0]
-    final val maximumPointsPerPayload // com.davils.kollect.core.limit/ExportLimits.maximumPointsPerPayload|{}maximumPointsPerPayload[0]
-        final fun <get-maximumPointsPerPayload>(): kotlin/Int // com.davils.kollect.core.limit/ExportLimits.maximumPointsPerPayload.<get-maximumPointsPerPayload>|<get-maximumPointsPerPayload>(){}[0]
-    final val maximumQueuedBatches // com.davils.kollect.core.limit/ExportLimits.maximumQueuedBatches|{}maximumQueuedBatches[0]
-        final fun <get-maximumQueuedBatches>(): kotlin/Int // com.davils.kollect.core.limit/ExportLimits.maximumQueuedBatches.<get-maximumQueuedBatches>|<get-maximumQueuedBatches>(){}[0]
-    final val maximumRetryAfter // com.davils.kollect.core.limit/ExportLimits.maximumRetryAfter|{}maximumRetryAfter[0]
-        final fun <get-maximumRetryAfter>(): kotlin.time/Duration // com.davils.kollect.core.limit/ExportLimits.maximumRetryAfter.<get-maximumRetryAfter>|<get-maximumRetryAfter>(){}[0]
+final class com.davils.kollect.core.internal.limit/Bound { // com.davils.kollect.core.internal.limit/Bound|null[0]
+    constructor <init>(kotlin.reflect/KProperty0<*>, kotlin/Int, kotlin/Int) // com.davils.kollect.core.internal.limit/Bound.<init>|<init>(kotlin.reflect.KProperty0<*>;kotlin.Int;kotlin.Int){}[0]
+    constructor <init>(kotlin.reflect/KProperty0<*>, kotlin/Long, kotlin/Long) // com.davils.kollect.core.internal.limit/Bound.<init>|<init>(kotlin.reflect.KProperty0<*>;kotlin.Long;kotlin.Long){}[0]
 
-    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.kollect.core.limit/ExportLimits.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
-    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kollect.core.limit/ExportLimits.equals|equals(kotlin.Any?){}[0]
-    final fun hashCode(): kotlin/Int // com.davils.kollect.core.limit/ExportLimits.hashCode|hashCode(){}[0]
-    final fun toString(): kotlin/String // com.davils.kollect.core.limit/ExportLimits.toString|toString(){}[0]
-
-    final object Companion { // com.davils.kollect.core.limit/ExportLimits.Companion|null[0]
-        final const val HARD_ATTEMPTS // com.davils.kollect.core.limit/ExportLimits.Companion.HARD_ATTEMPTS|{}HARD_ATTEMPTS[0]
-            final fun <get-HARD_ATTEMPTS>(): kotlin/Int // com.davils.kollect.core.limit/ExportLimits.Companion.HARD_ATTEMPTS.<get-HARD_ATTEMPTS>|<get-HARD_ATTEMPTS>(){}[0]
-        final const val HARD_PAYLOAD_BYTES // com.davils.kollect.core.limit/ExportLimits.Companion.HARD_PAYLOAD_BYTES|{}HARD_PAYLOAD_BYTES[0]
-            final fun <get-HARD_PAYLOAD_BYTES>(): kotlin/Int // com.davils.kollect.core.limit/ExportLimits.Companion.HARD_PAYLOAD_BYTES.<get-HARD_PAYLOAD_BYTES>|<get-HARD_PAYLOAD_BYTES>(){}[0]
-        final const val HARD_POINTS_PER_PAYLOAD // com.davils.kollect.core.limit/ExportLimits.Companion.HARD_POINTS_PER_PAYLOAD|{}HARD_POINTS_PER_PAYLOAD[0]
-            final fun <get-HARD_POINTS_PER_PAYLOAD>(): kotlin/Int // com.davils.kollect.core.limit/ExportLimits.Companion.HARD_POINTS_PER_PAYLOAD.<get-HARD_POINTS_PER_PAYLOAD>|<get-HARD_POINTS_PER_PAYLOAD>(){}[0]
-        final const val HARD_QUEUED_BATCHES // com.davils.kollect.core.limit/ExportLimits.Companion.HARD_QUEUED_BATCHES|{}HARD_QUEUED_BATCHES[0]
-            final fun <get-HARD_QUEUED_BATCHES>(): kotlin/Int // com.davils.kollect.core.limit/ExportLimits.Companion.HARD_QUEUED_BATCHES.<get-HARD_QUEUED_BATCHES>|<get-HARD_QUEUED_BATCHES>(){}[0]
-
-        final val Default // com.davils.kollect.core.limit/ExportLimits.Companion.Default|{}Default[0]
-            final fun <get-Default>(): com.davils.kollect.core.limit/ExportLimits // com.davils.kollect.core.limit/ExportLimits.Companion.Default.<get-Default>|<get-Default>(){}[0]
-        final val HARD_BACKOFF // com.davils.kollect.core.limit/ExportLimits.Companion.HARD_BACKOFF|{}HARD_BACKOFF[0]
-            final fun <get-HARD_BACKOFF>(): kotlin.time/Duration // com.davils.kollect.core.limit/ExportLimits.Companion.HARD_BACKOFF.<get-HARD_BACKOFF>|<get-HARD_BACKOFF>(){}[0]
-    }
+    final val ceiling // com.davils.kollect.core.internal.limit/Bound.ceiling|{}ceiling[0]
+        final fun <get-ceiling>(): kotlin/Long // com.davils.kollect.core.internal.limit/Bound.ceiling.<get-ceiling>|<get-ceiling>(){}[0]
+    final val property // com.davils.kollect.core.internal.limit/Bound.property|{}property[0]
+        final fun <get-property>(): kotlin.reflect/KProperty0<*> // com.davils.kollect.core.internal.limit/Bound.property.<get-property>|<get-property>(){}[0]
+    final val value // com.davils.kollect.core.internal.limit/Bound.value|{}value[0]
+        final fun <get-value>(): kotlin/Long // com.davils.kollect.core.internal.limit/Bound.value.<get-value>|<get-value>(){}[0]
 }
 
-final class com.davils.kollect.core.limit/ExportLimitsBuilder : com.davils.kore.core.dsl/ValidatingBuilder<com.davils.kollect.core.limit/ExportLimits> { // com.davils.kollect.core.limit/ExportLimitsBuilder|null[0]
-    final var maximumAttempts // com.davils.kollect.core.limit/ExportLimitsBuilder.maximumAttempts|{}maximumAttempts[0]
-        final fun <get-maximumAttempts>(): kotlin/Int // com.davils.kollect.core.limit/ExportLimitsBuilder.maximumAttempts.<get-maximumAttempts>|<get-maximumAttempts>(){}[0]
-        final fun <set-maximumAttempts>(kotlin/Int) // com.davils.kollect.core.limit/ExportLimitsBuilder.maximumAttempts.<set-maximumAttempts>|<set-maximumAttempts>(kotlin.Int){}[0]
-    final var maximumBackoff // com.davils.kollect.core.limit/ExportLimitsBuilder.maximumBackoff|{}maximumBackoff[0]
-        final fun <get-maximumBackoff>(): kotlin.time/Duration // com.davils.kollect.core.limit/ExportLimitsBuilder.maximumBackoff.<get-maximumBackoff>|<get-maximumBackoff>(){}[0]
-        final fun <set-maximumBackoff>(kotlin.time/Duration) // com.davils.kollect.core.limit/ExportLimitsBuilder.maximumBackoff.<set-maximumBackoff>|<set-maximumBackoff>(kotlin.time.Duration){}[0]
-    final var maximumPayloadBytes // com.davils.kollect.core.limit/ExportLimitsBuilder.maximumPayloadBytes|{}maximumPayloadBytes[0]
-        final fun <get-maximumPayloadBytes>(): kotlin/Int // com.davils.kollect.core.limit/ExportLimitsBuilder.maximumPayloadBytes.<get-maximumPayloadBytes>|<get-maximumPayloadBytes>(){}[0]
-        final fun <set-maximumPayloadBytes>(kotlin/Int) // com.davils.kollect.core.limit/ExportLimitsBuilder.maximumPayloadBytes.<set-maximumPayloadBytes>|<set-maximumPayloadBytes>(kotlin.Int){}[0]
-    final var maximumPointsPerPayload // com.davils.kollect.core.limit/ExportLimitsBuilder.maximumPointsPerPayload|{}maximumPointsPerPayload[0]
-        final fun <get-maximumPointsPerPayload>(): kotlin/Int // com.davils.kollect.core.limit/ExportLimitsBuilder.maximumPointsPerPayload.<get-maximumPointsPerPayload>|<get-maximumPointsPerPayload>(){}[0]
-        final fun <set-maximumPointsPerPayload>(kotlin/Int) // com.davils.kollect.core.limit/ExportLimitsBuilder.maximumPointsPerPayload.<set-maximumPointsPerPayload>|<set-maximumPointsPerPayload>(kotlin.Int){}[0]
-    final var maximumQueuedBatches // com.davils.kollect.core.limit/ExportLimitsBuilder.maximumQueuedBatches|{}maximumQueuedBatches[0]
-        final fun <get-maximumQueuedBatches>(): kotlin/Int // com.davils.kollect.core.limit/ExportLimitsBuilder.maximumQueuedBatches.<get-maximumQueuedBatches>|<get-maximumQueuedBatches>(){}[0]
-        final fun <set-maximumQueuedBatches>(kotlin/Int) // com.davils.kollect.core.limit/ExportLimitsBuilder.maximumQueuedBatches.<set-maximumQueuedBatches>|<set-maximumQueuedBatches>(kotlin.Int){}[0]
-    final var maximumRetryAfter // com.davils.kollect.core.limit/ExportLimitsBuilder.maximumRetryAfter|{}maximumRetryAfter[0]
-        final fun <get-maximumRetryAfter>(): kotlin.time/Duration // com.davils.kollect.core.limit/ExportLimitsBuilder.maximumRetryAfter.<get-maximumRetryAfter>|<get-maximumRetryAfter>(){}[0]
-        final fun <set-maximumRetryAfter>(kotlin.time/Duration) // com.davils.kollect.core.limit/ExportLimitsBuilder.maximumRetryAfter.<set-maximumRetryAfter>|<set-maximumRetryAfter>(kotlin.time.Duration){}[0]
+final class com.davils.kollect.core.internal.limit/DurationBound { // com.davils.kollect.core.internal.limit/DurationBound|null[0]
+    constructor <init>(kotlin.reflect/KProperty0<*>, kotlin.time/Duration, kotlin.time/Duration) // com.davils.kollect.core.internal.limit/DurationBound.<init>|<init>(kotlin.reflect.KProperty0<*>;kotlin.time.Duration;kotlin.time.Duration){}[0]
+
+    final val ceiling // com.davils.kollect.core.internal.limit/DurationBound.ceiling|{}ceiling[0]
+        final fun <get-ceiling>(): kotlin.time/Duration // com.davils.kollect.core.internal.limit/DurationBound.ceiling.<get-ceiling>|<get-ceiling>(){}[0]
+    final val property // com.davils.kollect.core.internal.limit/DurationBound.property|{}property[0]
+        final fun <get-property>(): kotlin.reflect/KProperty0<*> // com.davils.kollect.core.internal.limit/DurationBound.property.<get-property>|<get-property>(){}[0]
+    final val value // com.davils.kollect.core.internal.limit/DurationBound.value|{}value[0]
+        final fun <get-value>(): kotlin.time/Duration // com.davils.kollect.core.internal.limit/DurationBound.value.<get-value>|<get-value>(){}[0]
 }
 
-final class com.davils.kollect.core.limit/ExpositionLimits : com.davils.kore.core.validation/Validatable { // com.davils.kollect.core.limit/ExpositionLimits|null[0]
-    final val maximumBytes // com.davils.kollect.core.limit/ExpositionLimits.maximumBytes|{}maximumBytes[0]
-        final fun <get-maximumBytes>(): kotlin/Int // com.davils.kollect.core.limit/ExpositionLimits.maximumBytes.<get-maximumBytes>|<get-maximumBytes>(){}[0]
-    final val maximumSeries // com.davils.kollect.core.limit/ExpositionLimits.maximumSeries|{}maximumSeries[0]
-        final fun <get-maximumSeries>(): kotlin/Int // com.davils.kollect.core.limit/ExpositionLimits.maximumSeries.<get-maximumSeries>|<get-maximumSeries>(){}[0]
+final class com.davils.kollect.core.internal.log/LogWriter { // com.davils.kollect.core.internal.log/LogWriter|null[0]
+    constructor <init>(com.davils.kollect.core.log/MetricLogging) // com.davils.kollect.core.internal.log/LogWriter.<init>|<init>(com.davils.kollect.core.log.MetricLogging){}[0]
 
-    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.kollect.core.limit/ExpositionLimits.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
-    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kollect.core.limit/ExpositionLimits.equals|equals(kotlin.Any?){}[0]
-    final fun hashCode(): kotlin/Int // com.davils.kollect.core.limit/ExpositionLimits.hashCode|hashCode(){}[0]
-    final fun toString(): kotlin/String // com.davils.kollect.core.limit/ExpositionLimits.toString|toString(){}[0]
+    final val failureCount // com.davils.kollect.core.internal.log/LogWriter.failureCount|{}failureCount[0]
+        final fun <get-failureCount>(): kotlin/Long // com.davils.kollect.core.internal.log/LogWriter.failureCount.<get-failureCount>|<get-failureCount>(){}[0]
+    final val isActive // com.davils.kollect.core.internal.log/LogWriter.isActive|{}isActive[0]
+        final fun <get-isActive>(): kotlin/Boolean // com.davils.kollect.core.internal.log/LogWriter.isActive.<get-isActive>|<get-isActive>(){}[0]
+    final val settings // com.davils.kollect.core.internal.log/LogWriter.settings|{}settings[0]
+        final fun <get-settings>(): com.davils.kollect.core.log/MetricLogging // com.davils.kollect.core.internal.log/LogWriter.settings.<get-settings>|<get-settings>(){}[0]
 
-    final object Companion { // com.davils.kollect.core.limit/ExpositionLimits.Companion|null[0]
-        final const val HARD_BYTES // com.davils.kollect.core.limit/ExpositionLimits.Companion.HARD_BYTES|{}HARD_BYTES[0]
-            final fun <get-HARD_BYTES>(): kotlin/Int // com.davils.kollect.core.limit/ExpositionLimits.Companion.HARD_BYTES.<get-HARD_BYTES>|<get-HARD_BYTES>(){}[0]
-        final const val HARD_SERIES // com.davils.kollect.core.limit/ExpositionLimits.Companion.HARD_SERIES|{}HARD_SERIES[0]
-            final fun <get-HARD_SERIES>(): kotlin/Int // com.davils.kollect.core.limit/ExpositionLimits.Companion.HARD_SERIES.<get-HARD_SERIES>|<get-HARD_SERIES>(){}[0]
-
-        final val Default // com.davils.kollect.core.limit/ExpositionLimits.Companion.Default|{}Default[0]
-            final fun <get-Default>(): com.davils.kollect.core.limit/ExpositionLimits // com.davils.kollect.core.limit/ExpositionLimits.Companion.Default.<get-Default>|<get-Default>(){}[0]
-    }
+    final fun child(kotlin/String): com.davils.kore.kheck/Logger // com.davils.kollect.core.internal.log/LogWriter.child|child(kotlin.String){}[0]
+    final fun countFailure() // com.davils.kollect.core.internal.log/LogWriter.countFailure|countFailure(){}[0]
+    final fun isEnabled(com.davils.kore.kheck/Logger, com.davils.kore.kheck/LogLevel): kotlin/Boolean // com.davils.kollect.core.internal.log/LogWriter.isEnabled|isEnabled(com.davils.kore.kheck.Logger;com.davils.kore.kheck.LogLevel){}[0]
+    final fun isSilenced(kotlin/String): kotlin/Boolean // com.davils.kollect.core.internal.log/LogWriter.isSilenced|isSilenced(kotlin.String){}[0]
+    final inline fun write(com.davils.kore.kheck/Logger, com.davils.kore.kheck/LogLevel, crossinline kotlin/Function1<com.davils.kore.kheck.record/LogEventBuilder, kotlin/String>) // com.davils.kollect.core.internal.log/LogWriter.write|write(com.davils.kore.kheck.Logger;com.davils.kore.kheck.LogLevel;kotlin.Function1<com.davils.kore.kheck.record.LogEventBuilder,kotlin.String>){}[0]
+    final inline fun writeAbout(kotlin/String, com.davils.kore.kheck/Logger, com.davils.kore.kheck/LogLevel, crossinline kotlin/Function1<com.davils.kore.kheck.record/LogEventBuilder, kotlin/String>) // com.davils.kollect.core.internal.log/LogWriter.writeAbout|writeAbout(kotlin.String;com.davils.kore.kheck.Logger;com.davils.kore.kheck.LogLevel;kotlin.Function1<com.davils.kore.kheck.record.LogEventBuilder,kotlin.String>){}[0]
 }
 
-final class com.davils.kollect.core.limit/ExpositionLimitsBuilder : com.davils.kore.core.dsl/ValidatingBuilder<com.davils.kollect.core.limit/ExpositionLimits> { // com.davils.kollect.core.limit/ExpositionLimitsBuilder|null[0]
-    final var maximumBytes // com.davils.kollect.core.limit/ExpositionLimitsBuilder.maximumBytes|{}maximumBytes[0]
-        final fun <get-maximumBytes>(): kotlin/Int // com.davils.kollect.core.limit/ExpositionLimitsBuilder.maximumBytes.<get-maximumBytes>|<get-maximumBytes>(){}[0]
-        final fun <set-maximumBytes>(kotlin/Int) // com.davils.kollect.core.limit/ExpositionLimitsBuilder.maximumBytes.<set-maximumBytes>|<set-maximumBytes>(kotlin.Int){}[0]
-    final var maximumSeries // com.davils.kollect.core.limit/ExpositionLimitsBuilder.maximumSeries|{}maximumSeries[0]
-        final fun <get-maximumSeries>(): kotlin/Int // com.davils.kollect.core.limit/ExpositionLimitsBuilder.maximumSeries.<get-maximumSeries>|<get-maximumSeries>(){}[0]
-        final fun <set-maximumSeries>(kotlin/Int) // com.davils.kollect.core.limit/ExpositionLimitsBuilder.maximumSeries.<set-maximumSeries>|<set-maximumSeries>(kotlin.Int){}[0]
+final class com.davils.kollect.core.internal.text/BoundedBytes { // com.davils.kollect.core.internal.text/BoundedBytes|null[0]
+    constructor <init>(kotlin/Int) // com.davils.kollect.core.internal.text/BoundedBytes.<init>|<init>(kotlin.Int){}[0]
+
+    final fun append(kotlin/String): kotlin/Boolean // com.davils.kollect.core.internal.text/BoundedBytes.append|append(kotlin.String){}[0]
+    final fun toByteArray(): kotlin/ByteArray // com.davils.kollect.core.internal.text/BoundedBytes.toByteArray|toByteArray(){}[0]
 }
 
 final class com.davils.kollect.core.limit/HealthLimits : com.davils.kore.core.validation/Validatable { // com.davils.kollect.core.limit/HealthLimits|null[0]
@@ -1065,114 +765,6 @@ final class com.davils.kollect.core.limit/HealthLimitsBuilder : com.davils.kore.
     final var maximumMembers // com.davils.kollect.core.limit/HealthLimitsBuilder.maximumMembers|{}maximumMembers[0]
         final fun <get-maximumMembers>(): kotlin/Int // com.davils.kollect.core.limit/HealthLimitsBuilder.maximumMembers.<get-maximumMembers>|<get-maximumMembers>(){}[0]
         final fun <set-maximumMembers>(kotlin/Int) // com.davils.kollect.core.limit/HealthLimitsBuilder.maximumMembers.<set-maximumMembers>|<set-maximumMembers>(kotlin.Int){}[0]
-}
-
-final class com.davils.kollect.core.limit/IngestLimits : com.davils.kore.core.validation/Validatable { // com.davils.kollect.core.limit/IngestLimits|null[0]
-    final val instanceExpiry // com.davils.kollect.core.limit/IngestLimits.instanceExpiry|{}instanceExpiry[0]
-        final fun <get-instanceExpiry>(): kotlin.time/Duration // com.davils.kollect.core.limit/IngestLimits.instanceExpiry.<get-instanceExpiry>|<get-instanceExpiry>(){}[0]
-    final val maximumAttributes // com.davils.kollect.core.limit/IngestLimits.maximumAttributes|{}maximumAttributes[0]
-        final fun <get-maximumAttributes>(): kotlin/Int // com.davils.kollect.core.limit/IngestLimits.maximumAttributes.<get-maximumAttributes>|<get-maximumAttributes>(){}[0]
-    final val maximumBuckets // com.davils.kollect.core.limit/IngestLimits.maximumBuckets|{}maximumBuckets[0]
-        final fun <get-maximumBuckets>(): kotlin/Int // com.davils.kollect.core.limit/IngestLimits.maximumBuckets.<get-maximumBuckets>|<get-maximumBuckets>(){}[0]
-    final val maximumClockSkew // com.davils.kollect.core.limit/IngestLimits.maximumClockSkew|{}maximumClockSkew[0]
-        final fun <get-maximumClockSkew>(): kotlin.time/Duration // com.davils.kollect.core.limit/IngestLimits.maximumClockSkew.<get-maximumClockSkew>|<get-maximumClockSkew>(){}[0]
-    final val maximumPayloadBytes // com.davils.kollect.core.limit/IngestLimits.maximumPayloadBytes|{}maximumPayloadBytes[0]
-        final fun <get-maximumPayloadBytes>(): kotlin/Int // com.davils.kollect.core.limit/IngestLimits.maximumPayloadBytes.<get-maximumPayloadBytes>|<get-maximumPayloadBytes>(){}[0]
-    final val maximumPointAge // com.davils.kollect.core.limit/IngestLimits.maximumPointAge|{}maximumPointAge[0]
-        final fun <get-maximumPointAge>(): kotlin.time/Duration // com.davils.kollect.core.limit/IngestLimits.maximumPointAge.<get-maximumPointAge>|<get-maximumPointAge>(){}[0]
-    final val maximumPointsPerMinute // com.davils.kollect.core.limit/IngestLimits.maximumPointsPerMinute|{}maximumPointsPerMinute[0]
-        final fun <get-maximumPointsPerMinute>(): kotlin/Int // com.davils.kollect.core.limit/IngestLimits.maximumPointsPerMinute.<get-maximumPointsPerMinute>|<get-maximumPointsPerMinute>(){}[0]
-    final val maximumPointsPerRequest // com.davils.kollect.core.limit/IngestLimits.maximumPointsPerRequest|{}maximumPointsPerRequest[0]
-        final fun <get-maximumPointsPerRequest>(): kotlin/Int // com.davils.kollect.core.limit/IngestLimits.maximumPointsPerRequest.<get-maximumPointsPerRequest>|<get-maximumPointsPerRequest>(){}[0]
-    final val maximumSeries // com.davils.kollect.core.limit/IngestLimits.maximumSeries|{}maximumSeries[0]
-        final fun <get-maximumSeries>(): kotlin/Int // com.davils.kollect.core.limit/IngestLimits.maximumSeries.<get-maximumSeries>|<get-maximumSeries>(){}[0]
-    final val maximumSeriesPerSource // com.davils.kollect.core.limit/IngestLimits.maximumSeriesPerSource|{}maximumSeriesPerSource[0]
-        final fun <get-maximumSeriesPerSource>(): kotlin/Int // com.davils.kollect.core.limit/IngestLimits.maximumSeriesPerSource.<get-maximumSeriesPerSource>|<get-maximumSeriesPerSource>(){}[0]
-    final val maximumSources // com.davils.kollect.core.limit/IngestLimits.maximumSources|{}maximumSources[0]
-        final fun <get-maximumSources>(): kotlin/Int // com.davils.kollect.core.limit/IngestLimits.maximumSources.<get-maximumSources>|<get-maximumSources>(){}[0]
-    final val maximumStringBytes // com.davils.kollect.core.limit/IngestLimits.maximumStringBytes|{}maximumStringBytes[0]
-        final fun <get-maximumStringBytes>(): kotlin/Int // com.davils.kollect.core.limit/IngestLimits.maximumStringBytes.<get-maximumStringBytes>|<get-maximumStringBytes>(){}[0]
-    final val seriesExpiry // com.davils.kollect.core.limit/IngestLimits.seriesExpiry|{}seriesExpiry[0]
-        final fun <get-seriesExpiry>(): kotlin.time/Duration // com.davils.kollect.core.limit/IngestLimits.seriesExpiry.<get-seriesExpiry>|<get-seriesExpiry>(){}[0]
-
-    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.kollect.core.limit/IngestLimits.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
-    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kollect.core.limit/IngestLimits.equals|equals(kotlin.Any?){}[0]
-    final fun hashCode(): kotlin/Int // com.davils.kollect.core.limit/IngestLimits.hashCode|hashCode(){}[0]
-    final fun toString(): kotlin/String // com.davils.kollect.core.limit/IngestLimits.toString|toString(){}[0]
-
-    final object Companion { // com.davils.kollect.core.limit/IngestLimits.Companion|null[0]
-        final const val HARD_ATTRIBUTES // com.davils.kollect.core.limit/IngestLimits.Companion.HARD_ATTRIBUTES|{}HARD_ATTRIBUTES[0]
-            final fun <get-HARD_ATTRIBUTES>(): kotlin/Int // com.davils.kollect.core.limit/IngestLimits.Companion.HARD_ATTRIBUTES.<get-HARD_ATTRIBUTES>|<get-HARD_ATTRIBUTES>(){}[0]
-        final const val HARD_BUCKETS // com.davils.kollect.core.limit/IngestLimits.Companion.HARD_BUCKETS|{}HARD_BUCKETS[0]
-            final fun <get-HARD_BUCKETS>(): kotlin/Int // com.davils.kollect.core.limit/IngestLimits.Companion.HARD_BUCKETS.<get-HARD_BUCKETS>|<get-HARD_BUCKETS>(){}[0]
-        final const val HARD_PAYLOAD_BYTES // com.davils.kollect.core.limit/IngestLimits.Companion.HARD_PAYLOAD_BYTES|{}HARD_PAYLOAD_BYTES[0]
-            final fun <get-HARD_PAYLOAD_BYTES>(): kotlin/Int // com.davils.kollect.core.limit/IngestLimits.Companion.HARD_PAYLOAD_BYTES.<get-HARD_PAYLOAD_BYTES>|<get-HARD_PAYLOAD_BYTES>(){}[0]
-        final const val HARD_POINTS_PER_MINUTE // com.davils.kollect.core.limit/IngestLimits.Companion.HARD_POINTS_PER_MINUTE|{}HARD_POINTS_PER_MINUTE[0]
-            final fun <get-HARD_POINTS_PER_MINUTE>(): kotlin/Int // com.davils.kollect.core.limit/IngestLimits.Companion.HARD_POINTS_PER_MINUTE.<get-HARD_POINTS_PER_MINUTE>|<get-HARD_POINTS_PER_MINUTE>(){}[0]
-        final const val HARD_POINTS_PER_REQUEST // com.davils.kollect.core.limit/IngestLimits.Companion.HARD_POINTS_PER_REQUEST|{}HARD_POINTS_PER_REQUEST[0]
-            final fun <get-HARD_POINTS_PER_REQUEST>(): kotlin/Int // com.davils.kollect.core.limit/IngestLimits.Companion.HARD_POINTS_PER_REQUEST.<get-HARD_POINTS_PER_REQUEST>|<get-HARD_POINTS_PER_REQUEST>(){}[0]
-        final const val HARD_SERIES // com.davils.kollect.core.limit/IngestLimits.Companion.HARD_SERIES|{}HARD_SERIES[0]
-            final fun <get-HARD_SERIES>(): kotlin/Int // com.davils.kollect.core.limit/IngestLimits.Companion.HARD_SERIES.<get-HARD_SERIES>|<get-HARD_SERIES>(){}[0]
-        final const val HARD_SERIES_PER_SOURCE // com.davils.kollect.core.limit/IngestLimits.Companion.HARD_SERIES_PER_SOURCE|{}HARD_SERIES_PER_SOURCE[0]
-            final fun <get-HARD_SERIES_PER_SOURCE>(): kotlin/Int // com.davils.kollect.core.limit/IngestLimits.Companion.HARD_SERIES_PER_SOURCE.<get-HARD_SERIES_PER_SOURCE>|<get-HARD_SERIES_PER_SOURCE>(){}[0]
-        final const val HARD_SOURCES // com.davils.kollect.core.limit/IngestLimits.Companion.HARD_SOURCES|{}HARD_SOURCES[0]
-            final fun <get-HARD_SOURCES>(): kotlin/Int // com.davils.kollect.core.limit/IngestLimits.Companion.HARD_SOURCES.<get-HARD_SOURCES>|<get-HARD_SOURCES>(){}[0]
-        final const val HARD_STRING_BYTES // com.davils.kollect.core.limit/IngestLimits.Companion.HARD_STRING_BYTES|{}HARD_STRING_BYTES[0]
-            final fun <get-HARD_STRING_BYTES>(): kotlin/Int // com.davils.kollect.core.limit/IngestLimits.Companion.HARD_STRING_BYTES.<get-HARD_STRING_BYTES>|<get-HARD_STRING_BYTES>(){}[0]
-
-        final val Default // com.davils.kollect.core.limit/IngestLimits.Companion.Default|{}Default[0]
-            final fun <get-Default>(): com.davils.kollect.core.limit/IngestLimits // com.davils.kollect.core.limit/IngestLimits.Companion.Default.<get-Default>|<get-Default>(){}[0]
-        final val HARD_CLOCK_SKEW // com.davils.kollect.core.limit/IngestLimits.Companion.HARD_CLOCK_SKEW|{}HARD_CLOCK_SKEW[0]
-            final fun <get-HARD_CLOCK_SKEW>(): kotlin.time/Duration // com.davils.kollect.core.limit/IngestLimits.Companion.HARD_CLOCK_SKEW.<get-HARD_CLOCK_SKEW>|<get-HARD_CLOCK_SKEW>(){}[0]
-        final val HARD_INSTANCE_EXPIRY // com.davils.kollect.core.limit/IngestLimits.Companion.HARD_INSTANCE_EXPIRY|{}HARD_INSTANCE_EXPIRY[0]
-            final fun <get-HARD_INSTANCE_EXPIRY>(): kotlin.time/Duration // com.davils.kollect.core.limit/IngestLimits.Companion.HARD_INSTANCE_EXPIRY.<get-HARD_INSTANCE_EXPIRY>|<get-HARD_INSTANCE_EXPIRY>(){}[0]
-        final val HARD_POINT_AGE // com.davils.kollect.core.limit/IngestLimits.Companion.HARD_POINT_AGE|{}HARD_POINT_AGE[0]
-            final fun <get-HARD_POINT_AGE>(): kotlin.time/Duration // com.davils.kollect.core.limit/IngestLimits.Companion.HARD_POINT_AGE.<get-HARD_POINT_AGE>|<get-HARD_POINT_AGE>(){}[0]
-        final val HARD_SERIES_EXPIRY // com.davils.kollect.core.limit/IngestLimits.Companion.HARD_SERIES_EXPIRY|{}HARD_SERIES_EXPIRY[0]
-            final fun <get-HARD_SERIES_EXPIRY>(): kotlin.time/Duration // com.davils.kollect.core.limit/IngestLimits.Companion.HARD_SERIES_EXPIRY.<get-HARD_SERIES_EXPIRY>|<get-HARD_SERIES_EXPIRY>(){}[0]
-    }
-}
-
-final class com.davils.kollect.core.limit/IngestLimitsBuilder : com.davils.kore.core.dsl/ValidatingBuilder<com.davils.kollect.core.limit/IngestLimits> { // com.davils.kollect.core.limit/IngestLimitsBuilder|null[0]
-    final var instanceExpiry // com.davils.kollect.core.limit/IngestLimitsBuilder.instanceExpiry|{}instanceExpiry[0]
-        final fun <get-instanceExpiry>(): kotlin.time/Duration // com.davils.kollect.core.limit/IngestLimitsBuilder.instanceExpiry.<get-instanceExpiry>|<get-instanceExpiry>(){}[0]
-        final fun <set-instanceExpiry>(kotlin.time/Duration) // com.davils.kollect.core.limit/IngestLimitsBuilder.instanceExpiry.<set-instanceExpiry>|<set-instanceExpiry>(kotlin.time.Duration){}[0]
-    final var maximumAttributes // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumAttributes|{}maximumAttributes[0]
-        final fun <get-maximumAttributes>(): kotlin/Int // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumAttributes.<get-maximumAttributes>|<get-maximumAttributes>(){}[0]
-        final fun <set-maximumAttributes>(kotlin/Int) // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumAttributes.<set-maximumAttributes>|<set-maximumAttributes>(kotlin.Int){}[0]
-    final var maximumBuckets // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumBuckets|{}maximumBuckets[0]
-        final fun <get-maximumBuckets>(): kotlin/Int // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumBuckets.<get-maximumBuckets>|<get-maximumBuckets>(){}[0]
-        final fun <set-maximumBuckets>(kotlin/Int) // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumBuckets.<set-maximumBuckets>|<set-maximumBuckets>(kotlin.Int){}[0]
-    final var maximumClockSkew // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumClockSkew|{}maximumClockSkew[0]
-        final fun <get-maximumClockSkew>(): kotlin.time/Duration // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumClockSkew.<get-maximumClockSkew>|<get-maximumClockSkew>(){}[0]
-        final fun <set-maximumClockSkew>(kotlin.time/Duration) // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumClockSkew.<set-maximumClockSkew>|<set-maximumClockSkew>(kotlin.time.Duration){}[0]
-    final var maximumPayloadBytes // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumPayloadBytes|{}maximumPayloadBytes[0]
-        final fun <get-maximumPayloadBytes>(): kotlin/Int // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumPayloadBytes.<get-maximumPayloadBytes>|<get-maximumPayloadBytes>(){}[0]
-        final fun <set-maximumPayloadBytes>(kotlin/Int) // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumPayloadBytes.<set-maximumPayloadBytes>|<set-maximumPayloadBytes>(kotlin.Int){}[0]
-    final var maximumPointAge // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumPointAge|{}maximumPointAge[0]
-        final fun <get-maximumPointAge>(): kotlin.time/Duration // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumPointAge.<get-maximumPointAge>|<get-maximumPointAge>(){}[0]
-        final fun <set-maximumPointAge>(kotlin.time/Duration) // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumPointAge.<set-maximumPointAge>|<set-maximumPointAge>(kotlin.time.Duration){}[0]
-    final var maximumPointsPerMinute // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumPointsPerMinute|{}maximumPointsPerMinute[0]
-        final fun <get-maximumPointsPerMinute>(): kotlin/Int // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumPointsPerMinute.<get-maximumPointsPerMinute>|<get-maximumPointsPerMinute>(){}[0]
-        final fun <set-maximumPointsPerMinute>(kotlin/Int) // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumPointsPerMinute.<set-maximumPointsPerMinute>|<set-maximumPointsPerMinute>(kotlin.Int){}[0]
-    final var maximumPointsPerRequest // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumPointsPerRequest|{}maximumPointsPerRequest[0]
-        final fun <get-maximumPointsPerRequest>(): kotlin/Int // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumPointsPerRequest.<get-maximumPointsPerRequest>|<get-maximumPointsPerRequest>(){}[0]
-        final fun <set-maximumPointsPerRequest>(kotlin/Int) // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumPointsPerRequest.<set-maximumPointsPerRequest>|<set-maximumPointsPerRequest>(kotlin.Int){}[0]
-    final var maximumSeries // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumSeries|{}maximumSeries[0]
-        final fun <get-maximumSeries>(): kotlin/Int // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumSeries.<get-maximumSeries>|<get-maximumSeries>(){}[0]
-        final fun <set-maximumSeries>(kotlin/Int) // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumSeries.<set-maximumSeries>|<set-maximumSeries>(kotlin.Int){}[0]
-    final var maximumSeriesPerSource // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumSeriesPerSource|{}maximumSeriesPerSource[0]
-        final fun <get-maximumSeriesPerSource>(): kotlin/Int // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumSeriesPerSource.<get-maximumSeriesPerSource>|<get-maximumSeriesPerSource>(){}[0]
-        final fun <set-maximumSeriesPerSource>(kotlin/Int) // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumSeriesPerSource.<set-maximumSeriesPerSource>|<set-maximumSeriesPerSource>(kotlin.Int){}[0]
-    final var maximumSources // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumSources|{}maximumSources[0]
-        final fun <get-maximumSources>(): kotlin/Int // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumSources.<get-maximumSources>|<get-maximumSources>(){}[0]
-        final fun <set-maximumSources>(kotlin/Int) // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumSources.<set-maximumSources>|<set-maximumSources>(kotlin.Int){}[0]
-    final var maximumStringBytes // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumStringBytes|{}maximumStringBytes[0]
-        final fun <get-maximumStringBytes>(): kotlin/Int // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumStringBytes.<get-maximumStringBytes>|<get-maximumStringBytes>(){}[0]
-        final fun <set-maximumStringBytes>(kotlin/Int) // com.davils.kollect.core.limit/IngestLimitsBuilder.maximumStringBytes.<set-maximumStringBytes>|<set-maximumStringBytes>(kotlin.Int){}[0]
-    final var seriesExpiry // com.davils.kollect.core.limit/IngestLimitsBuilder.seriesExpiry|{}seriesExpiry[0]
-        final fun <get-seriesExpiry>(): kotlin.time/Duration // com.davils.kollect.core.limit/IngestLimitsBuilder.seriesExpiry.<get-seriesExpiry>|<get-seriesExpiry>(){}[0]
-        final fun <set-seriesExpiry>(kotlin.time/Duration) // com.davils.kollect.core.limit/IngestLimitsBuilder.seriesExpiry.<set-seriesExpiry>|<set-seriesExpiry>(kotlin.time.Duration){}[0]
 }
 
 final class com.davils.kollect.core.limit/RegistryLimits : com.davils.kore.core.validation/Validatable { // com.davils.kollect.core.limit/RegistryLimits|null[0]
@@ -1316,6 +908,10 @@ final class com.davils.kollect.core.log/MetricLoggingBuilder : com.davils.kore.c
 }
 
 final class com.davils.kollect.core.meter/Descriptor { // com.davils.kollect.core.meter/Descriptor|null[0]
+    constructor <init>(com.davils.kollect.core.name/MetricName, com.davils.kollect.core.meter/MeterKind, com.davils.kollect.core.meter/MeasureUnit, kotlin/String, kotlin.collections/List<com.davils.kollect.core.name/LabelKey>, com.davils.kollect.core.meter/ExplicitBounds? = ..., kotlin.collections/List<kotlin/String> = ...) // com.davils.kollect.core.meter/Descriptor.<init>|<init>(com.davils.kollect.core.name.MetricName;com.davils.kollect.core.meter.MeterKind;com.davils.kollect.core.meter.MeasureUnit;kotlin.String;kotlin.collections.List<com.davils.kollect.core.name.LabelKey>;com.davils.kollect.core.meter.ExplicitBounds?;kotlin.collections.List<kotlin.String>){}[0]
+
+    final val boundValues // com.davils.kollect.core.meter/Descriptor.boundValues|{}boundValues[0]
+        final fun <get-boundValues>(): kotlin.collections/List<kotlin/Double> // com.davils.kollect.core.meter/Descriptor.boundValues.<get-boundValues>|<get-boundValues>(){}[0]
     final val bounds // com.davils.kollect.core.meter/Descriptor.bounds|{}bounds[0]
         final fun <get-bounds>(): com.davils.kollect.core.meter/ExplicitBounds? // com.davils.kollect.core.meter/Descriptor.bounds.<get-bounds>|<get-bounds>(){}[0]
     final val description // com.davils.kollect.core.meter/Descriptor.description|{}description[0]
@@ -1400,6 +996,8 @@ final class com.davils.kollect.core.meter/MeasureUnit { // com.davils.kollect.co
 }
 
 final class com.davils.kollect.core.name/Labels : kotlin/Comparable<com.davils.kollect.core.name/Labels> { // com.davils.kollect.core.name/Labels|null[0]
+    constructor <init>(kotlin.collections/List<com.davils.kollect.core.name/LabelKey>, kotlin.collections/List<kotlin/String>) // com.davils.kollect.core.name/Labels.<init>|<init>(kotlin.collections.List<com.davils.kollect.core.name.LabelKey>;kotlin.collections.List<kotlin.String>){}[0]
+
     final val keys // com.davils.kollect.core.name/Labels.keys|{}keys[0]
         final fun <get-keys>(): kotlin.collections/List<com.davils.kollect.core.name/LabelKey> // com.davils.kollect.core.name/Labels.keys.<get-keys>|<get-keys>(){}[0]
     final val size // com.davils.kollect.core.name/Labels.size|{}size[0]
@@ -1417,118 +1015,6 @@ final class com.davils.kollect.core.name/Labels : kotlin/Comparable<com.davils.k
         final val EMPTY // com.davils.kollect.core.name/Labels.Companion.EMPTY|{}EMPTY[0]
             final fun <get-EMPTY>(): com.davils.kollect.core.name/Labels // com.davils.kollect.core.name/Labels.Companion.EMPTY.<get-EMPTY>|<get-EMPTY>(){}[0]
     }
-}
-
-final class com.davils.kollect.core.otlp/Ingestion { // com.davils.kollect.core.otlp/Ingestion|null[0]
-    final val accepted // com.davils.kollect.core.otlp/Ingestion.accepted|{}accepted[0]
-        final fun <get-accepted>(): kotlin/Long // com.davils.kollect.core.otlp/Ingestion.accepted.<get-accepted>|<get-accepted>(){}[0]
-    final val rejected // com.davils.kollect.core.otlp/Ingestion.rejected|{}rejected[0]
-        final fun <get-rejected>(): kotlin.collections/Map<com.davils.kollect.core.otlp/IngestRejection, kotlin/Long> // com.davils.kollect.core.otlp/Ingestion.rejected.<get-rejected>|<get-rejected>(){}[0]
-    final val response // com.davils.kollect.core.otlp/Ingestion.response|{}response[0]
-        final fun <get-response>(): com.davils.kollect.core/Payload // com.davils.kollect.core.otlp/Ingestion.response.<get-response>|<get-response>(){}[0]
-    final val verdict // com.davils.kollect.core.otlp/Ingestion.verdict|{}verdict[0]
-        final fun <get-verdict>(): com.davils.kollect.core.otlp/IngestVerdict // com.davils.kollect.core.otlp/Ingestion.verdict.<get-verdict>|<get-verdict>(){}[0]
-
-    final fun toString(): kotlin/String // com.davils.kollect.core.otlp/Ingestion.toString|toString(){}[0]
-}
-
-final class com.davils.kollect.core.otlp/OtlpBatch { // com.davils.kollect.core.otlp/OtlpBatch|null[0]
-    final val droppedPoints // com.davils.kollect.core.otlp/OtlpBatch.droppedPoints|{}droppedPoints[0]
-        final fun <get-droppedPoints>(): kotlin/Int // com.davils.kollect.core.otlp/OtlpBatch.droppedPoints.<get-droppedPoints>|<get-droppedPoints>(){}[0]
-    final val payloads // com.davils.kollect.core.otlp/OtlpBatch.payloads|{}payloads[0]
-        final fun <get-payloads>(): kotlin.collections/List<com.davils.kollect.core/Payload> // com.davils.kollect.core.otlp/OtlpBatch.payloads.<get-payloads>|<get-payloads>(){}[0]
-    final val points // com.davils.kollect.core.otlp/OtlpBatch.points|{}points[0]
-        final fun <get-points>(): kotlin/Int // com.davils.kollect.core.otlp/OtlpBatch.points.<get-points>|<get-points>(){}[0]
-
-    final fun toString(): kotlin/String // com.davils.kollect.core.otlp/OtlpBatch.toString|toString(){}[0]
-}
-
-final class com.davils.kollect.core.otlp/OtlpIngestion { // com.davils.kollect.core.otlp/OtlpIngestion|null[0]
-    final val limits // com.davils.kollect.core.otlp/OtlpIngestion.limits|{}limits[0]
-        final fun <get-limits>(): com.davils.kollect.core.limit/IngestLimits // com.davils.kollect.core.otlp/OtlpIngestion.limits.<get-limits>|<get-limits>(){}[0]
-    final val loggingFailures // com.davils.kollect.core.otlp/OtlpIngestion.loggingFailures|{}loggingFailures[0]
-        final fun <get-loggingFailures>(): kotlin/Long // com.davils.kollect.core.otlp/OtlpIngestion.loggingFailures.<get-loggingFailures>|<get-loggingFailures>(){}[0]
-    final val sourceCount // com.davils.kollect.core.otlp/OtlpIngestion.sourceCount|{}sourceCount[0]
-        final fun <get-sourceCount>(): kotlin/Int // com.davils.kollect.core.otlp/OtlpIngestion.sourceCount.<get-sourceCount>|<get-sourceCount>(){}[0]
-
-    final fun forget(com.davils.kollect.core.otlp/Source): kotlin/Boolean // com.davils.kollect.core.otlp/OtlpIngestion.forget|forget(com.davils.kollect.core.otlp.Source){}[0]
-    final fun ingest(com.davils.kollect.core.otlp/Source, kotlin/String, kotlin/ByteArray): com.davils.kollect.core.otlp/Ingestion // com.davils.kollect.core.otlp/OtlpIngestion.ingest|ingest(com.davils.kollect.core.otlp.Source;kotlin.String;kotlin.ByteArray){}[0]
-    final fun snapshot(): com.davils.kollect.core.snapshot/MetricsSnapshot // com.davils.kollect.core.otlp/OtlpIngestion.snapshot|snapshot(){}[0]
-    final fun toString(): kotlin/String // com.davils.kollect.core.otlp/OtlpIngestion.toString|toString(){}[0]
-}
-
-final class com.davils.kollect.core.otlp/OtlpIngestionBuilder { // com.davils.kollect.core.otlp/OtlpIngestionBuilder|null[0]
-    final var limits // com.davils.kollect.core.otlp/OtlpIngestionBuilder.limits|{}limits[0]
-        final fun <get-limits>(): com.davils.kollect.core.limit/IngestLimits // com.davils.kollect.core.otlp/OtlpIngestionBuilder.limits.<get-limits>|<get-limits>(){}[0]
-        final fun <set-limits>(com.davils.kollect.core.limit/IngestLimits) // com.davils.kollect.core.otlp/OtlpIngestionBuilder.limits.<set-limits>|<set-limits>(com.davils.kollect.core.limit.IngestLimits){}[0]
-    final var logging // com.davils.kollect.core.otlp/OtlpIngestionBuilder.logging|{}logging[0]
-        final fun <get-logging>(): com.davils.kollect.core.log/MetricLogging // com.davils.kollect.core.otlp/OtlpIngestionBuilder.logging.<get-logging>|<get-logging>(){}[0]
-        final fun <set-logging>(com.davils.kollect.core.log/MetricLogging) // com.davils.kollect.core.otlp/OtlpIngestionBuilder.logging.<set-logging>|<set-logging>(com.davils.kollect.core.log.MetricLogging){}[0]
-
-    final fun acceptAnyFamily(kotlin/String) // com.davils.kollect.core.otlp/OtlpIngestionBuilder.acceptAnyFamily|acceptAnyFamily(kotlin.String){}[0]
-    final fun acceptFamily(kotlin/String, com.davils.kollect.core.meter/MeterKind, com.davils.kollect.core.meter/MeasureUnit = ..., kotlin/Array<out kotlin/String>...) // com.davils.kollect.core.otlp/OtlpIngestionBuilder.acceptFamily|acceptFamily(kotlin.String;com.davils.kollect.core.meter.MeterKind;com.davils.kollect.core.meter.MeasureUnit;kotlin.Array<out|kotlin.String>...){}[0]
-}
-
-final class com.davils.kollect.core.otlp/Resource { // com.davils.kollect.core.otlp/Resource|null[0]
-    final val attributes // com.davils.kollect.core.otlp/Resource.attributes|{}attributes[0]
-        final fun <get-attributes>(): kotlin.collections/List<kotlin/Pair<kotlin/String, kotlin/String>> // com.davils.kollect.core.otlp/Resource.attributes.<get-attributes>|<get-attributes>(){}[0]
-
-    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kollect.core.otlp/Resource.equals|equals(kotlin.Any?){}[0]
-    final fun get(kotlin/String): kotlin/String? // com.davils.kollect.core.otlp/Resource.get|get(kotlin.String){}[0]
-    final fun hashCode(): kotlin/Int // com.davils.kollect.core.otlp/Resource.hashCode|hashCode(){}[0]
-    final fun toString(): kotlin/String // com.davils.kollect.core.otlp/Resource.toString|toString(){}[0]
-}
-
-final class com.davils.kollect.core.otlp/ResourceBuilder { // com.davils.kollect.core.otlp/ResourceBuilder|null[0]
-    final fun allow(kotlin/String) // com.davils.kollect.core.otlp/ResourceBuilder.allow|allow(kotlin.String){}[0]
-    final fun attribute(kotlin/String, kotlin/String) // com.davils.kollect.core.otlp/ResourceBuilder.attribute|attribute(kotlin.String;kotlin.String){}[0]
-}
-
-final class com.davils.kollect.core.siem/Device { // com.davils.kollect.core.siem/Device|null[0]
-    constructor <init>(kotlin/String, kotlin/String, kotlin/String) // com.davils.kollect.core.siem/Device.<init>|<init>(kotlin.String;kotlin.String;kotlin.String){}[0]
-
-    final val product // com.davils.kollect.core.siem/Device.product|{}product[0]
-        final fun <get-product>(): kotlin/String // com.davils.kollect.core.siem/Device.product.<get-product>|<get-product>(){}[0]
-    final val vendor // com.davils.kollect.core.siem/Device.vendor|{}vendor[0]
-        final fun <get-vendor>(): kotlin/String // com.davils.kollect.core.siem/Device.vendor.<get-vendor>|<get-vendor>(){}[0]
-    final val version // com.davils.kollect.core.siem/Device.version|{}version[0]
-        final fun <get-version>(): kotlin/String // com.davils.kollect.core.siem/Device.version.<get-version>|<get-version>(){}[0]
-
-    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kollect.core.siem/Device.equals|equals(kotlin.Any?){}[0]
-    final fun hashCode(): kotlin/Int // com.davils.kollect.core.siem/Device.hashCode|hashCode(){}[0]
-    final fun toString(): kotlin/String // com.davils.kollect.core.siem/Device.toString|toString(){}[0]
-}
-
-final class com.davils.kollect.core.siem/SiemEncoder { // com.davils.kollect.core.siem/SiemEncoder|null[0]
-    final val device // com.davils.kollect.core.siem/SiemEncoder.device|{}device[0]
-        final fun <get-device>(): com.davils.kollect.core.siem/Device // com.davils.kollect.core.siem/SiemEncoder.device.<get-device>|<get-device>(){}[0]
-    final val limits // com.davils.kollect.core.siem/SiemEncoder.limits|{}limits[0]
-        final fun <get-limits>(): com.davils.kollect.core.limit/ExpositionLimits // com.davils.kollect.core.siem/SiemEncoder.limits.<get-limits>|<get-limits>(){}[0]
-    final val loggingFailures // com.davils.kollect.core.siem/SiemEncoder.loggingFailures|{}loggingFailures[0]
-        final fun <get-loggingFailures>(): kotlin/Long // com.davils.kollect.core.siem/SiemEncoder.loggingFailures.<get-loggingFailures>|<get-loggingFailures>(){}[0]
-    final val redaction // com.davils.kollect.core.siem/SiemEncoder.redaction|{}redaction[0]
-        final fun <get-redaction>(): com.davils.kollect.core.exposition/LabelRedaction // com.davils.kollect.core.siem/SiemEncoder.redaction.<get-redaction>|<get-redaction>(){}[0]
-
-    final fun encode(com.davils.kollect.core.siem/SiemFormat, com.davils.kollect.core.event/HealthEvent, kotlin.time/Instant): com.davils.kollect.core/Payload // com.davils.kollect.core.siem/SiemEncoder.encode|encode(com.davils.kollect.core.siem.SiemFormat;com.davils.kollect.core.event.HealthEvent;kotlin.time.Instant){}[0]
-    final fun encode(com.davils.kollect.core.siem/SiemFormat, com.davils.kollect.core.event/RegistryEvent, kotlin.time/Instant): com.davils.kollect.core/Payload // com.davils.kollect.core.siem/SiemEncoder.encode|encode(com.davils.kollect.core.siem.SiemFormat;com.davils.kollect.core.event.RegistryEvent;kotlin.time.Instant){}[0]
-    final fun encode(com.davils.kollect.core.siem/SiemFormat, com.davils.kollect.core.otlp/Ingestion, com.davils.kollect.core.otlp/Source, kotlin.time/Instant): com.davils.kollect.core/Payload // com.davils.kollect.core.siem/SiemEncoder.encode|encode(com.davils.kollect.core.siem.SiemFormat;com.davils.kollect.core.otlp.Ingestion;com.davils.kollect.core.otlp.Source;kotlin.time.Instant){}[0]
-    final fun encode(com.davils.kollect.core.siem/SiemFormat, com.davils.kollect.core.snapshot/MetricsSnapshot): com.davils.kollect.core.exposition/ExpositionResult // com.davils.kollect.core.siem/SiemEncoder.encode|encode(com.davils.kollect.core.siem.SiemFormat;com.davils.kollect.core.snapshot.MetricsSnapshot){}[0]
-    final fun toString(): kotlin/String // com.davils.kollect.core.siem/SiemEncoder.toString|toString(){}[0]
-}
-
-final class com.davils.kollect.core.siem/SiemEncoderBuilder { // com.davils.kollect.core.siem/SiemEncoderBuilder|null[0]
-    final var device // com.davils.kollect.core.siem/SiemEncoderBuilder.device|{}device[0]
-        final fun <get-device>(): com.davils.kollect.core.siem/Device? // com.davils.kollect.core.siem/SiemEncoderBuilder.device.<get-device>|<get-device>(){}[0]
-        final fun <set-device>(com.davils.kollect.core.siem/Device?) // com.davils.kollect.core.siem/SiemEncoderBuilder.device.<set-device>|<set-device>(com.davils.kollect.core.siem.Device?){}[0]
-    final var limits // com.davils.kollect.core.siem/SiemEncoderBuilder.limits|{}limits[0]
-        final fun <get-limits>(): com.davils.kollect.core.limit/ExpositionLimits // com.davils.kollect.core.siem/SiemEncoderBuilder.limits.<get-limits>|<get-limits>(){}[0]
-        final fun <set-limits>(com.davils.kollect.core.limit/ExpositionLimits) // com.davils.kollect.core.siem/SiemEncoderBuilder.limits.<set-limits>|<set-limits>(com.davils.kollect.core.limit.ExpositionLimits){}[0]
-    final var logging // com.davils.kollect.core.siem/SiemEncoderBuilder.logging|{}logging[0]
-        final fun <get-logging>(): com.davils.kollect.core.log/MetricLogging // com.davils.kollect.core.siem/SiemEncoderBuilder.logging.<get-logging>|<get-logging>(){}[0]
-        final fun <set-logging>(com.davils.kollect.core.log/MetricLogging) // com.davils.kollect.core.siem/SiemEncoderBuilder.logging.<set-logging>|<set-logging>(com.davils.kollect.core.log.MetricLogging){}[0]
-    final var redaction // com.davils.kollect.core.siem/SiemEncoderBuilder.redaction|{}redaction[0]
-        final fun <get-redaction>(): com.davils.kollect.core.exposition/LabelRedaction // com.davils.kollect.core.siem/SiemEncoderBuilder.redaction.<get-redaction>|<get-redaction>(){}[0]
-        final fun <set-redaction>(com.davils.kollect.core.exposition/LabelRedaction) // com.davils.kollect.core.siem/SiemEncoderBuilder.redaction.<set-redaction>|<set-redaction>(com.davils.kollect.core.exposition.LabelRedaction){}[0]
 }
 
 final class com.davils.kollect.core.slo/BurnCheck { // com.davils.kollect.core.slo/BurnCheck|null[0]
@@ -1638,6 +1124,8 @@ final class com.davils.kollect.core.slo/RatioSample { // com.davils.kollect.core
 }
 
 final class com.davils.kollect.core.snapshot/FamilySnapshot { // com.davils.kollect.core.snapshot/FamilySnapshot|null[0]
+    constructor <init>(com.davils.kollect.core.meter/Descriptor, com.davils.kollect.core.snapshot/Temporality, kotlin.collections/List<com.davils.kollect.core.snapshot/Point>) // com.davils.kollect.core.snapshot/FamilySnapshot.<init>|<init>(com.davils.kollect.core.meter.Descriptor;com.davils.kollect.core.snapshot.Temporality;kotlin.collections.List<com.davils.kollect.core.snapshot.Point>){}[0]
+
     final val descriptor // com.davils.kollect.core.snapshot/FamilySnapshot.descriptor|{}descriptor[0]
         final fun <get-descriptor>(): com.davils.kollect.core.meter/Descriptor // com.davils.kollect.core.snapshot/FamilySnapshot.descriptor.<get-descriptor>|<get-descriptor>(){}[0]
     final val points // com.davils.kollect.core.snapshot/FamilySnapshot.points|{}points[0]
@@ -1651,6 +1139,8 @@ final class com.davils.kollect.core.snapshot/FamilySnapshot { // com.davils.koll
 }
 
 final class com.davils.kollect.core.snapshot/GaugePoint : com.davils.kollect.core.snapshot/Point { // com.davils.kollect.core.snapshot/GaugePoint|null[0]
+    constructor <init>(com.davils.kollect.core.name/Labels, kotlin.time/Instant, kotlin/Double, kotlin.time/Instant) // com.davils.kollect.core.snapshot/GaugePoint.<init>|<init>(com.davils.kollect.core.name.Labels;kotlin.time.Instant;kotlin.Double;kotlin.time.Instant){}[0]
+
     final val labels // com.davils.kollect.core.snapshot/GaugePoint.labels|{}labels[0]
         final fun <get-labels>(): com.davils.kollect.core.name/Labels // com.davils.kollect.core.snapshot/GaugePoint.labels.<get-labels>|<get-labels>(){}[0]
     final val observedAt // com.davils.kollect.core.snapshot/GaugePoint.observedAt|{}observedAt[0]
@@ -1666,6 +1156,8 @@ final class com.davils.kollect.core.snapshot/GaugePoint : com.davils.kollect.cor
 }
 
 final class com.davils.kollect.core.snapshot/HistogramPoint : com.davils.kollect.core.snapshot/Point { // com.davils.kollect.core.snapshot/HistogramPoint|null[0]
+    constructor <init>(com.davils.kollect.core.name/Labels, kotlin.time/Instant, kotlin/Long, kotlin/Double, kotlin/Double?, kotlin/Double?, kotlin.collections/List<kotlin/Long>) // com.davils.kollect.core.snapshot/HistogramPoint.<init>|<init>(com.davils.kollect.core.name.Labels;kotlin.time.Instant;kotlin.Long;kotlin.Double;kotlin.Double?;kotlin.Double?;kotlin.collections.List<kotlin.Long>){}[0]
+
     final val bucketCounts // com.davils.kollect.core.snapshot/HistogramPoint.bucketCounts|{}bucketCounts[0]
         final fun <get-bucketCounts>(): kotlin.collections/List<kotlin/Long> // com.davils.kollect.core.snapshot/HistogramPoint.bucketCounts.<get-bucketCounts>|<get-bucketCounts>(){}[0]
     final val count // com.davils.kollect.core.snapshot/HistogramPoint.count|{}count[0]
@@ -1687,6 +1179,8 @@ final class com.davils.kollect.core.snapshot/HistogramPoint : com.davils.kollect
 }
 
 final class com.davils.kollect.core.snapshot/InfoPoint : com.davils.kollect.core.snapshot/Point { // com.davils.kollect.core.snapshot/InfoPoint|null[0]
+    constructor <init>(com.davils.kollect.core.name/Labels, kotlin.time/Instant) // com.davils.kollect.core.snapshot/InfoPoint.<init>|<init>(com.davils.kollect.core.name.Labels;kotlin.time.Instant){}[0]
+
     final val labels // com.davils.kollect.core.snapshot/InfoPoint.labels|{}labels[0]
         final fun <get-labels>(): com.davils.kollect.core.name/Labels // com.davils.kollect.core.snapshot/InfoPoint.labels.<get-labels>|<get-labels>(){}[0]
     final val start // com.davils.kollect.core.snapshot/InfoPoint.start|{}start[0]
@@ -1698,6 +1192,8 @@ final class com.davils.kollect.core.snapshot/InfoPoint : com.davils.kollect.core
 }
 
 final class com.davils.kollect.core.snapshot/MetricsSnapshot { // com.davils.kollect.core.snapshot/MetricsSnapshot|null[0]
+    constructor <init>(kotlin.time/Instant, kotlin.collections/List<com.davils.kollect.core.snapshot/FamilySnapshot>, kotlin.collections/List<com.davils.kollect.core.snapshot/Unreadable> = ...) // com.davils.kollect.core.snapshot/MetricsSnapshot.<init>|<init>(kotlin.time.Instant;kotlin.collections.List<com.davils.kollect.core.snapshot.FamilySnapshot>;kotlin.collections.List<com.davils.kollect.core.snapshot.Unreadable>){}[0]
+
     final val families // com.davils.kollect.core.snapshot/MetricsSnapshot.families|{}families[0]
         final fun <get-families>(): kotlin.collections/List<com.davils.kollect.core.snapshot/FamilySnapshot> // com.davils.kollect.core.snapshot/MetricsSnapshot.families.<get-families>|<get-families>(){}[0]
     final val timestamp // com.davils.kollect.core.snapshot/MetricsSnapshot.timestamp|{}timestamp[0]
@@ -1712,6 +1208,8 @@ final class com.davils.kollect.core.snapshot/MetricsSnapshot { // com.davils.kol
 }
 
 final class com.davils.kollect.core.snapshot/StateSetPoint : com.davils.kollect.core.snapshot/Point { // com.davils.kollect.core.snapshot/StateSetPoint|null[0]
+    constructor <init>(com.davils.kollect.core.name/Labels, kotlin.time/Instant, kotlin/Int) // com.davils.kollect.core.snapshot/StateSetPoint.<init>|<init>(com.davils.kollect.core.name.Labels;kotlin.time.Instant;kotlin.Int){}[0]
+
     final val active // com.davils.kollect.core.snapshot/StateSetPoint.active|{}active[0]
         final fun <get-active>(): kotlin/Int // com.davils.kollect.core.snapshot/StateSetPoint.active.<get-active>|<get-active>(){}[0]
     final val labels // com.davils.kollect.core.snapshot/StateSetPoint.labels|{}labels[0]
@@ -1725,6 +1223,8 @@ final class com.davils.kollect.core.snapshot/StateSetPoint : com.davils.kollect.
 }
 
 final class com.davils.kollect.core.snapshot/SumPoint : com.davils.kollect.core.snapshot/Point { // com.davils.kollect.core.snapshot/SumPoint|null[0]
+    constructor <init>(com.davils.kollect.core.name/Labels, kotlin.time/Instant, kotlin/Double) // com.davils.kollect.core.snapshot/SumPoint.<init>|<init>(com.davils.kollect.core.name.Labels;kotlin.time.Instant;kotlin.Double){}[0]
+
     final val labels // com.davils.kollect.core.snapshot/SumPoint.labels|{}labels[0]
         final fun <get-labels>(): com.davils.kollect.core.name/Labels // com.davils.kollect.core.snapshot/SumPoint.labels.<get-labels>|<get-labels>(){}[0]
     final val start // com.davils.kollect.core.snapshot/SumPoint.start|{}start[0]
@@ -1738,6 +1238,8 @@ final class com.davils.kollect.core.snapshot/SumPoint : com.davils.kollect.core.
 }
 
 final class com.davils.kollect.core.snapshot/Unreadable { // com.davils.kollect.core.snapshot/Unreadable|null[0]
+    constructor <init>(com.davils.kollect.core.name/MetricName, com.davils.kollect.core.snapshot/Unreadability) // com.davils.kollect.core.snapshot/Unreadable.<init>|<init>(com.davils.kollect.core.name.MetricName;com.davils.kollect.core.snapshot.Unreadability){}[0]
+
     final val name // com.davils.kollect.core.snapshot/Unreadable.name|{}name[0]
         final fun <get-name>(): com.davils.kollect.core.name/MetricName // com.davils.kollect.core.snapshot/Unreadable.name.<get-name>|<get-name>(){}[0]
     final val reason // com.davils.kollect.core.snapshot/Unreadable.reason|{}reason[0]
@@ -1793,6 +1295,8 @@ final class com.davils.kollect.core/ObservedFamily : kotlin/AutoCloseable { // c
 }
 
 final class com.davils.kollect.core/Payload { // com.davils.kollect.core/Payload|null[0]
+    constructor <init>(kotlin/ByteArray, kotlin/String) // com.davils.kollect.core/Payload.<init>|<init>(kotlin.ByteArray;kotlin.String){}[0]
+
     final val contentType // com.davils.kollect.core/Payload.contentType|{}contentType[0]
         final fun <get-contentType>(): kotlin/String // com.davils.kollect.core/Payload.contentType.<get-contentType>|<get-contentType>(){}[0]
     final val size // com.davils.kollect.core/Payload.size|{}size[0]
@@ -1841,21 +1345,6 @@ final value class com.davils.kollect.core.name/MetricName : kotlin/Comparable<co
     }
 }
 
-final value class com.davils.kollect.core.otlp/Source : kotlin/Comparable<com.davils.kollect.core.otlp/Source> { // com.davils.kollect.core.otlp/Source|null[0]
-    final val id // com.davils.kollect.core.otlp/Source.id|{}id[0]
-        final fun <get-id>(): kotlin/String // com.davils.kollect.core.otlp/Source.id.<get-id>|<get-id>(){}[0]
-
-    final fun compareTo(com.davils.kollect.core.otlp/Source): kotlin/Int // com.davils.kollect.core.otlp/Source.compareTo|compareTo(com.davils.kollect.core.otlp.Source){}[0]
-    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kollect.core.otlp/Source.equals|equals(kotlin.Any?){}[0]
-    final fun hashCode(): kotlin/Int // com.davils.kollect.core.otlp/Source.hashCode|hashCode(){}[0]
-    final fun toString(): kotlin/String // com.davils.kollect.core.otlp/Source.toString|toString(){}[0]
-
-    final object Companion { // com.davils.kollect.core.otlp/Source.Companion|null[0]
-        final fun of(kotlin/String): com.davils.kollect.core.otlp/Source // com.davils.kollect.core.otlp/Source.Companion.of|of(kotlin.String){}[0]
-        final fun ofOrNull(kotlin/String): com.davils.kollect.core.otlp/Source? // com.davils.kollect.core.otlp/Source.Companion.ofOrNull|ofOrNull(kotlin.String){}[0]
-    }
-}
-
 open class com.davils.kollect.core.declare/FamilyBuilder { // com.davils.kollect.core.declare/FamilyBuilder|null[0]
     final var description // com.davils.kollect.core.declare/FamilyBuilder.description|{}description[0]
         final fun <get-description>(): kotlin/String // com.davils.kollect.core.declare/FamilyBuilder.description.<get-description>|<get-description>(){}[0]
@@ -1881,8 +1370,14 @@ final object com.davils.kollect.core.event/MetricTopics { // com.davils.kollect.
         final fun <get-REGISTRY>(): com.davils.konfetti.core/TopicKey<com.davils.kollect.core.event/RegistryEvent> // com.davils.kollect.core.event/MetricTopics.REGISTRY.<get-REGISTRY>|<get-REGISTRY>(){}[0]
 }
 
-final object com.davils.kollect.core.export/OtlpResponses { // com.davils.kollect.core.export/OtlpResponses|null[0]
-    final fun deliveryOf(kotlin/Int, kotlin/ByteArray? = ..., kotlin.time/Duration? = ...): com.davils.kollect.core.export/Delivery // com.davils.kollect.core.export/OtlpResponses.deliveryOf|deliveryOf(kotlin.Int;kotlin.ByteArray?;kotlin.time.Duration?){}[0]
+final object com.davils.kollect.core.internal.text/Decimals { // com.davils.kollect.core.internal.text/Decimals|null[0]
+    final fun boundText(kotlin/Double): kotlin/String // com.davils.kollect.core.internal.text/Decimals.boundText|boundText(kotlin.Double){}[0]
+    final fun text(kotlin/Double): kotlin/String // com.davils.kollect.core.internal.text/Decimals.text|text(kotlin.Double){}[0]
+}
+
+final object com.davils.kollect.core.internal.text/TextRules { // com.davils.kollect.core.internal.text/TextRules|null[0]
+    final fun firstInvalidIndex(kotlin/CharSequence): kotlin/Int // com.davils.kollect.core.internal.text/TextRules.firstInvalidIndex|firstInvalidIndex(kotlin.CharSequence){}[0]
+    final fun isValidText(kotlin/CharSequence, kotlin/Int): kotlin/Boolean // com.davils.kollect.core.internal.text/TextRules.isValidText|isValidText(kotlin.CharSequence;kotlin.Int){}[0]
 }
 
 final object com.davils.kollect.core.name/PrometheusNaming { // com.davils.kollect.core.name/PrometheusNaming|null[0]
@@ -1906,29 +1401,50 @@ final object com.davils.kollect.core/MetricViolationCodes { // com.davils.kollec
         final fun <get-OUT_OF_RANGE>(): com.davils.kore.core.validation.violation/ViolationCode // com.davils.kollect.core/MetricViolationCodes.OUT_OF_RANGE.<get-OUT_OF_RANGE>|<get-OUT_OF_RANGE>(){}[0]
 }
 
+final const val com.davils.kollect.core.internal.log/BYTES_KEY // com.davils.kollect.core.internal.log/BYTES_KEY|{}BYTES_KEY[0]
+    final fun <get-BYTES_KEY>(): kotlin/String // com.davils.kollect.core.internal.log/BYTES_KEY.<get-BYTES_KEY>|<get-BYTES_KEY>(){}[0]
+final const val com.davils.kollect.core.internal.log/COUNT_KEY // com.davils.kollect.core.internal.log/COUNT_KEY|{}COUNT_KEY[0]
+    final fun <get-COUNT_KEY>(): kotlin/String // com.davils.kollect.core.internal.log/COUNT_KEY.<get-COUNT_KEY>|<get-COUNT_KEY>(){}[0]
+final const val com.davils.kollect.core.internal.log/FAMILIES_KEY // com.davils.kollect.core.internal.log/FAMILIES_KEY|{}FAMILIES_KEY[0]
+    final fun <get-FAMILIES_KEY>(): kotlin/String // com.davils.kollect.core.internal.log/FAMILIES_KEY.<get-FAMILIES_KEY>|<get-FAMILIES_KEY>(){}[0]
+final const val com.davils.kollect.core.internal.log/HOOK_TYPE_KEY // com.davils.kollect.core.internal.log/HOOK_TYPE_KEY|{}HOOK_TYPE_KEY[0]
+    final fun <get-HOOK_TYPE_KEY>(): kotlin/String // com.davils.kollect.core.internal.log/HOOK_TYPE_KEY.<get-HOOK_TYPE_KEY>|<get-HOOK_TYPE_KEY>(){}[0]
+final const val com.davils.kollect.core.internal.log/LIMIT_KEY // com.davils.kollect.core.internal.log/LIMIT_KEY|{}LIMIT_KEY[0]
+    final fun <get-LIMIT_KEY>(): kotlin/String // com.davils.kollect.core.internal.log/LIMIT_KEY.<get-LIMIT_KEY>|<get-LIMIT_KEY>(){}[0]
+final const val com.davils.kollect.core.internal.log/METRIC_NAME_KEY // com.davils.kollect.core.internal.log/METRIC_NAME_KEY|{}METRIC_NAME_KEY[0]
+    final fun <get-METRIC_NAME_KEY>(): kotlin/String // com.davils.kollect.core.internal.log/METRIC_NAME_KEY.<get-METRIC_NAME_KEY>|<get-METRIC_NAME_KEY>(){}[0]
+final const val com.davils.kollect.core.internal.log/REASON_KEY // com.davils.kollect.core.internal.log/REASON_KEY|{}REASON_KEY[0]
+    final fun <get-REASON_KEY>(): kotlin/String // com.davils.kollect.core.internal.log/REASON_KEY.<get-REASON_KEY>|<get-REASON_KEY>(){}[0]
+final const val com.davils.kollect.core.internal.log/REJECTIONS_KEY // com.davils.kollect.core.internal.log/REJECTIONS_KEY|{}REJECTIONS_KEY[0]
+    final fun <get-REJECTIONS_KEY>(): kotlin/String // com.davils.kollect.core.internal.log/REJECTIONS_KEY.<get-REJECTIONS_KEY>|<get-REJECTIONS_KEY>(){}[0]
+final const val com.davils.kollect.core.internal.log/SERIES_KEY // com.davils.kollect.core.internal.log/SERIES_KEY|{}SERIES_KEY[0]
+    final fun <get-SERIES_KEY>(): kotlin/String // com.davils.kollect.core.internal.log/SERIES_KEY.<get-SERIES_KEY>|<get-SERIES_KEY>(){}[0]
+final const val com.davils.kollect.core.internal.log/TIMEOUT_KEY // com.davils.kollect.core.internal.log/TIMEOUT_KEY|{}TIMEOUT_KEY[0]
+    final fun <get-TIMEOUT_KEY>(): kotlin/String // com.davils.kollect.core.internal.log/TIMEOUT_KEY.<get-TIMEOUT_KEY>|<get-TIMEOUT_KEY>(){}[0]
 final const val com.davils.kollect.core.slo/MAXIMUM_QUANTILE_BUCKETS // com.davils.kollect.core.slo/MAXIMUM_QUANTILE_BUCKETS|{}MAXIMUM_QUANTILE_BUCKETS[0]
     final fun <get-MAXIMUM_QUANTILE_BUCKETS>(): kotlin/Int // com.davils.kollect.core.slo/MAXIMUM_QUANTILE_BUCKETS.<get-MAXIMUM_QUANTILE_BUCKETS>|<get-MAXIMUM_QUANTILE_BUCKETS>(){}[0]
+
+final val com.davils.kollect.core.internal.log/logName // com.davils.kollect.core.internal.log/logName|@kotlin.reflect.KClass<*>{}logName[0]
+    final fun (kotlin.reflect/KClass<*>).<get-logName>(): kotlin/String // com.davils.kollect.core.internal.log/logName.<get-logName>|<get-logName>@kotlin.reflect.KClass<*>(){}[0]
 
 final fun (com.davils.kollect.core.snapshot/HistogramPoint).com.davils.kollect.core.slo/quantile(kotlin/Double, com.davils.kollect.core.meter/ExplicitBounds): kotlin/Double? // com.davils.kollect.core.slo/quantile|quantile@com.davils.kollect.core.snapshot.HistogramPoint(kotlin.Double;com.davils.kollect.core.meter.ExplicitBounds){}[0]
 final fun (com.davils.kollect.core.trace/Tracer).com.davils.kollect.core.trace/metered(com.davils.kollect.core/MeterRegistry, com.davils.kollect.core.meter/ExplicitBounds = ...): com.davils.kollect.core.trace/Tracer // com.davils.kollect.core.trace/metered|metered@com.davils.kollect.core.trace.Tracer(com.davils.kollect.core.MeterRegistry;com.davils.kollect.core.meter.ExplicitBounds){}[0]
 final fun (com.davils.kollect.core/MeterRegistry).com.davils.kollect.core.binder/bindBusMetrics(com.davils.konfetti.core/EventBus): com.davils.kollect.core.binder/BusMetrics // com.davils.kollect.core.binder/bindBusMetrics|bindBusMetrics@com.davils.kollect.core.MeterRegistry(com.davils.konfetti.core.EventBus){}[0]
 final fun (com.davils.kollect.core/MeterRegistry).com.davils.kollect.core.binder/jobMonitor(kotlin/String): com.davils.kollect.core.binder/JobMonitor // com.davils.kollect.core.binder/jobMonitor|jobMonitor@com.davils.kollect.core.MeterRegistry(kotlin.String){}[0]
+final fun (com.davils.kore.core.validation/ValidationScope).com.davils.kollect.core.internal.limit/boundedAll(kotlin.collections/List<com.davils.kollect.core.internal.limit/Bound>, kotlin.collections/List<com.davils.kollect.core.internal.limit/DurationBound>) // com.davils.kollect.core.internal.limit/boundedAll|boundedAll@com.davils.kore.core.validation.ValidationScope(kotlin.collections.List<com.davils.kollect.core.internal.limit.Bound>;kotlin.collections.List<com.davils.kollect.core.internal.limit.DurationBound>){}[0]
+final fun (com.davils.kore.kheck.record/LogEventBuilder).com.davils.kollect.core.internal.log/failure(kotlin/Throwable, com.davils.kollect.core.log/MetricLogging) // com.davils.kollect.core.internal.log/failure|failure@com.davils.kore.kheck.record.LogEventBuilder(kotlin.Throwable;com.davils.kollect.core.log.MetricLogging){}[0]
+final fun (com.davils.kore.kheck.record/LogEventBuilder).com.davils.kollect.core.internal.log/family(kotlin/String) // com.davils.kollect.core.internal.log/family|family@com.davils.kore.kheck.record.LogEventBuilder(kotlin.String){}[0]
+final fun (com.davils.kore.kheck.record/LogEventBuilder).com.davils.kollect.core.internal.log/hookFailure(kotlin/Any, kotlin/Throwable, com.davils.kollect.core.log/MetricLogging) // com.davils.kollect.core.internal.log/hookFailure|hookFailure@com.davils.kore.kheck.record.LogEventBuilder(kotlin.Any;kotlin.Throwable;com.davils.kollect.core.log.MetricLogging){}[0]
 final fun (kotlinx.coroutines/CoroutineDispatcher).com.davils.kollect.core.binder/metered(com.davils.kollect.core/MeterRegistry, kotlin/String): com.davils.kollect.core.binder/MeteredDispatcher // com.davils.kollect.core.binder/metered|metered@kotlinx.coroutines.CoroutineDispatcher(com.davils.kollect.core.MeterRegistry;kotlin.String){}[0]
 final fun <#A: kotlin/Any?> (com.davils.kollect.core/Registration<#A>).com.davils.kollect.core/orThrow(): #A // com.davils.kollect.core/orThrow|orThrow@com.davils.kollect.core.Registration<0:0>(){0§<kotlin.Any?>}[0]
-final fun com.davils.kollect.core.export/metricExporter(kotlinx.coroutines/CoroutineScope, com.davils.kollect.core/MeterRegistry, com.davils.kollect.core.otlp/Resource, com.davils.kollect.core.export/Transport, kotlin/Function1<com.davils.kollect.core.export/ExporterBuilder, kotlin/Unit> = ...): com.davils.kollect.core.export/MetricExporter // com.davils.kollect.core.export/metricExporter|metricExporter(kotlinx.coroutines.CoroutineScope;com.davils.kollect.core.MeterRegistry;com.davils.kollect.core.otlp.Resource;com.davils.kollect.core.export.Transport;kotlin.Function1<com.davils.kollect.core.export.ExporterBuilder,kotlin.Unit>){}[0]
-final fun com.davils.kollect.core.exposition/exposition(kotlin/Function1<com.davils.kollect.core.exposition/ExpositionBuilder, kotlin/Unit> = ...): com.davils.kollect.core.exposition/Exposition // com.davils.kollect.core.exposition/exposition|exposition(kotlin.Function1<com.davils.kollect.core.exposition.ExpositionBuilder,kotlin.Unit>){}[0]
-final fun com.davils.kollect.core.exposition/negotiateExposition(kotlin/String?): com.davils.kollect.core.exposition/ExpositionFormat // com.davils.kollect.core.exposition/negotiateExposition|negotiateExposition(kotlin.String?){}[0]
+final fun <#A: kotlin/Enum<#A>> (com.davils.kore.kheck.record/LogEventBuilder).com.davils.kollect.core.internal.log/counts(kotlin/String, kotlin.collections/Map<#A, kotlin/Long>) // com.davils.kollect.core.internal.log/counts|counts@com.davils.kore.kheck.record.LogEventBuilder(kotlin.String;kotlin.collections.Map<0:0,kotlin.Long>){0§<kotlin.Enum<0:0>>}[0]
 final fun com.davils.kollect.core.health/healthRegistry(com.davils.kollect.core/MeterRegistry? = ..., kotlin.time/Clock = ..., kotlin/Function1<com.davils.kollect.core.health/HealthRegistryBuilder, kotlin/Unit>): com.davils.kollect.core.health/HealthRegistry // com.davils.kollect.core.health/healthRegistry|healthRegistry(com.davils.kollect.core.MeterRegistry?;kotlin.time.Clock;kotlin.Function1<com.davils.kollect.core.health.HealthRegistryBuilder,kotlin.Unit>){}[0]
-final fun com.davils.kollect.core.limit/exportLimits(com.davils.kollect.core.limit/ExportLimits = ..., kotlin/Function1<com.davils.kollect.core.limit/ExportLimitsBuilder, kotlin/Unit>): com.davils.kollect.core.limit/ExportLimits // com.davils.kollect.core.limit/exportLimits|exportLimits(com.davils.kollect.core.limit.ExportLimits;kotlin.Function1<com.davils.kollect.core.limit.ExportLimitsBuilder,kotlin.Unit>){}[0]
-final fun com.davils.kollect.core.limit/expositionLimits(com.davils.kollect.core.limit/ExpositionLimits = ..., kotlin/Function1<com.davils.kollect.core.limit/ExpositionLimitsBuilder, kotlin/Unit>): com.davils.kollect.core.limit/ExpositionLimits // com.davils.kollect.core.limit/expositionLimits|expositionLimits(com.davils.kollect.core.limit.ExpositionLimits;kotlin.Function1<com.davils.kollect.core.limit.ExpositionLimitsBuilder,kotlin.Unit>){}[0]
+final fun com.davils.kollect.core.internal.limit/hashOfBounds(kotlin.collections/List<com.davils.kollect.core.internal.limit/Bound>, kotlin.collections/List<com.davils.kollect.core.internal.limit/DurationBound>): kotlin/Int // com.davils.kollect.core.internal.limit/hashOfBounds|hashOfBounds(kotlin.collections.List<com.davils.kollect.core.internal.limit.Bound>;kotlin.collections.List<com.davils.kollect.core.internal.limit.DurationBound>){}[0]
+final fun com.davils.kollect.core.internal.limit/sameBounds(kotlin.collections/List<com.davils.kollect.core.internal.limit/Bound>, kotlin.collections/List<com.davils.kollect.core.internal.limit/DurationBound>, kotlin.collections/List<com.davils.kollect.core.internal.limit/Bound>, kotlin.collections/List<com.davils.kollect.core.internal.limit/DurationBound>): kotlin/Boolean // com.davils.kollect.core.internal.limit/sameBounds|sameBounds(kotlin.collections.List<com.davils.kollect.core.internal.limit.Bound>;kotlin.collections.List<com.davils.kollect.core.internal.limit.DurationBound>;kotlin.collections.List<com.davils.kollect.core.internal.limit.Bound>;kotlin.collections.List<com.davils.kollect.core.internal.limit.DurationBound>){}[0]
+final fun com.davils.kollect.core.internal.limit/showBounds(kotlin/String, kotlin.collections/List<com.davils.kollect.core.internal.limit/Bound>, kotlin.collections/List<com.davils.kollect.core.internal.limit/DurationBound>): kotlin/String // com.davils.kollect.core.internal.limit/showBounds|showBounds(kotlin.String;kotlin.collections.List<com.davils.kollect.core.internal.limit.Bound>;kotlin.collections.List<com.davils.kollect.core.internal.limit.DurationBound>){}[0]
 final fun com.davils.kollect.core.limit/healthLimits(com.davils.kollect.core.limit/HealthLimits = ..., kotlin/Function1<com.davils.kollect.core.limit/HealthLimitsBuilder, kotlin/Unit>): com.davils.kollect.core.limit/HealthLimits // com.davils.kollect.core.limit/healthLimits|healthLimits(com.davils.kollect.core.limit.HealthLimits;kotlin.Function1<com.davils.kollect.core.limit.HealthLimitsBuilder,kotlin.Unit>){}[0]
-final fun com.davils.kollect.core.limit/ingestLimits(com.davils.kollect.core.limit/IngestLimits = ..., kotlin/Function1<com.davils.kollect.core.limit/IngestLimitsBuilder, kotlin/Unit>): com.davils.kollect.core.limit/IngestLimits // com.davils.kollect.core.limit/ingestLimits|ingestLimits(com.davils.kollect.core.limit.IngestLimits;kotlin.Function1<com.davils.kollect.core.limit.IngestLimitsBuilder,kotlin.Unit>){}[0]
 final fun com.davils.kollect.core.limit/registryLimits(com.davils.kollect.core.limit/RegistryLimits = ..., kotlin/Function1<com.davils.kollect.core.limit/RegistryLimitsBuilder, kotlin/Unit>): com.davils.kollect.core.limit/RegistryLimits // com.davils.kollect.core.limit/registryLimits|registryLimits(com.davils.kollect.core.limit.RegistryLimits;kotlin.Function1<com.davils.kollect.core.limit.RegistryLimitsBuilder,kotlin.Unit>){}[0]
 final fun com.davils.kollect.core.log/metricLogging(kotlin/Function1<com.davils.kollect.core.log/MetricLoggingBuilder, kotlin/Unit>): com.davils.kollect.core.log/MetricLogging // com.davils.kollect.core.log/metricLogging|metricLogging(kotlin.Function1<com.davils.kollect.core.log.MetricLoggingBuilder,kotlin.Unit>){}[0]
-final fun com.davils.kollect.core.otlp/encodeOtlp(com.davils.kollect.core.snapshot/MetricsSnapshot, com.davils.kollect.core.otlp/Resource, com.davils.kollect.core.limit/ExportLimits = ...): com.davils.kollect.core.otlp/OtlpBatch // com.davils.kollect.core.otlp/encodeOtlp|encodeOtlp(com.davils.kollect.core.snapshot.MetricsSnapshot;com.davils.kollect.core.otlp.Resource;com.davils.kollect.core.limit.ExportLimits){}[0]
-final fun com.davils.kollect.core.otlp/otlpIngestion(kotlin.time/Clock = ..., kotlin/Function1<com.davils.kollect.core.otlp/OtlpIngestionBuilder, kotlin/Unit>): com.davils.kollect.core.otlp/OtlpIngestion // com.davils.kollect.core.otlp/otlpIngestion|otlpIngestion(kotlin.time.Clock;kotlin.Function1<com.davils.kollect.core.otlp.OtlpIngestionBuilder,kotlin.Unit>){}[0]
-final fun com.davils.kollect.core.otlp/resource(kotlin/String, kotlin/Function1<com.davils.kollect.core.otlp/ResourceBuilder, kotlin/Unit> = ...): com.davils.kollect.core.otlp/Resource // com.davils.kollect.core.otlp/resource|resource(kotlin.String;kotlin.Function1<com.davils.kollect.core.otlp.ResourceBuilder,kotlin.Unit>){}[0]
-final fun com.davils.kollect.core.siem/siemEncoder(kotlin/Function1<com.davils.kollect.core.siem/SiemEncoderBuilder, kotlin/Unit>): com.davils.kollect.core.siem/SiemEncoder // com.davils.kollect.core.siem/siemEncoder|siemEncoder(kotlin.Function1<com.davils.kollect.core.siem.SiemEncoderBuilder,kotlin.Unit>){}[0]
 final fun com.davils.kollect.core.slo/objective(kotlin/Function1<com.davils.kollect.core.slo/ObjectiveBuilder, kotlin/Unit>): com.davils.kollect.core.slo/Objective // com.davils.kollect.core.slo/objective|objective(kotlin.Function1<com.davils.kollect.core.slo.ObjectiveBuilder,kotlin.Unit>){}[0]
 final fun com.davils.kollect.core/meterRegistry(kotlin.time/Clock = ..., kotlin.time/TimeSource.WithComparableMarks = ..., kotlin/Function1<com.davils.kollect.core/MeterRegistryBuilder, kotlin/Unit> = ...): com.davils.kollect.core/MeterRegistry // com.davils.kollect.core/meterRegistry|meterRegistry(kotlin.time.Clock;kotlin.time.TimeSource.WithComparableMarks;kotlin.Function1<com.davils.kollect.core.MeterRegistryBuilder,kotlin.Unit>){}[0]
 final inline fun <#A: kotlin/Any?> (com.davils.kollect.core.meter/Timer).com.davils.kollect.core.meter/time(kotlin/Function0<#A>): #A // com.davils.kollect.core.meter/time|time@com.davils.kollect.core.meter.Timer(kotlin.Function0<0:0>){0§<kotlin.Any?>}[0]

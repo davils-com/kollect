@@ -14,12 +14,15 @@
  * limitations under the License.
  */
 
+@file:OptIn(DavilsInternal::class)
+
 package com.davils.kollect.core.internal.registry
 
 import com.davils.kollect.core.Refusal
 import com.davils.kollect.core.filter.FilterDecision
 import com.davils.kollect.core.filter.MeterFilter
 import com.davils.kollect.core.meter.Descriptor
+import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.core.failure.isolated
 import com.davils.kore.core.outcome.Outcome
 

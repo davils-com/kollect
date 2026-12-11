@@ -17,6 +17,7 @@
 package com.davils.kollect.core.snapshot
 
 import com.davils.kollect.core.name.Labels
+import com.davils.kore.core.annotation.DavilsInternal
 import kotlin.time.Instant
 
 private const val HASH_FACTOR: Int = 31
@@ -29,7 +30,7 @@ private const val HASH_FACTOR: Int = 31
  * @property active the index of the active state among the states of the family.
  * @since 1.0.0
  */
-public class StateSetPoint internal constructor(
+public class StateSetPoint @DavilsInternal public constructor(
     override val labels: Labels,
     override val start: Instant,
     public val active: Int,

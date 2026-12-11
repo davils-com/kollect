@@ -29,9 +29,10 @@ private const val HASH_FACTOR: Int = 31
  *
  * @property descriptor what describes the family.
  * @property temporality whether its sums and histograms are cumulative or deltas.
+ * @param points the points of its series, ordered by their labels.
  * @since 1.0.0
  */
-public class FamilySnapshot internal constructor(
+public class FamilySnapshot @DavilsInternal public constructor(
     public val descriptor: Descriptor,
     public val temporality: Temporality,
     points: List<Point>,

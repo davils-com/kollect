@@ -14,16 +14,13 @@
  * limitations under the License.
  */
 
+@file:OptIn(DavilsInternal::class)
+
 package com.davils.kollect.core
 
-import com.davils.kollect.core.export.Delivery
-import com.davils.kollect.core.export.OtlpResponses
 import com.davils.kollect.core.fixture.Breaker
-import com.davils.kollect.core.fixture.counterOf
-import com.davils.kollect.core.fixture.histogramOf
 import com.davils.kollect.core.fixture.points
 import com.davils.kollect.core.fixture.testRegistry
-import com.davils.kollect.core.fixture.withoutOwnFamilies
 import com.davils.kollect.core.health.Health
 import com.davils.kollect.core.health.HealthStatus
 import com.davils.kollect.core.health.ProbeRenderer
@@ -31,25 +28,17 @@ import com.davils.kollect.core.health.healthRegistry
 import com.davils.kollect.core.internal.health.Json
 import com.davils.kollect.core.internal.text.TextRules
 import com.davils.kollect.core.limit.RegistryLimits
-import com.davils.kollect.core.limit.exportLimits
 import com.davils.kollect.core.limit.registryLimits
 import com.davils.kollect.core.meter.ExplicitBounds
 import com.davils.kollect.core.meter.MeasureUnit
 import com.davils.kollect.core.meter.ObservationSink
-import com.davils.kollect.core.otlp.encodeOtlp
-import com.davils.kollect.core.otlp.resource
+import com.davils.kore.core.annotation.DavilsInternal
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldBeEmpty
-import io.kotest.matchers.ints.shouldBeGreaterThan
-import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 import kotlin.time.Duration
-
-private const val CONTINUE: Int = 100
-private const val MANY: Int = 20
-private const val FAMILIES: Int = 3
 
 private fun sinkKeptBeyondItsCallback(registry: MeterRegistry): ObservationSink? {
     var kept: ObservationSink? = null
@@ -93,9 +82,7 @@ class BranchTest : FunSpec({
         body.copyBytes().decodeToString() shouldBe """{"status":"pass"}"""
     }
 
-    test("small rules of text and answers") {
-        OtlpResponses.deliveryOf(CONTINUE) shouldBe Delivery.Rejected
-        resource("shop")["missing"].shouldBeNull()
+    test("small rules of text") {
         TextRules.firstInvalidIndex("\uD800a") shouldBe 0
     }
 
@@ -118,21 +105,4 @@ class BranchTest : FunSpec({
         }
         other.shouldBeInstanceOf<Registration.Refused<*>>().refusal.shouldBeInstanceOf<Refusal.Conflict>()
     }
-
-    test("an encoder splits by bytes and writes histograms without values") {
-        val registry = testRegistry()
-        registry.histogramOf("app.latency")
-        repeat(FAMILIES) { familyIndex ->
-            val family = registry.counterOf("app.requests.r$familyIndex", "method")
-            repeat(MANY) { index -> family.with("method-number-$index").increment() }
-        }
-        val batch = encodeOtlp(
-            registry.snapshot().withoutOwnFamilies(),
-            resource("shop"),
-            exportLimits { maximumPayloadBytes = SPLIT_BYTES },
-        )
-        batch.payloads.size shouldBeGreaterThan 1
-    }
 })
-
-private const val SPLIT_BYTES: Int = 2_048

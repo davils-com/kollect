@@ -14,18 +14,16 @@
  * limitations under the License.
  */
 
+@file:OptIn(DavilsInternal::class)
+
 package com.davils.kollect.core.internal.log
 
-import com.davils.kollect.core.Payload
-import com.davils.kollect.core.export.DropReason
-import com.davils.kollect.core.exposition.ExpositionReport
-import com.davils.kollect.core.exposition.ExpositionResult
 import com.davils.kollect.core.fixture.DisabledLogger
 import com.davils.kollect.core.fixture.counterOf
 import com.davils.kollect.core.fixture.loggingTo
 import com.davils.kollect.core.fixture.testRegistry
-import com.davils.kollect.core.siem.SiemFormat
 import com.davils.kollect.core.snapshot.MetricsSnapshot
+import com.davils.kore.core.annotation.DavilsInternal
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.comparables.shouldBeLessThan
 import io.kotest.matchers.shouldBe
@@ -37,8 +35,7 @@ import com.sun.management.ThreadMXBean as AllocationBean
 private const val WARM_UP: Int = 20_000
 private const val CALLS: Int = 200_000
 private const val BUDGET_BYTES: Long = 64L * 1024L
-private const val RECORDS_PER_CALL: Long = 12L
-private const val POINTS: Long = 10L
+private const val RECORDS_PER_CALL: Long = 5L
 private const val SERIES: Int = 3
 
 private fun allocatedBy(run: (Int) -> Unit): Long {
@@ -56,29 +53,17 @@ class LoggingCostTest : FunSpec({
         val writer = LogWriter(loggingTo(logger))
         val registry = RegistryLog(writer)
         val binders = BinderLog(writer)
-        val export = ExportLog(writer)
         val health = HealthLog(writer)
-        val ingest = IngestLog(writer)
-        val siem = SiemLog(writer)
-        val payload = Payload(ByteArray(0), "text/plain")
-        val written = ExpositionResult.Written(payload, ExpositionReport(0, 0, emptyList()))
         val snapshot = MetricsSnapshot(Instant.fromEpochSeconds(0L), emptyList())
         val cause = IllegalStateException("failed")
         val tick = 1.milliseconds
         val run = { calls: Int ->
-            repeat(calls) { attempt ->
+            repeat(calls) {
                 binders.jobEnded(monitor = "imports", outcome = "completed")
                 binders.refused("io")
                 binders.spanFailed(span = cause, cause = cause)
-                export.exported(points = POINTS, requests = 1)
-                export.delivered(points = POINTS, rejectedPoints = 0L)
-                export.retrying(attempt = attempt, delay = tick)
-                export.transportFailed(transport = cause, attempt = attempt, cause = cause)
-                export.dropped(points = POINTS, reason = DropReason.Superseded)
                 registry.snapshot(snapshot, SERIES)
                 health.indicatorTimedOut(path = "db", timeout = tick)
-                ingest.expired(1L)
-                siem.wrote(SiemFormat.Ecs, written)
             }
         }
         val allocated = allocatedBy { calls ->

@@ -17,6 +17,7 @@
 package com.davils.kollect.core.snapshot
 
 import com.davils.kollect.core.name.MetricName
+import com.davils.kore.core.annotation.DavilsInternal
 
 private const val HASH_FACTOR: Int = 31
 
@@ -28,7 +29,10 @@ private const val HASH_FACTOR: Int = 31
  * @property reason why it could not be read.
  * @since 1.0.0
  */
-public class Unreadable internal constructor(public val name: MetricName, public val reason: Unreadability) {
+public class Unreadable @DavilsInternal public constructor(
+    public val name: MetricName,
+    public val reason: Unreadability
+) {
     /**
      * Tells whether [other] is an equal entry.
      *

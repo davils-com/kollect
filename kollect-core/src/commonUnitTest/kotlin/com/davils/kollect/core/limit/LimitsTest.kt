@@ -67,48 +67,6 @@ class LimitsTest : FunSpec({
         }
     }
 
-    context("exposition limits") {
-        test(VALIDATED) {
-            val limits = expositionLimits { maximumBytes = CHANGED }
-            limits.maximumBytes shouldBe CHANGED
-            expositionLimits(limits) { maximumSeries = CHANGED }.maximumBytes shouldBe CHANGED
-            limits shouldNotBe ExpositionLimits.Default
-            ExpositionLimits.Default.equals(1) shouldBe false
-            expositionLimits { } shouldBe ExpositionLimits.Default
-            expositionLimits { }.hashCode() shouldBe ExpositionLimits.Default.hashCode()
-            limits.toString() shouldContain "bytes=$CHANGED"
-            shouldThrow<ValidationException> { expositionLimits { maximumBytes = ExpositionLimits.HARD_BYTES + 1 } }
-        }
-    }
-
-    context("export limits") {
-        test(VALIDATED) {
-            val limits = exportLimits { maximumAttempts = CHANGED }
-            exportLimits(limits) { maximumQueuedBatches = CHANGED }.maximumAttempts shouldBe CHANGED
-            limits shouldNotBe ExportLimits.Default
-            ExportLimits.Default.equals(1) shouldBe false
-            exportLimits { } shouldBe ExportLimits.Default
-            exportLimits { }.hashCode() shouldBe ExportLimits.Default.hashCode()
-            limits.toString() shouldContain "attempts=$CHANGED"
-            shouldThrow<ValidationException> { exportLimits { maximumBackoff = ExportLimits.HARD_BACKOFF + 1.seconds } }
-        }
-    }
-
-    context("ingest limits") {
-        test(VALIDATED) {
-            val limits = ingestLimits { maximumSources = CHANGED }
-            ingestLimits(limits) { maximumSeries = CHANGED }.maximumSources shouldBe CHANGED
-            limits shouldNotBe IngestLimits.Default
-            IngestLimits.Default.equals(1) shouldBe false
-            ingestLimits { } shouldBe IngestLimits.Default
-            ingestLimits { }.hashCode() shouldBe IngestLimits.Default.hashCode()
-            limits.toString() shouldContain "sources=$CHANGED"
-            shouldThrow<ValidationException> {
-                ingestLimits { maximumPointAge = IngestLimits.HARD_POINT_AGE + 1.seconds }
-            }
-        }
-    }
-
     context("health limits") {
         test(VALIDATED) {
             val limits = healthLimits { maximumDepth = CHANGED }

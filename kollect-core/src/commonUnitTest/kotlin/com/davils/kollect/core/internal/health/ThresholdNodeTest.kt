@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+@file:OptIn(DavilsInternal::class)
+
 package com.davils.kollect.core.internal.health
 
 import com.davils.kollect.core.health.Impact
@@ -37,6 +39,7 @@ import com.davils.kollect.core.snapshot.Point
 import com.davils.kollect.core.snapshot.StateSetPoint
 import com.davils.kollect.core.snapshot.SumPoint
 import com.davils.kollect.core.snapshot.Temporality
+import com.davils.kore.core.annotation.DavilsInternal
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.shouldBe

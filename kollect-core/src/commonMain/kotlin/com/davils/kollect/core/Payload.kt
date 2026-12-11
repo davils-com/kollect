@@ -16,6 +16,8 @@
 
 package com.davils.kollect.core
 
+import com.davils.kore.core.annotation.DavilsInternal
+
 private const val CHUNK: Int = 8_192
 
 /**
@@ -24,10 +26,11 @@ private const val CHUNK: Int = 8_192
  *
  * A payload is immutable: [copyBytes] and [writeTo] hand out copies, so the receiver may keep or change them.
  *
+ * @param bytes the bytes, owned by the payload from now on.
  * @property contentType the media type of the bytes, such as `text/plain; version=0.0.4; charset=utf-8`.
  * @since 1.0.0
  */
-public class Payload internal constructor(private val bytes: ByteArray, public val contentType: String) {
+public class Payload @DavilsInternal public constructor(private val bytes: ByteArray, public val contentType: String) {
     /**
      * The number of bytes.
      *

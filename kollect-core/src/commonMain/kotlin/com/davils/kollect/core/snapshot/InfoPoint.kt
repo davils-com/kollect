@@ -17,6 +17,7 @@
 package com.davils.kollect.core.snapshot
 
 import com.davils.kollect.core.name.Labels
+import com.davils.kore.core.annotation.DavilsInternal
 import kotlin.time.Instant
 
 private const val HASH_FACTOR: Int = 31
@@ -28,7 +29,10 @@ private const val HASH_FACTOR: Int = 31
  * @property start when the series was created.
  * @since 1.0.0
  */
-public class InfoPoint internal constructor(override val labels: Labels, override val start: Instant) : Point {
+public class InfoPoint @DavilsInternal public constructor(
+    override val labels: Labels,
+    override val start: Instant
+) : Point {
     /**
      * Tells whether [other] is an equal point.
      *

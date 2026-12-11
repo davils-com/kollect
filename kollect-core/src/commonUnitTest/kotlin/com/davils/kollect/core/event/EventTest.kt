@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+@file:OptIn(DavilsInternal::class)
+
 package com.davils.kollect.core.event
 
 import com.davils.kollect.core.fixture.counterOf
@@ -28,6 +30,7 @@ import com.davils.kollect.core.name.MetricName
 import com.davils.kollect.core.snapshot.Unreadability
 import com.davils.konfetti.core.EventBus
 import com.davils.konfetti.testing.testEventBus
+import com.davils.kore.core.annotation.DavilsInternal
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.longs.shouldBeGreaterThan

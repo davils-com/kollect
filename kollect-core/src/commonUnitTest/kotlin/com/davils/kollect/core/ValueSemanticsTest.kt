@@ -14,18 +14,15 @@
  * limitations under the License.
  */
 
+@file:OptIn(DavilsInternal::class)
+
 package com.davils.kollect.core
 
-import com.davils.kollect.core.export.DropReason
-import com.davils.kollect.core.export.ExportAccounting
-import com.davils.kollect.core.exposition.FamilyProblem
-import com.davils.kollect.core.exposition.RefusedFamily
 import com.davils.kollect.core.fixture.checkValue
 import com.davils.kollect.core.health.Health
 import com.davils.kollect.core.health.HealthStatus
 import com.davils.kollect.core.health.MemberReport
 import com.davils.kollect.core.health.ReasonCode
-import com.davils.kollect.core.internal.otlp.SeriesId
 import com.davils.kollect.core.internal.registry.SeriesKey
 import com.davils.kollect.core.meter.Descriptor
 import com.davils.kollect.core.meter.ExplicitBounds
@@ -44,6 +41,7 @@ import com.davils.kollect.core.snapshot.SumPoint
 import com.davils.kollect.core.snapshot.Temporality
 import com.davils.kollect.core.snapshot.Unreadability
 import com.davils.kollect.core.snapshot.Unreadable
+import com.davils.kore.core.annotation.DavilsInternal
 import io.kotest.core.spec.style.FunSpec
 import kotlin.time.Instant
 
@@ -181,22 +179,6 @@ class ValueSemanticsTest : FunSpec({
 
     test("results and reports compare by every part") {
         checkValue(
-            RefusedFamily(name, FamilyProblem.InvalidText) to
-                RefusedFamily(name, FamilyProblem.InvalidText),
-            RefusedFamily(otherName, FamilyProblem.InvalidText),
-            RefusedFamily(name, FamilyProblem.NameCollision),
-        )
-        val dropped = mapOf(DropReason.Rejected to 1L)
-        checkValue(
-            ExportAccounting(produced = 1L, delivered = 1L, rejected = 1L, dropped = dropped, pending = 1L) to
-                ExportAccounting(produced = 1L, delivered = 1L, rejected = 1L, dropped = dropped, pending = 1L),
-            ExportAccounting(produced = 2L, delivered = 1L, rejected = 1L, dropped = dropped, pending = 1L),
-            ExportAccounting(produced = 1L, delivered = 2L, rejected = 1L, dropped = dropped, pending = 1L),
-            ExportAccounting(produced = 1L, delivered = 1L, rejected = 2L, dropped = dropped, pending = 1L),
-            ExportAccounting(produced = 1L, delivered = 1L, rejected = 1L, dropped = emptyMap(), pending = 1L),
-            ExportAccounting(produced = 1L, delivered = 1L, rejected = 1L, dropped = dropped, pending = 2L),
-        )
-        checkValue(
             Health.down(ReasonCode.TimedOut) to
                 Health.down(ReasonCode.TimedOut),
             Health.degraded(ReasonCode.TimedOut),
@@ -213,12 +195,5 @@ class ValueSemanticsTest : FunSpec({
 
     test("keys compare by every part") {
         checkValue(SeriesKey(listOf("a")) to SeriesKey(listOf("a")), SeriesKey(listOf("b")))
-        checkValue(
-            SeriesId(family = "f", instance = "i", values = listOf("a")) to
-                SeriesId(family = "f", instance = "i", values = listOf("a")),
-            SeriesId(family = "g", instance = "i", values = listOf("a")),
-            SeriesId(family = "f", instance = "j", values = listOf("a")),
-            SeriesId(family = "f", instance = "i", values = listOf("b")),
-        )
     }
 })
