@@ -16,4 +16,4 @@
 
 package com.davils.kollect.core.internal.siem
 
-internal const val ECS_VERSION: String = "9.5.0"
+internal const val ECS_VERSION: String = "9.6.0"

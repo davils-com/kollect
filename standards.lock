@@ -44,12 +44,12 @@
         },
         {
             "id": "github:elastic/ecs",
-            "reviewedOn": "2026-12-07",
-            "note": "SiemEncoder writes @timestamp, ecs.version, event.*, observer.* and labels of ECS 9.5.0, and its own fields under kollect.",
+            "reviewedOn": "2026-12-11",
+            "note": "SiemEncoder writes @timestamp, ecs.version, event.*, observer.* and labels of ECS 9.6.0, and its own fields under kollect. 9.6.0 changes none of them: it adds service.namespace and gen_ai fields and clarifies x509.serial_number.",
             "snapshot": {
                 "title": "elastic/ecs",
-                "revision": "v9.5.0",
-                "published": "2026-08-04",
+                "revision": "v9.6.0",
+                "published": "2026-12-07",
                 "withdrawn": false,
                 "replacedBy": [],
                 "updatedBy": [],
@@ -126,12 +126,12 @@
         },
         {
             "id": "github:ucum-org/ucum",
-            "reviewedOn": "2026-11-21",
-            "note": "MeasureUnit offers UCUM base codes such as s, By, 1, Cel, V, A, W, J, Hz and m and checked annotations such as {request}.",
+            "reviewedOn": "2026-12-11",
+            "note": "MeasureUnit offers UCUM base codes such as s, By, 1, Cel, V, A, W, J, Hz and m and checked annotations such as {request}. 2.3 adds units such as [Torr], debye and [acr_ft] and revises constants; none of the codes MeasureUnit offers changes.",
             "snapshot": {
                 "title": "ucum-org/ucum",
-                "revision": "v2.2",
-                "published": "2024-06-28",
+                "revision": "v2.3",
+                "published": "2026-12-11",
                 "withdrawn": false,
                 "replacedBy": [],
                 "updatedBy": [],

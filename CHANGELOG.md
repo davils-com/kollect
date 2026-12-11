@@ -17,7 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     families are left out, and a warning instead of the debug record when a limit refuses the snapshot. Vendor and
     product hold 1 to 63 characters, the version 1 to 31, without control characters or the line separators U+2028
     and U+2029.
-  - `SiemFormat.Ecs` writes Elastic Common Schema 9.5.0 as JSON lines (`application/x-ndjson`) with `@timestamp`,
+  - `SiemFormat.Ecs` writes Elastic Common Schema 9.6.0 as JSON lines (`application/x-ndjson`) with `@timestamp`,
     `event.*`, `observer.*`, `labels` and the fields of kollect under `kollect`; `SiemFormat.Cef` writes ArcSight
     Common Event Format records (`text/plain; charset=utf-8`) with the device in the header and `rt` and
     `kollect.*` keys in the extension. One record per line, identical on the JVM and on Wasm.
