@@ -21,8 +21,8 @@ plugins {
 kreate {
     project {
         description = "The metrics library of Davils: counters, gauges, histograms and timers with bounded " +
-            "cardinality, consistent snapshots, Prometheus and OpenMetrics exposition, OTLP export and ingestion, " +
-            "fail-closed health and minimal tracing, for the JVM and WebAssembly."
+            "cardinality, consistent snapshots, fail-closed health, service level objectives and minimal tracing, " +
+            "for the JVM, WebAssembly and Kotlin/Native."
     }
 }
 
