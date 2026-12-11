@@ -18,31 +18,12 @@
 
 package com.davils.kollect.exposition.fixture
 
-import com.davils.kollect.core.MeterRegistry
-import com.davils.kollect.core.name.MetricName
 import com.davils.kollect.core.snapshot.FamilySnapshot
-import com.davils.kollect.core.snapshot.GaugePoint
-import com.davils.kollect.core.snapshot.HistogramPoint
 import com.davils.kollect.core.snapshot.MetricsSnapshot
-import com.davils.kollect.core.snapshot.Point
-import com.davils.kollect.core.snapshot.SumPoint
 import com.davils.kollect.exposition.ExpositionFormat
 import com.davils.kollect.exposition.ExpositionResult
 import com.davils.kollect.exposition.exposition
 import com.davils.kore.core.annotation.DavilsInternal
-
-internal fun MetricsSnapshot.familyNamed(name: String): FamilySnapshot? = family(MetricName.of(name))
-
-internal fun MetricsSnapshot.pointsOf(name: String): List<Point> = familyNamed(name)?.points.orEmpty()
-
-internal fun MetricsSnapshot.sumsOf(name: String): List<Double> = pointsOf(
-    name,
-).map { point -> (point as SumPoint).value }
-
-internal fun MetricsSnapshot.gaugesOf(name: String): List<Double> =
-    pointsOf(name).map { point -> (point as GaugePoint).value }
-
-internal fun MetricsSnapshot.histogramOf(name: String): HistogramPoint = pointsOf(name).single() as HistogramPoint
 
 internal val MetricsSnapshot.userFamilies: List<FamilySnapshot>
     get() = families.filterNot { family ->
@@ -60,15 +41,3 @@ internal fun MetricsSnapshot.withoutOwnFamilies(): MetricsSnapshot = MetricsSnap
     userFamilies,
     unreadable,
 )
-
-internal fun MeterRegistry.points(name: String): List<Point> = snapshot().pointsOf(name)
-
-internal fun MeterRegistry.sums(name: String): List<Double> = snapshot().sumsOf(name)
-
-internal fun MeterRegistry.gauges(name: String): List<Double> = snapshot().gaugesOf(name)
-
-internal fun MeterRegistry.histogramPoint(name: String): HistogramPoint = snapshot().histogramOf(name)
-
-internal fun List<Point>.labelValues(): List<List<String>> = map { point -> point.labels.values }
-
-internal fun List<Point>.firstLabels(): List<String> = map { point -> point.labels.values.first() }

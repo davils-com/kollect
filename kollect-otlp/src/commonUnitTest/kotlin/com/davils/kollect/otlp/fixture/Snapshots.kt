@@ -54,13 +54,3 @@ internal fun MetricsSnapshot.withoutOwnFamilies(): MetricsSnapshot = MetricsSnap
 )
 
 internal fun MeterRegistry.points(name: String): List<Point> = snapshot().pointsOf(name)
-
-internal fun MeterRegistry.sums(name: String): List<Double> = snapshot().sumsOf(name)
-
-internal fun MeterRegistry.gauges(name: String): List<Double> = snapshot().gaugesOf(name)
-
-internal fun MeterRegistry.histogramPoint(name: String): HistogramPoint = snapshot().histogramOf(name)
-
-internal fun List<Point>.labelValues(): List<List<String>> = map { point -> point.labels.values }
-
-internal fun List<Point>.firstLabels(): List<String> = map { point -> point.labels.values.first() }

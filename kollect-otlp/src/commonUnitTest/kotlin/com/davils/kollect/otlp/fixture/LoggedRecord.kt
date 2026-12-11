@@ -25,8 +25,6 @@ internal data class LoggedRecord(val level: LogLevel, val logger: String, val ev
 
     val fields: Map<String, LogValue> get() = event.fields
 
-    val cause: Throwable? get() = event.cause
-
     val line: String get() = "$level $logger: $message"
 }
 
@@ -38,11 +36,6 @@ internal fun LoggedRecord.text(key: String): String? {
 internal fun LoggedRecord.number(key: String): Long? {
     val value = fields[key] as? LogValue.Integer
     return value?.value
-}
-
-internal fun LoggedRecord.texts(key: String): List<String> {
-    val items = fields[key] as? LogValue.Items ?: return emptyList()
-    return items.values.mapNotNull { value -> (value as? LogValue.Text)?.value }
 }
 
 internal fun LoggedRecord.counts(key: String): Map<String, Long> {

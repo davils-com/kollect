@@ -14,8 +14,6 @@
  * limitations under the License.
  */
 
-@file:OptIn(DavilsInternal::class)
-
 package com.davils.kollect.core.fixture
 
 import com.davils.kollect.core.MeterRegistry
@@ -26,7 +24,6 @@ import com.davils.kollect.core.snapshot.HistogramPoint
 import com.davils.kollect.core.snapshot.MetricsSnapshot
 import com.davils.kollect.core.snapshot.Point
 import com.davils.kollect.core.snapshot.SumPoint
-import com.davils.kore.core.annotation.DavilsInternal
 
 internal fun MetricsSnapshot.familyNamed(name: String): FamilySnapshot? = family(MetricName.of(name))
 
@@ -46,12 +43,6 @@ internal val MetricsSnapshot.userFamilies: List<FamilySnapshot>
         family.descriptor.name.value
             .startsWith("kollect.")
     }
-
-internal fun MetricsSnapshot.withoutOwnFamilies(): MetricsSnapshot = MetricsSnapshot(
-    timestamp,
-    userFamilies,
-    unreadable,
-)
 
 internal fun MeterRegistry.points(name: String): List<Point> = snapshot().pointsOf(name)
 

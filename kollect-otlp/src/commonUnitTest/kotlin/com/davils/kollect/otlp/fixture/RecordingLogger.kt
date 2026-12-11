@@ -36,8 +36,6 @@ internal class RecordingLogger private constructor(
 ) : Logger {
     val records: List<LoggedRecord> get() = journal.value
 
-    val messages: List<String> get() = records.map { record -> record.message }
-
     val lines: List<String> get() = records.map { record -> record.line }
 
     constructor(threshold: LogLevel = LogLevel.Trace, failure: (() -> Throwable)? = null) : this(
