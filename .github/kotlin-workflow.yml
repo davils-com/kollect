@@ -23,16 +23,22 @@ gradle:
 check:
   tasks: [check]
   reproducible:
-    clean-tasks: [":kollect-core:clean"]
-    tasks: [":kollect-core:jvmJar"]
-    artifacts: ["kollect-core/build/libs/*.jar"]
+    clean-tasks: [":kollect-core:clean", ":kollect-exposition:clean", ":kollect-otlp:clean", ":kollect-siem:clean"]
+    tasks: [":kollect-core:jvmJar", ":kollect-exposition:jvmJar", ":kollect-otlp:jvmJar", ":kollect-siem:jvmJar"]
+    artifacts:
+      - "kollect-core/build/libs/*.jar"
+      - "kollect-exposition/build/libs/*.jar"
+      - "kollect-otlp/build/libs/*.jar"
+      - "kollect-siem/build/libs/*.jar"
 
 policy:
   # Scheduling, timers and line breaks differ on Windows, and kollect's race and stress tests run real threads, so
-  # develop, main and a tag run there too.
+  # develop, main and a tag run there too. develop also runs on macOS, the only host whose tests reach the macosArm64
+  # target. kotlin-workflow makes it an optional runner there, which runs only the tests of its own platform and holds
+  # nothing up.
   push-develop:
     stages: [check, snapshot]
-    os: [ubuntu-latest, windows-latest]
+    os: [ubuntu-latest, windows-latest, macos-latest]
     overrides:
       check:
         reproducible: { enabled: true }
@@ -54,6 +60,9 @@ publish:
   build-tasks: [assemble]
   tasks:
     - ":kollect-core:publishAllPublicationsToDavilsRepository"
+    - ":kollect-exposition:publishAllPublicationsToDavilsRepository"
+    - ":kollect-otlp:publishAllPublicationsToDavilsRepository"
+    - ":kollect-siem:publishAllPublicationsToDavilsRepository"
 
 snapshot:
   # kollect's own build makes every build without a release tag a snapshot.
@@ -70,13 +79,82 @@ release:
       - path: com/davils/kollect-core-wasm-js
         artifact: kollect-core-wasm-js
         task: ":kollect-core:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/kollect-core-linuxx64
+        artifact: kollect-core-linuxx64
+        task: ":kollect-core:publishLinuxX64PublicationToDavilsRepository"
+      - path: com/davils/kollect-core-macosarm64
+        artifact: kollect-core-macosarm64
+        task: ":kollect-core:publishMacosArm64PublicationToDavilsRepository"
+      - path: com/davils/kollect-core-mingwx64
+        artifact: kollect-core-mingwx64
+        task: ":kollect-core:publishMingwX64PublicationToDavilsRepository"
       - path: com/davils/kollect-core
         artifact: kollect-core
         task: ":kollect-core:publishKotlinMultiplatformPublicationToDavilsRepository"
+      - path: com/davils/kollect-exposition-jvm
+        artifact: kollect-exposition-jvm
+        task: ":kollect-exposition:publishJvmPublicationToDavilsRepository"
+      - path: com/davils/kollect-exposition-wasm-js
+        artifact: kollect-exposition-wasm-js
+        task: ":kollect-exposition:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/kollect-exposition-linuxx64
+        artifact: kollect-exposition-linuxx64
+        task: ":kollect-exposition:publishLinuxX64PublicationToDavilsRepository"
+      - path: com/davils/kollect-exposition-macosarm64
+        artifact: kollect-exposition-macosarm64
+        task: ":kollect-exposition:publishMacosArm64PublicationToDavilsRepository"
+      - path: com/davils/kollect-exposition-mingwx64
+        artifact: kollect-exposition-mingwx64
+        task: ":kollect-exposition:publishMingwX64PublicationToDavilsRepository"
+      - path: com/davils/kollect-exposition
+        artifact: kollect-exposition
+        task: ":kollect-exposition:publishKotlinMultiplatformPublicationToDavilsRepository"
+      - path: com/davils/kollect-otlp-jvm
+        artifact: kollect-otlp-jvm
+        task: ":kollect-otlp:publishJvmPublicationToDavilsRepository"
+      - path: com/davils/kollect-otlp-wasm-js
+        artifact: kollect-otlp-wasm-js
+        task: ":kollect-otlp:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/kollect-otlp-linuxx64
+        artifact: kollect-otlp-linuxx64
+        task: ":kollect-otlp:publishLinuxX64PublicationToDavilsRepository"
+      - path: com/davils/kollect-otlp-macosarm64
+        artifact: kollect-otlp-macosarm64
+        task: ":kollect-otlp:publishMacosArm64PublicationToDavilsRepository"
+      - path: com/davils/kollect-otlp-mingwx64
+        artifact: kollect-otlp-mingwx64
+        task: ":kollect-otlp:publishMingwX64PublicationToDavilsRepository"
+      - path: com/davils/kollect-otlp
+        artifact: kollect-otlp
+        task: ":kollect-otlp:publishKotlinMultiplatformPublicationToDavilsRepository"
+      - path: com/davils/kollect-siem-jvm
+        artifact: kollect-siem-jvm
+        task: ":kollect-siem:publishJvmPublicationToDavilsRepository"
+      - path: com/davils/kollect-siem-wasm-js
+        artifact: kollect-siem-wasm-js
+        task: ":kollect-siem:publishWasmJsPublicationToDavilsRepository"
+      - path: com/davils/kollect-siem-linuxx64
+        artifact: kollect-siem-linuxx64
+        task: ":kollect-siem:publishLinuxX64PublicationToDavilsRepository"
+      - path: com/davils/kollect-siem-macosarm64
+        artifact: kollect-siem-macosarm64
+        task: ":kollect-siem:publishMacosArm64PublicationToDavilsRepository"
+      - path: com/davils/kollect-siem-mingwx64
+        artifact: kollect-siem-mingwx64
+        task: ":kollect-siem:publishMingwX64PublicationToDavilsRepository"
+      - path: com/davils/kollect-siem
+        artifact: kollect-siem
+        task: ":kollect-siem:publishKotlinMultiplatformPublicationToDavilsRepository"
   attest:
     subjects:
       - "kollect-core/build/libs/*.jar"
       - "kollect-core/build/libs/*.klib"
+      - "kollect-exposition/build/libs/*.jar"
+      - "kollect-exposition/build/libs/*.klib"
+      - "kollect-otlp/build/libs/*.jar"
+      - "kollect-otlp/build/libs/*.klib"
+      - "kollect-siem/build/libs/*.jar"
+      - "kollect-siem/build/libs/*.klib"
   github-release:
     enabled: false
 
