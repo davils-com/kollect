@@ -3,35 +3,49 @@
 Binding rules for every agent and every person working in this repository. kollect is the metrics library of Davils:
 meters with bounded cardinality, consistent snapshots, Prometheus and OpenMetrics exposition for Grafana, OTLP/HTTP
 protobuf export and ingestion, SIEM records (ECS JSON lines and CEF), fail-closed health and binders for the JVM,
-coroutines and [konfetti](https://github.com/davils-com/konfetti), for Kotlin on the JVM and on WebAssembly (`wasmJs`),
-built on [Kore](https://github.com/davils-com/kore). It is published under the Apache License 2.0 and is built for
-critical infrastructure, with security and correctness first.
+coroutines and [konfetti](https://github.com/davils-com/konfetti), for Kotlin on the JVM, on WebAssembly (`wasmJs`) and
+on Kotlin/Native, built on [Kore](https://github.com/davils-com/kore). It is published under the Apache License 2.0 and
+is built for critical infrastructure, with security and correctness first.
 
 ## Repository
 
 | Module | Artifact | Purpose |
 |---|---|---|
-| `kollect-core` | `com.davils:kollect-core` | The library: registry, meters, filters, snapshots, Prometheus and OpenMetrics exposition, OTLP encoding and ingestion, SIEM records (ECS JSON lines and CEF), the export pipeline, health, service level objectives, tracing, events, logging and the binders |
-| `build-logic` | - | One convention plugin per concern, composed by `kollect.kotlin-library` for the module and `kollect.root` for the root project; they hold nothing but `plugins { }` and `kreate { }` |
+| `kollect-core` | `com.davils:kollect-core` | Registry, meters, filters, snapshots, health, service level objectives, tracing, events, logging and the binders |
+| `kollect-exposition` | `com.davils:kollect-exposition` | Prometheus and OpenMetrics exposition and `ExpositionLimits` |
+| `kollect-otlp` | `com.davils:kollect-otlp` | OTLP encoding and ingestion, the protobuf codec, `IngestLimits` and, in `otlp.export`, the export pipeline and `ExportLimits` |
+| `kollect-siem` | `com.davils:kollect-siem` | SIEM records (ECS JSON lines and CEF) of snapshots, events and ingestions |
+| `build-logic` | - | One convention plugin per concern, composed by `kollect.kotlin-library` for every module and `kollect.root` for the root project; they hold nothing but `plugins { }` and `kreate { }` |
 
 `kollect-core` builds on `com.davils:kore-core`, `com.davils:kore-kheck`, `com.davils:konfetti-core` and
-`kotlinx-coroutines-core`. The code is ported from the metrics library of an internal Davils project and hardened on
-the way. kollect is one module on purpose: it speaks no HTTP, so every feature works on every target, and there is no
-split into client and server.
+`kotlinx-coroutines-core`. Every format module builds on `kollect-core`; `kollect-siem` also on `kollect-exposition`
+and `kollect-otlp`. The code is ported from the metrics library of an internal Davils project and hardened on the way.
+kollect speaks no HTTP, so every feature works on every target, and there is no split into client and server.
 
-The root package is `com.davils.kollect.core` and the Java module has the same name. It is declared in
-`kollect-core/src/jvmMain/java/module-info.java`, which exports only packages with public API, never an `internal`
-package.
+- **One module per output format.** The core never depends on a format: no import of `com.davils.kollect.exposition`,
+  `.otlp` or `.siem` in `kollect-core`, not even in its tests. A new format is a module of its own.
+- **Packages follow the module.** Each module has its root package, `com.davils.kollect.<module>`, and a Java module of
+  the same name, declared in `src/jvmMain/java/module-info.java`. No package is split across modules.
+- **Shared internals.** Code a format module needs from the core, such as `LogWriter`, `TextRules`, `Decimals`,
+  `BoundedBytes` and the bounds of the limits, stays in an `internal` package of the core, is `public` and marked with
+  Kore's `@DavilsInternal`, and every caller opts in per file. `module-info.java` exports public API packages to
+  everybody and such an `internal` package only with a qualified export to the kollect modules that use it, never to
+  anybody else. The same holds for `kollect-exposition`, whose `internal` package `kollect-siem` uses. Constructors of
+  public values that a format module or its tests must build are `@DavilsInternal public` as well.
+- **Fixtures per module.** Each module keeps the fixtures its tests need in its own `fixture` folder; a fixture used by
+  several modules is copied, never published in a test module.
 
 ## Targets
 
-`kollect-core` is a Kotlin Multiplatform library with two targets: `jvm` and `wasmJs`. The Wasm tests run under
-Node.js.
+Every module is a Kotlin Multiplatform library with the targets `jvm`, `wasmJs`, `linuxX64`, `macosArm64` and
+`mingwX64`. The Wasm tests run under Node.js; the native tests run on the host they target, so macOS covers
+`macosArm64` only in the pipeline.
 
 - Code lives in `src/commonMain/kotlin`. What only the JVM offers, such as `LongAdder` and `ReentrantLock`, hides behind
-  an `internal expect fun` in `<Role>.kt` with its `actual` in `<Role>.jvm.kt` and `<Role>.wasmJs.kt`, and a parity
-  test proves that both targets behave the same. kollect declares no `expect` or `actual` class: they are a Beta
-  language feature.
+  an `internal expect fun` in `<Role>.kt` with its `actual` in `<Role>.jvm.kt`, `<Role>.wasmJs.kt` and
+  `<Role>.native.kt`, and a parity test proves that every target behaves the same. Native runs real threads, so its
+  `actual`s are as safe for concurrency as those of the JVM and `NativeConcurrencyTest` races them. kollect declares
+  no `expect` or `actual` class: they are a Beta language feature.
 - The JVM binder in `src/jvmMain/kotlin` is the only code for one target: it reads the MXBeans of the JDK. Its access
   to the platform lives in one `@DavilsPlatformBinding` object behind the `ManagementReadings` seam.
 - kollect never chooses a dispatcher and never starts a thread or a timer: the exporter and the health registry run on
@@ -84,8 +98,8 @@ baseline, for main and test sources alike. Build scripts and `build-logic` follo
   registry.
   - `kore-kheck` is the one logging dependency of kollect. kollect never depends on `kheck-core` or `kheck-testing`,
     not even in tests: both depend on a released `kollect-core`. Tests use the `RecordingLogger` fixture.
-  - The internal `log` classes of `internal/log` are the only callers of the logger. They make their child loggers
-    once per component.
+  - The internal log classes, `internal/log` of each module and the `*Log` classes of the `internal` packages, are the
+    only callers of the logger. They make their child loggers once per component.
   - Every call goes through the inline functions of `kore-kheck`, so a disabled level never builds a record. Every call
     runs inside `writer.write` or `writer.writeAbout`, which contain and count the failures of the logger.
   - Nothing is logged on a hot path: recording, series lookup, observations, dispatches and spans that succeed and the
@@ -93,13 +107,14 @@ baseline, for main and test sources alike. Build scripts and `build-logic` follo
     exposition or export cycle carries the counts.
   - The logger never runs under a lock. The registry buffers its records, bounded, and writes them once its locks are
     released.
-  - Messages are constant sentences and never interpolated. Field keys come from `LogKeys.kt`; enums are written by
-    name. Text from callers, such as family names, appears only as a field value.
+  - Messages are constant sentences and never interpolated. Field keys come from the `LogKeys.kt` of the module, or of
+    the core for keys several modules share; enums are written by name. Text from callers, such as family names,
+    appears only as a field value.
   - Label values are never logged. Ingestion sources and the messages of failures appear only on opt-in.
     SIEM records are the exception: an ingestion record always carries its `Source`, because attributing senders is
     their purpose.
   - A new observation or a new failure of foreign code gets its log record and a test of its level, logger and fields.
-  - `LoggingCostTest` keeps the disabled path free of allocations.
+  - The `LoggingCostTest` of each module keeps its disabled path free of allocations.
 - **No HTTP.** kollect produces and consumes bytes with a content type and HTTP status codes. Routes, servers, clients
   and TLS belong to the application. No HTTP library, no Ktor, no SNMP.
 
@@ -154,13 +169,15 @@ from configuration and the text of failures. kollect is built so that a mistake 
   family, a Down member or a counted failure, never an exception in the caller.
 - **Randomness is secure by default.** The jitter of retries comes from the `Entropy` of konfetti, which defaults to
   `SecureEntropy` of Kore.
-- **Hide what Java must not reach.** The runtime lives in `internal` packages that `module-info.java` never exports.
+- **Hide what Java must not reach.** The runtime lives in `internal` packages that `module-info.java` never exports,
+  except through a qualified export to another kollect module.
 - **Every sink has an injection test** with hostile text, and every limit has a test at the limit and one past it.
 
 ## Tests
 
 - Kotest `FunSpec` only, Kotest assertions only, no mocking library.
-- Tests live in `src/commonUnitTest/kotlin`, which runs on the JVM and on Wasm, in the package of the code they test.
+- Tests live in `src/commonUnitTest/kotlin` of the module of the code they test, which runs on the JVM, on Wasm and on
+  native, in the package of that code. Tests of native threads live in `src/nativeTest/kotlin`.
   Tests that need real threads or the JDK, such as the race tests of the histogram and the JVM binder, live in
   `src/jvmUnitTest/kotlin`. A `fixture` folder holds at least two files. Test support is never published.
 - Virtual time through the test scheduler of Kotest and the `TestClock` of the fixtures.
@@ -168,8 +185,8 @@ from configuration and the text of failures. kollect is built so that a mistake 
 
 ## Build
 
-- The module applies exactly one plugin, `id("kollect.kotlin-library")`, and declares nothing but its description and
-  its dependencies.
+- Every module applies exactly one plugin, `id("kollect.kotlin-library")`, and declares nothing but its description
+  and its dependencies.
 - `build-logic` holds no Kotlin classes, no tasks and no Gradle API calls beyond reading the version catalog. Every
   plugin configures one concern and applies `kollect.base`:
 
@@ -241,5 +258,5 @@ with `ORG_GRADLE_PROJECT_signingInMemoryKey`, `…KeyId` and `…KeyPassword`.
 ## Git
 
 Work on `develop`, release from `main`. Conventional Commits in English with the module as scope, such as
-`feat(core): ...` or `build: ...`. Small commits, one concern each. Commit only when asked. No `Co-Authored-By`
+`feat(core): ...`, `fix(otlp): ...` or `build: ...`. Small commits, one concern each. Commit only when asked. No `Co-Authored-By`
 trailer and no other attribution to tools or AI assistants.

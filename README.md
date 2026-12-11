@@ -3,15 +3,23 @@
 kollect is the metrics library of Davils: meters with bounded cardinality and consistent snapshots, Prometheus and
 OpenMetrics exposition for Grafana, OTLP/HTTP export and ingestion, SIEM records in ECS and CEF, fail-closed health
 checks and binders for the JVM, coroutines and [konfetti](https://github.com/davils-com/konfetti), for Kotlin on the
-JVM and on WebAssembly (`wasmJs`), built on [Kore](https://github.com/davils-com/kore) for use in critical
-infrastructure. It is published under the [Apache License 2.0](LICENSE).
+JVM, on WebAssembly (`wasmJs`) and on Kotlin/Native, built on [Kore](https://github.com/davils-com/kore) for use in
+critical infrastructure. It is published under the [Apache License 2.0](LICENSE).
 
 | Module | Artifact | What it holds |
 |---|---|---|
-| `kollect-core` | `com.davils:kollect-core` | The registry and its meters, filters, snapshots, Prometheus and OpenMetrics exposition, OTLP encoding and ingestion, SIEM records in ECS and CEF, the export pipeline, health, service level objectives, tracing, events on konfetti topics, structured logging through kore-kheck and the binders for konfetti, coroutines and the JVM |
+| `kollect-core` | `com.davils:kollect-core` | The registry and its meters, filters, snapshots, health, service level objectives, tracing, events on konfetti topics, structured logging through kore-kheck and the binders for konfetti, coroutines and the JVM |
+| `kollect-exposition` | `com.davils:kollect-exposition` | Prometheus 0.0.4 and OpenMetrics 1.0 exposition for Grafana, bounded by `ExpositionLimits` |
+| `kollect-otlp` | `com.davils:kollect-otlp` | OTLP/HTTP protobuf: the encoding and export of snapshots and the bounded ingestion of requests from other senders |
+| `kollect-siem` | `com.davils:kollect-siem` | SIEM records of snapshots, events and ingestions as ECS JSON lines and CEF |
 
-kollect is a Kotlin Multiplatform library for `jvm` and `wasmJs`, written for Kotlin 2.5 or newer. On the JVM it
-requires JDK 25; `kollect-core` is the named Java module `com.davils.kollect.core`. On Wasm it is tested under Node.js.
+Depend on `kollect-core` and on the formats you serve, nothing more: an application that is only scraped by Prometheus
+never ships the protobuf decoder of the OTLP ingestion. Every format module brings `kollect-core` along, and
+`kollect-siem` brings the exposition and OTLP modules whose results it records.
+
+kollect is a Kotlin Multiplatform library for `jvm`, `wasmJs`, `linuxX64`, `macosArm64` and `mingwX64`, written for
+Kotlin 2.5 or newer. On the JVM it requires JDK 25; every module is a named Java module, such as
+`com.davils.kollect.core` and `com.davils.kollect.exposition`. On Wasm it is tested under Node.js.
 
 kollect speaks no HTTP. It writes and reads bytes with a content type and tells you which status to answer with; your
 application owns the routes, the server, the client, authentication and TLS. That keeps every feature available on
@@ -37,11 +45,14 @@ dependencyResolutionManagement {
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation("com.davils:kollect-core:2.1.0")
+    implementation("com.davils:kollect-core:3.0.0")
+    implementation("com.davils:kollect-exposition:3.0.0")
+    implementation("com.davils:kollect-otlp:3.0.0")
+    implementation("com.davils:kollect-siem:3.0.0")
 }
 ```
 
-A Maven build names the JVM artifact directly: `com.davils:kollect-core-jvm`.
+A Maven build names the artifact of its platform directly, such as `com.davils:kollect-core-jvm`.
 
 ## A short tour
 
@@ -66,7 +77,7 @@ A declaration returns a `Registration` that is `Declared`, `Existing` or `Refuse
 start-up that declares something invalid. `with(...)` never fails: beyond the series limit of a family it returns the
 overflow series `otel.metric.overflow="true"`, and for a refused family it returns a meter that records nothing.
 
-Serve the registry to Prometheus from the route of your choice:
+Serve the registry to Prometheus from the route of your choice, with `kollect-exposition`:
 
 ```kotlin
 val exposition = exposition()
@@ -80,8 +91,8 @@ fun scrape(accept: String?): Response {
 }
 ```
 
-Push to an OpenTelemetry Collector, Grafana Alloy or Mimir instead, through a transport you write with your HTTP
-client:
+Push to an OpenTelemetry Collector, Grafana Alloy or Mimir instead, with `kollect-otlp` and a transport you write
+with your HTTP client:
 
 ```kotlin
 val exporter = metricExporter(
@@ -97,7 +108,7 @@ val exporter = metricExporter(
 
 ## SIEM records
 
-The package `com.davils.kollect.core.siem` writes snapshots and the events of kollect as lines a SIEM reads natively:
+The module `kollect-siem`, package `com.davils.kollect.siem`, writes snapshots and the events of kollect as lines a SIEM reads natively:
 ECS JSON lines (Elastic Common Schema, `application/x-ndjson`) or CEF (ArcSight Common Event Format). As with exposition
 and OTLP, kollect hands you bytes with a content type and you ship them to the SIEM. Overflowing families, rejected
 measurements, refused declarations, unreadable families, health that goes Down and OTLP requests that are malformed,
@@ -225,7 +236,7 @@ burn rate checks at most eight windows, and a quantile is determined for points 
 
 kollect writes what happens to its registry, exporters, ingestions, health registries and expositions as structured
 records to a `Logger` of `com.davils:kore-kheck`, the logging API of [Kore](https://github.com/davils-com/kore).
-`kollect-core` depends on `kore-kheck` alone; the application takes the logger from its own
+Every module of kollect logs through `kore-kheck` alone; the application takes the logger from its own
 [kheck](https://github.com/davils-com/kheck) engine. Without a `logging` setting nothing is logged.
 
 ```kotlin

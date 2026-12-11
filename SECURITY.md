@@ -6,8 +6,8 @@ Security fixes are released for the latest minor version of the current major re
 
 | Version | Supported |
 |---------|-----------|
-| 2.1.x   | Yes       |
-| < 2.1   | No        |
+| 3.0.x   | Yes       |
+| < 3.0   | No        |
 
 ## Reporting a Vulnerability
 
@@ -17,7 +17,7 @@ Report it privately through GitHub's
 [private vulnerability reporting](https://github.com/davils-com/kollect/security/advisories/new),
 or by email to development@davils.com.
 
-Please include the affected kollect version and target (JVM or Wasm), a description of the impact, the steps to
+Please include the affected kollect module, version and target (JVM, Wasm or a native target), a description of the impact, the steps to
 reproduce it, ideally as a Kotlin test, and any mitigation you are aware of. We acknowledge a report within three
 working days and agree on a disclosure date with you.
 
@@ -31,6 +31,15 @@ that an attacker controls:
 - the **`Accept` header** of a scrape,
 - **names** that come from configuration, such as the names of meters, label keys and health members,
 - the **failures** that filters, callbacks, indicators, tracers and transports throw, including their messages.
+
+Each input arrives at one module, so an application carries only the surface of the formats it uses:
+
+| Module | Untrusted input it handles |
+|---|---|
+| `kollect-core` | Label values, names from configuration and the failures of foreign code |
+| `kollect-exposition` | The `Accept` header of a scrape and the label values it escapes |
+| `kollect-otlp` | Every byte of an OTLP request handed to an ingestion; the only decoder of untrusted bytes in kollect |
+| `kollect-siem` | The label values, names and sources it escapes into ECS and CEF |
 
 The sinks that must stay safe are the Prometheus and OpenMetrics expositions, the OTLP payloads, the health probes,
 `toString` output and exception messages, the log records written to kheck, the series of other sources in an
@@ -103,7 +112,9 @@ The following are **not** vulnerabilities in kollect:
 - **A snapshot may stall.** A reader waits at most `maximumSnapshotStall` for the writers of a histogram; a family that
   is still busy is reported as `Unreadable` for that snapshot.
 - `@DavilsInternal` is a compile-time opt-in, not an access boundary, and Kotlin `internal` is public in JVM bytecode.
-  `module-info.java` exports no `internal` package of `kollect-core`.
+  The format modules share a few `@DavilsInternal` declarations of `kollect-core` and `kollect-exposition`; their
+  `module-info.java` export those `internal` packages only to the kollect modules that use them, and no `internal`
+  package to anybody else. No guarantee of kollect rests on these declarations being hidden.
 
 ## Verifying a Release
 
