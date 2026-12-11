@@ -108,11 +108,11 @@ internal class IngestStore(
     }
 
     private fun mergeInto(state: SourceState, resources: List<DecodedResource>, now: Instant, counts: IngestCounts) {
-        resources.forEach { resource ->
-            resource.metrics.forEach { metric ->
+        resources.forEach { [instance, metrics] ->
+            metrics.forEach { metric ->
                 metric.points.forEach { point ->
                     counts.record(
-                        applied(state = state, instance = resource.instance, metric = metric, point = point, now = now),
+                        applied(state = state, instance = instance, metric = metric, point = point, now = now),
                     )
                 }
             }
@@ -189,7 +189,10 @@ internal class IngestStore(
         val isRoomy = existing == null && families.size < limits.maximumSeries
         val created = newFamily(metric, kind, point).takeIf { isRoomy }
         created?.let { family -> families[family.name.value] = family }
-        return existing?.takeIf { found -> found.kind == kind && found.unit.ucum == metric.unit } ?: created
+        val matching = existing?.takeIf { [_, foundKind, foundUnit] ->
+            foundKind == kind && foundUnit.ucum == metric.unit
+        }
+        return matching ?: created
     }
 
     private fun newFamily(metric: DecodedMetric, kind: MeterKind, point: DecodedPoint): IngestedFamily? {
@@ -214,7 +217,9 @@ internal class IngestStore(
         point: DecodedPoint,
     ): IngestedFamily? {
         val rule = ruleOf(name)
-        val isMatching = rule?.let { declared -> declared.kind == kind && declared.unit == unit } != false
+        val isMatching = rule?.let { [_, declaredKind, declaredUnit] ->
+            declaredKind == kind && declaredUnit == unit
+        } != false
         val keys = keysFor(name, metric, point)?.takeIf { isMatching } ?: return null
         val isDescribed = TextRules.isValidText(metric.description, limits.maximumStringBytes)
         return IngestedFamily(

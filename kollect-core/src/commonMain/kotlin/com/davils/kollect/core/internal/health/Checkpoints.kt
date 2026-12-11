@@ -29,8 +29,8 @@ internal class Checkpoints(private val start: Instant, private val maximum: Int)
         val oldest = readings.lastOrNull { reading -> now - reading.at >= window }
         readings.addLast(Checkpoint(now, value))
         while (readings.size > maximum) readings.removeFirst()
-        val earlier = oldest ?: return null
-        val seconds = (now - earlier.at).toDouble(DurationUnit.SECONDS)
-        return (value - earlier.value) / seconds
+        val [earlierAt, earlierValue] = oldest ?: return null
+        val seconds = (now - earlierAt).toDouble(DurationUnit.SECONDS)
+        return (value - earlierValue) / seconds
     }
 }

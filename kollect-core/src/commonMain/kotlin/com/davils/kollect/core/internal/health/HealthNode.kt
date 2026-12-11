@@ -25,9 +25,9 @@ internal abstract class HealthNode(val name: String, val impact: Impact) {
     suspend fun evaluate(evaluation: Evaluation, prefix: String): NodeResult {
         val parts = listOf(prefix, name).filter(String::isNotEmpty)
         val path = parts.joinToString(separator = ".")
-        val result = own(evaluation, path)
-        val report = MemberReport(path, result.health.status, result.health.reasons)
-        return NodeResult(capped(result.health), listOf(report) + result.reports)
+        val [health, reports] = own(evaluation, path)
+        val report = MemberReport(path, health.status, health.reasons)
+        return NodeResult(capped(health), listOf(report) + reports)
     }
 
     protected abstract suspend fun own(evaluation: Evaluation, path: String): NodeResult

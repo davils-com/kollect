@@ -48,9 +48,8 @@ internal class ThresholdNode(
     private var checkpoints: OrderedMap<Labels, Checkpoints> = OrderedMap()
 
     override fun judge(family: FamilySnapshot, point: Point, now: Instant): Health {
-        val reading = readingOf(point, now)
-        val value = reading.value
-        val reason = ReasonCode.NotANumber.takeIf { value != null } ?: reading.reason ?: ReasonCode.NoData
+        val [value, readingReason] = readingOf(point, now)
+        val reason = ReasonCode.NotANumber.takeIf { value != null } ?: readingReason ?: ReasonCode.NoData
         if (value == null || value.isNaN()) return unknown(reason)
         return thresholdOf(value)
     }

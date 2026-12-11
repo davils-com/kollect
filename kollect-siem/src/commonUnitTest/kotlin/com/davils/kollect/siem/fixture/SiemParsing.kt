@@ -81,7 +81,7 @@ private fun decodeCef(raw: String): String =
 
 private fun flatten(prefix: String, value: Any?): Map<String, String> {
     if (value !is Map<*, *>) return mapOf(prefix to (value?.toString() ?: NULL_TEXT))
-    return value.entries.fold(emptyMap()) { leaves, (key, child) ->
+    return value.entries.fold(emptyMap()) { leaves, [key, child] ->
         leaves + flatten(prefix = "$prefix.${keyOf(checkNotNull(key))}", value = child)
     }
 }

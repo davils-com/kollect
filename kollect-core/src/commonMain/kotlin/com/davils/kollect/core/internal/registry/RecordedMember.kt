@@ -57,9 +57,9 @@ internal class RecordedMember(
 
     private fun activeSnapshot(now: Instant): FamilySnapshot? {
         val activeDescriptor = active ?: return null
-        val points = core.entries().map { entry ->
-            val count = (entry.meter as? LongTaskCell)?.activeCount ?: 0
-            GaugePoint(labels = entry.labels, start = entry.start, value = count.toDouble(), observedAt = now)
+        val points = core.entries().map { [labels, start, meter] ->
+            val count = (meter as? LongTaskCell)?.activeCount ?: 0
+            GaugePoint(labels = labels, start = start, value = count.toDouble(), observedAt = now)
         }
         return FamilySnapshot(activeDescriptor, Temporality.Cumulative, points)
     }

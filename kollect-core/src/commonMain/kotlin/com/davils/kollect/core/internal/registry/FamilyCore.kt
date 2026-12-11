@@ -97,22 +97,17 @@ internal class FamilyCore<out M>(
     }
 
     private fun overflowCreated(): SeriesEntry<M> {
-        val created = create()
-        val entry = SeriesEntry(
-            labels = Labels.OVERFLOW,
-            start = context.clock.now(),
-            meter = created.meter,
-            cell = created.cell,
-        )
+        val [meter, cell] = create()
+        val entry = SeriesEntry(labels = Labels.OVERFLOW, start = context.clock.now(), meter = meter, cell = cell)
         overflow = entry
         sorted = null
         return entry
     }
 
     private fun entryOf(key: SeriesKey): SeriesEntry<M> {
-        val created = create()
+        val [meter, cell] = create()
         val labels = Labels(descriptor.labelKeys, key.values)
-        return SeriesEntry(labels = labels, start = context.clock.now(), meter = created.meter, cell = created.cell)
+        return SeriesEntry(labels = labels, start = context.clock.now(), meter = meter, cell = cell)
     }
 
     private fun forget() {

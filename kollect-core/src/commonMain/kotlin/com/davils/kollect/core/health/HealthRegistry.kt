@@ -96,8 +96,8 @@ public class HealthRegistry internal constructor(
             checks = Semaphore(limits.maximumConcurrentChecks),
             log = log,
         )
-        val result = root.evaluate(evaluation, prefix = "")
-        val report = HealthReport(result.health.status, now, result.reports.drop(1))
+        val [health, reports] = root.evaluate(evaluation, prefix = "")
+        val report = HealthReport(health.status, now, reports.drop(1))
         events?.evaluated(report)
         log.evaluated(report)
         return report
