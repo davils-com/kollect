@@ -5,12 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## 2.1.0 - 2026-12-07
+## 3.0.0 - 2026-12-11
 
 ### Added
 
-- **SIEM records** in the new package `com.davils.kollect.core.siem`: snapshots and the events of kollect as lines a
-  SIEM reads natively, as bytes with a content type that the application ships.
+- **Kotlin/Native.** Every module is published for `linuxX64`, `macosArm64` and `mingwX64` besides `jvm` and
+  `wasmJs`. The striped counters count with atomics on native, where recording runs on real threads, and a native
+  race test checks counters, histograms and the series limit under eight concurrent workers. The binder of the JVM
+  stays on the JVM.
+- **SIEM records** in the new module `kollect-siem`, package `com.davils.kollect.siem`: snapshots and the events of
+  kollect as lines a SIEM reads natively, as bytes with a content type that the application ships.
   - `siemEncoder { device = Device(vendor, product, version) }` builds a `SiemEncoder` with the device the records
     claim to come from, `ExpositionLimits`, `LabelRedaction` (sensitive labels as `****` by default) and a `logging`
     setting that logs to the child `siem` of its logger: one debug record per written snapshot, a warning when
@@ -20,7 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `SiemFormat.Ecs` writes Elastic Common Schema 9.6.0 as JSON lines (`application/x-ndjson`) with `@timestamp`,
     `event.*`, `observer.*`, `labels` and the fields of kollect under `kollect`; `SiemFormat.Cef` writes ArcSight
     Common Event Format records (`text/plain; charset=utf-8`) with the device in the header and `rt` and
-    `kollect.*` keys in the extension. One record per line, identical on the JVM and on Wasm.
+    `kollect.*` keys in the extension. One record per line, identical on every target.
   - `encode(format, snapshot)` writes one record per point and returns an `ExpositionResult`; `encode` of a
     `RegistryEvent`, a `HealthEvent` or an `Ingestion` with its `Source` writes one record with an action and a
     severity from 0 to 10 and returns a `Payload`. An ingestion record always carries the `Source`, because
@@ -33,10 +37,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **kollect is built with Kotlin 2.5.0** and compiled with language and API version 2.5, so it needs Kotlin 2.5 or
-  newer. It ships with Kore 3.2.0, konfetti 2.0.0 and kotlinx-coroutines 1.11.0, is built with Kreate 5.7.2 and
-  Gradle 9.9.3, and the pipeline runs kotlin-workflow 1.2.2. The Wasm tests run on Node.js 24.22.1, the default of
-  Kotlin 2.5.0.
+- **Breaking: the output formats moved out of `kollect-core` into modules of their own**, so an application ships only
+  the formats it serves; one that is only scraped never carries the protobuf decoder of the OTLP ingestion.
+  `kollect-core` keeps the registry, meters, filters, snapshots, health, service level objectives, tracing, events,
+  logging and the binders. `com.davils:kollect-exposition` holds the Prometheus and OpenMetrics exposition,
+  `com.davils:kollect-otlp` the OTLP encoding, ingestion and export, and `com.davils:kollect-siem` the SIEM records;
+  each brings `kollect-core` along. Java forbids a package in two modules, so the moved packages are renamed, see the
+  migration. Their behaviour, limits and log records are those of 2.0.0.
+- **The limits of a format moved with it.** `ExpositionLimits` and `expositionLimits` live in
+  `com.davils.kollect.exposition`, `IngestLimits` and `ingestLimits` in `com.davils.kollect.otlp`, and `ExportLimits`
+  and `exportLimits` in `com.davils.kollect.otlp.export`. `RegistryLimits` and `HealthLimits` stay in
+  `com.davils.kollect.core.limit`.
+- **The snapshot types, events and results can be built by the kollect modules.** Their constructors and a few
+  helpers of `kollect-core` are public and marked `@DavilsInternal` of Kore, which needs an explicit opt-in and is no
+  stable API. Each `module-info.java` exports its `internal` packages only to the kollect modules that use them.
+- **kollect is built with Kotlin 2.5.0** and compiled with language version 2.5 and API version 2.4, so it needs
+  Kotlin 2.5 or newer. It ships with Kore 3.4.1, konfetti 2.1.1 and kotlinx-coroutines 1.11.0, is built with
+  Kreate 5.10.0 and Gradle 9.9.4, and the pipeline runs kotlin-workflow 2.0.3, with macOS as an optional runner on
+  `develop`. The Wasm tests run on Node.js 24.22.1, the default of Kotlin 2.5.0.
+
+### Migration
+
+Add the modules of the formats you use and change the imports:
+
+| Before | Artifact | After |
+|---|---|---|
+| `com.davils.kollect.core.exposition` | `com.davils:kollect-exposition` | `com.davils.kollect.exposition` |
+| `com.davils.kollect.core.limit.ExpositionLimits`, `expositionLimits` | `com.davils:kollect-exposition` | `com.davils.kollect.exposition` |
+| `com.davils.kollect.core.otlp` | `com.davils:kollect-otlp` | `com.davils.kollect.otlp` |
+| `com.davils.kollect.core.limit.IngestLimits`, `ingestLimits` | `com.davils:kollect-otlp` | `com.davils.kollect.otlp` |
+| `com.davils.kollect.core.export` | `com.davils:kollect-otlp` | `com.davils.kollect.otlp.export` |
+| `com.davils.kollect.core.limit.ExportLimits`, `exportLimits` | `com.davils:kollect-otlp` | `com.davils.kollect.otlp.export` |
+
+The Java modules are `com.davils.kollect.exposition`, `com.davils.kollect.otlp` and `com.davils.kollect.siem`; each
+requires `com.davils.kollect.core` transitively.
 
 ## 2.0.0 - 2026-12-06
 
