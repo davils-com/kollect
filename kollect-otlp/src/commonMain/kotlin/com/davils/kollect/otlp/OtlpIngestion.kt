@@ -107,8 +107,8 @@ public class OtlpIngestion internal constructor(
     }
 
     /**
-     * Takes a snapshot of every series the ingestion holds, for an [com.davils.kollect.exposition.Exposition]
-     * to write after the snapshot of the registry.
+     * Takes a snapshot of every series the ingestion holds, for an exposition of `kollect-exposition` to write after
+     * the snapshot of the registry.
      *
      * @return the snapshot.
      * @since 1.0.0
