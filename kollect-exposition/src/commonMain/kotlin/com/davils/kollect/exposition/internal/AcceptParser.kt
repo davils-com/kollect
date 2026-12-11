@@ -67,7 +67,7 @@ internal object AcceptParser {
         return quality?.takeIf { written -> written in 0.0..1.0 }
     }
 
-    private fun MediaRange.parameter(name: String): String? = parameters.firstOrNull { (key, _) -> key == name }?.second
+    private fun MediaRange.parameter(name: String): String? = parameters.firstOrNull { [key, _] -> key == name }?.second
 
     private data class MediaRange(val type: String, val parameters: List<Pair<String, String>>, val quality: Double)
 }

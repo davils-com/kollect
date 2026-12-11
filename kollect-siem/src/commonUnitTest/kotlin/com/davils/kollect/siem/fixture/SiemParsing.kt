@@ -34,7 +34,7 @@ internal fun jsonValue(document: Any?, path: String): Any? =
 
 internal fun jsonKeyPaths(value: Any?, prefix: String = ""): List<String> {
     if (value !is Map<*, *>) return emptyList()
-    return value.entries.flatMap { (key, child) ->
+    return value.entries.flatMap { [key, child] ->
         val path = "$prefix${keyOf(checkNotNull(key))}"
         listOf(path) + jsonKeyPaths(value = child, prefix = "$path.")
     }

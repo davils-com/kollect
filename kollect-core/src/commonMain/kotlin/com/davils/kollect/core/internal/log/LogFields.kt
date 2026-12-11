@@ -69,7 +69,7 @@ internal fun LogEventBuilder.descriptor(descriptor: Descriptor) {
 @DavilsInternal
 public fun <E : Enum<E>> LogEventBuilder.counts(name: String, counts: Map<E, Long>) {
     group(name) {
-        counts.forEach { (key, count) -> field(name = key.name, value = count) }
+        counts.forEach { [key, count] -> field(name = key.name, value = count) }
     }
 }
 

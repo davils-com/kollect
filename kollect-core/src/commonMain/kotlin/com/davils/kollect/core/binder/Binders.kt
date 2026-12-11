@@ -68,7 +68,7 @@ private fun ObservationSink.report(family: BusFamily, reader: BusReader) {
         }
 
         is BusFamily.Consumer -> snapshot.topics.forEach { topic ->
-            topic.consumers.forEach { (consumer, metrics) ->
+            topic.consumers.forEach { [consumer, metrics] ->
                 observe(family.read(metrics).toDouble(), topic.name.value, consumer.value)
             }
         }

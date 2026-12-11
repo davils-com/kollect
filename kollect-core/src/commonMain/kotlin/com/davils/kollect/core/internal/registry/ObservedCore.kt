@@ -63,7 +63,7 @@ internal class ObservedCore(
 
     private fun snapshotOf(sink: ObservedSink, now: Instant): FamilySnapshot {
         val next = OrderedMap<SeriesKey, ObservedState>()
-        val points = sink.observed.entries.map { (key, value) ->
+        val points = sink.observed.entries.map { [key, value] ->
             val state = stateOf(states[key], value, now)
             next[key] = state
             pointOf(labels = Labels(descriptor.labelKeys, key.values), state = state, value = value, now = now)

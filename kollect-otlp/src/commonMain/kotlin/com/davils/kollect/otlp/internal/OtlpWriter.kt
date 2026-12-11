@@ -47,7 +47,7 @@ internal class OtlpWriter(private val resource: Resource, private val limits: Ex
     fun write(snapshot: MetricsSnapshot): OtlpBatch {
         val time = nanosOf(snapshot.timestamp)
         val metrics = snapshot.families.flatMap { family -> metricsOf(family, time) }
-        val (fitting, oversized) = metrics.partition { metric -> metric.bytes.size <= budget() }
+        val [fitting, oversized] = metrics.partition { metric -> metric.bytes.size <= budget() }
         val requests = packed(fitting)
         return OtlpBatch(
             payloads = requests.map(::payloadOf),
@@ -80,7 +80,7 @@ internal class OtlpWriter(private val resource: Resource, private val limits: Ex
         val writer = ProtoWriter()
         writer.message(OtlpFields.REQUEST_RESOURCE_METRICS) {
             message(OtlpFields.RESOURCE_METRICS_RESOURCE) {
-                resource.attributes.forEach { (key, value) ->
+                resource.attributes.forEach { [key, value] ->
                     attribute(
                         field = OtlpFields.RESOURCE_ATTRIBUTES,
                         key = key,

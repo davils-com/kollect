@@ -346,7 +346,7 @@ class EventEncodingTest : FunSpec({
     }
 
     test("writes the kind and the detail of every refusal") {
-        REFUSALS.forEach { (refusal, kind, detail) ->
+        REFUSALS.forEach { [refusal, kind, detail] ->
             val expected = listOfNotNull(REFUSAL_KIND to kind, detail?.let { value -> REFUSAL_DETAIL to value })
             SiemFormat.entries.forEach { format ->
                 val payload = encoder.encode(format = format, event = detailOf(refusal), at = AT)

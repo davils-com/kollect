@@ -101,7 +101,7 @@ class DecodingTest : FunSpec({
             THREE to NOW_NANOS - THREE_NANOS,
             1.0 to NOW_NANOS - 2L,
             HALF to NOW_NANOS - 1L,
-        ).forEach { (value, time) ->
+        ).forEach { [value, time] ->
             val body = requestWithResource(resource = {}) {
                 metric(
                     ITEMS,

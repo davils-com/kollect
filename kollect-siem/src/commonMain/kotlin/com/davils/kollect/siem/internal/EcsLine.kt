@@ -55,7 +55,7 @@ internal object EcsLine {
 
     private fun labelsMember(record: SiemRecord): String? {
         if (record.labels.isEmpty()) return null
-        val members = record.labels.map { (key, value) ->
+        val members = record.labels.map { [key, value] ->
             member(key = SiemEscaping.ecsLabelKey(key), value = text(value))
         }
         return member(key = "labels", value = objectOf(members))

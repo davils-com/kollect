@@ -72,7 +72,7 @@ internal class ProtoReader(
     fun double(): Double = Double.fromBits(fixed64())
 
     fun string(maximumBytes: Int): String {
-        val (from, until) = window()
+        val [from, until] = window()
         if (until - from > maximumBytes) throw Malformed("a string is longer than its limit")
         val decoded = isolated {
             bytes.decodeToString(
@@ -86,13 +86,13 @@ internal class ProtoReader(
 
     fun message(): ProtoReader {
         if (depth >= HARD_DEPTH) throw Malformed("messages nest too deep")
-        val (from, until) = window()
+        val [from, until] = window()
         return ProtoReader(bytes = bytes, position = from, limit = until, budget = budget, depth = depth + 1)
     }
 
     fun packedFixed64(maximumCount: Int): List<Long> {
         if (wireType == WireType.FIXED64) return listOf(rawFixed64())
-        val (from, until) = window()
+        val [from, until] = window()
         val length = until - from
         val isAligned = length % BYTES_PER_LONG == 0
         if (!isAligned || length / BYTES_PER_LONG > maximumCount) throw Malformed("a packed field is too long")

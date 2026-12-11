@@ -27,14 +27,14 @@ import kotlin.time.Instant
 internal object Expiry {
     fun expire(state: SourceState, now: Instant, limits: IngestLimits, kindOf: (String) -> MeterKind?) {
         val series = OrderedMap<SeriesId, SeriesState>()
-        state.series.entries.forEach { (id, current) ->
+        state.series.entries.forEach { [id, current] ->
             val isSilent = current.lastSeen < now - limits.instanceExpiry
             if (!isSilent) series[id] = current
             if (isSilent && isAccumulating(kindOf(id.family))) retire(state, id, current)
         }
         state.series = series
         val retired = OrderedMap<SeriesId, SeriesState>()
-        state.retired.entries.forEach { (id, base) ->
+        state.retired.entries.forEach { [id, base] ->
             val isRecent = base.lastSeen >= now - limits.seriesExpiry
             val isLive = isRecent || series.keys.any { live -> live.retiredId == id }
             if (isLive) retired[id] = base

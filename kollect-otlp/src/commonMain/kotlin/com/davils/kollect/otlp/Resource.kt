@@ -37,7 +37,7 @@ public class Resource internal constructor(attributes: List<Pair<String, String>
      *
      * @since 1.0.0
      */
-    public val attributes: List<Pair<String, String>> = attributes.sortedBy { (key, _) -> key }.immutableList()
+    public val attributes: List<Pair<String, String>> = attributes.sortedBy { [key, _] -> key }.immutableList()
 
     /**
      * Returns the value of the attribute [key], or null if the resource has none.
@@ -46,7 +46,7 @@ public class Resource internal constructor(attributes: List<Pair<String, String>
      * @return the value, or null.
      * @since 1.0.0
      */
-    public operator fun get(key: String): String? = attributes.firstOrNull { (name, _) -> name == key }?.second
+    public operator fun get(key: String): String? = attributes.firstOrNull { [name, _] -> name == key }?.second
 
     /**
      * Tells whether [other] has the same attributes.
@@ -74,5 +74,5 @@ public class Resource internal constructor(attributes: List<Pair<String, String>
     override fun toString(): String = attributes.joinToString(
         prefix = "Resource(",
         postfix = ")",
-    ) { (key, value) -> "$key=${SafeText.quoted(value)}" }
+    ) { [key, value] -> "$key=${SafeText.quoted(value)}" }
 }

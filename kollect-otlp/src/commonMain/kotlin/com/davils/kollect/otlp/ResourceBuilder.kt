@@ -63,7 +63,7 @@ public class ResourceBuilder internal constructor() {
      */
     public fun attribute(key: String, value: String) {
         require(key in allowed) { "The attribute ${SafeText.quoted(key)} is not allowed" }
-        require(added.none { (name, _) -> name == key }) { "The attribute ${SafeText.quoted(key)} is already added" }
+        require(added.none { [name, _] -> name == key }) { "The attribute ${SafeText.quoted(key)} is already added" }
         require(
             TextRules.isValidText(value, MAXIMUM_VALUE_LENGTH),
         ) { "The value of ${SafeText.quoted(key)} is invalid" }

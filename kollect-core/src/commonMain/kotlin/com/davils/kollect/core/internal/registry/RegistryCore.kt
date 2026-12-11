@@ -87,7 +87,7 @@ internal class RegistryCore(val context: RegistryContext, filters: List<MeterFil
     fun close() {
         guard.locked {
             isClosed = true
-            members.entries.forEach { (_, member) -> context.budget.release(member.held()) }
+            members.entries.forEach { [_, member] -> context.budget.release(member.held()) }
             members = OrderedMap()
             claims = OrderedMap()
         }
@@ -96,7 +96,7 @@ internal class RegistryCore(val context: RegistryContext, filters: List<MeterFil
 
     fun collect(): MetricsSnapshot {
         val now = context.clock.now()
-        val current = guard.locked { members.entries.map { (_, member) -> member } }
+        val current = guard.locked { members.entries.map { [_, member] -> member } }
         val collected = current.map { member -> member.collect(now) }
         val all = collected.flatMap(Collected::families)
         val families = all.sortedWith { first, second -> first.descriptor.name.compareTo(second.descriptor.name) }
@@ -222,9 +222,9 @@ internal class RegistryCore(val context: RegistryContext, filters: List<MeterFil
 
     private fun compact() {
         val compactedMembers = OrderedMap<MetricName, Member>()
-        members.entries.forEach { (name, member) -> compactedMembers[name] = member }
+        members.entries.forEach { [name, member] -> compactedMembers[name] = member }
         val compactedClaims = OrderedMap<String, Descriptor>()
-        claims.entries.forEach { (claim, owner) -> compactedClaims[claim] = owner }
+        claims.entries.forEach { [claim, owner] -> compactedClaims[claim] = owner }
         members = compactedMembers
         claims = compactedClaims
         tombstones = 0

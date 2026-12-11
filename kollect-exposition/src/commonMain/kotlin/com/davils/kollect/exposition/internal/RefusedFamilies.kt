@@ -52,6 +52,6 @@ public fun LogEventBuilder.refusedFamilyFields(refused: List<RefusedFamily>) {
     val problems = refused.groupingBy { family -> family.problem }.eachCount()
     val names = refused.take(MAXIMUM_NAMES).map { family -> LogValue.Text(family.name.value) }
     field(name = COUNT_KEY, value = refused.size)
-    counts(PROBLEMS_KEY, problems.mapValues { (_, count) -> count.toLong() })
+    counts(PROBLEMS_KEY, problems.mapValues { [_, count] -> count.toLong() })
     field(name = REFUSED_FAMILIES_KEY, value = LogValue.Items(names))
 }

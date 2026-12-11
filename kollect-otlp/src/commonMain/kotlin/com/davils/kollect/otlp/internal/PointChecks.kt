@@ -30,7 +30,7 @@ import kotlin.time.Instant
 internal class PointChecks(private val limits: IngestLimits) {
     fun keysOf(point: DecodedPoint): List<LabelKey>? {
         val attributes = point.attributes ?: return null
-        val keys = attributes.map { (key, _) -> LabelKey.ofOrNull(key) }
+        val keys = attributes.map { [key, _] -> LabelKey.ofOrNull(key) }
         val isValid = keys.all { key -> key != null && !key.isReserved && key != SOURCE_KEY }
         val sorted = keys.filterNotNull().sorted()
         return sorted.takeIf { isValid && sorted.distinct().size == sorted.size }
@@ -41,12 +41,12 @@ internal class PointChecks(private val limits: IngestLimits) {
 
     fun valuesOf(family: IngestedFamily, point: DecodedPoint): List<String> {
         val attributes = point.attributes.orEmpty()
-        return family.keys.map { key -> attributes.first { (name, _) -> name == key.value }.second }
+        return family.keys.map { key -> attributes.first { [name, _] -> name == key.value }.second }
     }
 
     private fun labelRejectionOf(family: IngestedFamily, point: DecodedPoint): IngestRejection? {
         val keys = keysOf(point)
-        val areValuesValid = point.attributes.orEmpty().all { (_, value) ->
+        val areValuesValid = point.attributes.orEmpty().all { [_, value] ->
             TextRules.isValidText(
                 value,
                 limits.maximumStringBytes,
@@ -73,7 +73,7 @@ internal class PointChecks(private val limits: IngestLimits) {
 
     private fun isValidHistogram(point: DecodedPoint): Boolean {
         val bounds = point.bounds
-        val isIncreasing = bounds.all(Double::isFinite) && bounds.zipWithNext().all { (lower, upper) -> lower < upper }
+        val isIncreasing = bounds.all(Double::isFinite) && bounds.zipWithNext().all { [lower, upper] -> lower < upper }
         val areCountsValid = point.buckets.size == bounds.size + 1 && point.buckets.all { count -> count >= 0L }
         return isIncreasing && areCountsValid && point.sum.isFinite() && isSummedTo(point.buckets, point.count)
     }

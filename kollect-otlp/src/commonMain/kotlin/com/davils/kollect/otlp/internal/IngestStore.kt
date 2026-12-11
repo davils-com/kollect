@@ -81,7 +81,7 @@ internal class IngestStore(
 
     fun snapshot(now: Instant): MetricsSnapshot = guard.locked {
         expire(now)
-        IngestSnapshots.of(now, families.entries.map { (_, family) -> family }, sources.entries)
+        IngestSnapshots.of(now, families.entries.map { [_, family] -> family }, sources.entries)
     }
 
     private fun admitted(source: String, now: Instant, points: Int): SourceState? {
@@ -265,7 +265,7 @@ internal class IngestStore(
     private fun rebuildSources(now: Instant?, without: String?) {
         val rebuilt = OrderedMap<String, SourceState>()
         var count = 0
-        sources.entries.forEach { (name, state) ->
+        sources.entries.forEach { [name, state] ->
             if (name != without && now != null) Expiry.expire(state, now, limits) { family -> families[family]?.kind }
             val isKept = name != without && state.size > 0
             if (isKept) rebuilt[name] = state
@@ -278,7 +278,7 @@ internal class IngestStore(
 
     private fun rebuildFamilies() {
         val used = OrderedSet<String>()
-        sources.entries.forEach { (_, state) ->
+        sources.entries.forEach { [_, state] ->
             (state.series.keys + state.retired.keys).forEach { id ->
                 used.add(
                     id.family,
@@ -286,7 +286,7 @@ internal class IngestStore(
             }
         }
         val rebuilt = OrderedMap<String, IngestedFamily>()
-        families.entries.forEach { (name, family) -> if (name in used) rebuilt[name] = family }
+        families.entries.forEach { [name, family] -> if (name in used) rebuilt[name] = family }
         families = rebuilt
     }
 

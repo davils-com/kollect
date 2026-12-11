@@ -56,7 +56,7 @@ internal fun ProtoWriter.gauge(points: ProtoWriter.() -> Unit) {
 
 internal fun ProtoWriter.number(point: NumberSpec) {
     message(OtlpFields.DATA_POINTS) {
-        point.attributes.forEach { (key, value) -> attribute(OtlpFields.NUMBER_ATTRIBUTES, key, value) }
+        point.attributes.forEach { [key, value] -> attribute(OtlpFields.NUMBER_ATTRIBUTES, key, value) }
         fixed64(OtlpFields.NUMBER_START, point.start)
         fixed64(OtlpFields.NUMBER_TIME, point.time)
         double(OtlpFields.NUMBER_DOUBLE, point.value)
@@ -67,7 +67,7 @@ internal fun ProtoWriter.number(point: NumberSpec) {
 internal fun ProtoWriter.histogram(temporality: Long, point: HistogramSpec) {
     message(OtlpFields.METRIC_HISTOGRAM) {
         message(OtlpFields.DATA_POINTS) {
-            point.attributes.forEach { (key, value) -> attribute(OtlpFields.HISTOGRAM_ATTRIBUTES, key, value) }
+            point.attributes.forEach { [key, value] -> attribute(OtlpFields.HISTOGRAM_ATTRIBUTES, key, value) }
             fixed64(OtlpFields.HISTOGRAM_START, point.start)
             fixed64(OtlpFields.HISTOGRAM_TIME, point.time)
             fixed64(OtlpFields.HISTOGRAM_COUNT, point.count)

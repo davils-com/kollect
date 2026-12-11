@@ -87,7 +87,7 @@ internal class JvmBinder(private val registry: MeterRegistry, private val readin
                 "jvm.thread.daemon",
             ),
         ) {
-            val (all, daemons) = readings.threads()
+            val [all, daemons] = readings.threads()
             observe(daemons.toDouble(), "true")
             observe((all - daemons).toDouble(), "false")
         },
@@ -131,10 +131,10 @@ internal class JvmBinder(private val registry: MeterRegistry, private val readin
         val unit = MeasureUnit.annotation("file_descriptor")
         return listOf(
             registry.observedUpDownCounter("jvm.file_descriptor.count", describe("The open file descriptors.", unit)) {
-                readings.fileDescriptors()?.let { (open, _) -> observe(open.toDouble()) }
+                readings.fileDescriptors()?.let { [open, _] -> observe(open.toDouble()) }
             },
             registry.observedUpDownCounter("jvm.file_descriptor.limit", describe("The most file descriptors.", unit)) {
-                readings.fileDescriptors()?.let { (_, limit) -> observe(limit.toDouble()) }
+                readings.fileDescriptors()?.let { [_, limit] -> observe(limit.toDouble()) }
             },
         )
     }

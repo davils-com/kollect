@@ -76,7 +76,7 @@ internal class FamilyCore<out M>(
     fun entries(): List<SeriesEntry<M>> = guard.locked { sorted ?: sortedEntries().also { sorted = it } }
 
     private fun sortedEntries(): List<SeriesEntry<M>> {
-        val live = series.entries.map { (_, entry) -> entry }
+        val live = series.entries.map { [_, entry] -> entry }
         return (live + listOfNotNull(overflow)).sortedBy(SeriesEntry<M>::labels)
     }
 
@@ -123,7 +123,7 @@ internal class FamilyCore<out M>(
 
     private fun compact() {
         val compacted = OrderedMap<SeriesKey, SeriesEntry<M>>()
-        series.entries.forEach { (key, entry) -> compacted[key] = entry }
+        series.entries.forEach { [key, entry] -> compacted[key] = entry }
         series = compacted
         tombstones = 0
     }

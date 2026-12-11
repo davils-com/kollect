@@ -135,7 +135,7 @@ public class ExplicitBounds private constructor(public val values: List<Double>)
 
         private fun problemOf(values: List<Double>): String? {
             if (!values.all(Double::isFinite)) return "finite"
-            val isIncreasing = values.zipWithNext().all { (lower, upper) -> lower < upper }
+            val isIncreasing = values.zipWithNext().all { [lower, upper] -> lower < upper }
             return "strictly increasing".takeUnless { isIncreasing }
         }
     }

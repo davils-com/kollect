@@ -52,7 +52,7 @@ internal class FamilyRenderer(format: ExpositionFormat, private val redaction: L
         val labelled = family.points.zip(labelTexts.filterNotNull())
         val text = buildString {
             header(descriptor)
-            labelled.forEach { (point, labels) -> samples(descriptor, point, labels) }
+            labelled.forEach { [point, labels] -> samples(descriptor, point, labels) }
         }
         return Rendered(text = text, problem = null, series = family.points.size)
     }

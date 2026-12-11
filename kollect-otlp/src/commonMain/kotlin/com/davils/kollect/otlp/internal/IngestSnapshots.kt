@@ -36,14 +36,14 @@ import kotlin.time.Instant
 internal object IngestSnapshots {
     fun of(now: Instant, families: List<IngestedFamily>, sources: List<Pair<String, SourceState>>): MetricsSnapshot {
         val groups = OrderedMap<SeriesId, MutableList<SeriesState>>()
-        sources.forEach { (source, state) ->
+        sources.forEach { [source, state] ->
             val all = state.series.entries + state.retired.entries
-            all.forEach { (id, series) ->
+            all.forEach { [id, series] ->
                 val group = SeriesId(family = id.family, instance = source, values = id.values)
                 groups.getOrPut(group) { mutableListOf() }.add(series)
             }
         }
-        val byFamily = groups.entries.groupBy { (id, _) -> id.family }
+        val byFamily = groups.entries.groupBy { [id, _] -> id.family }
         val ordered = families.sortedWith { first, second -> first.name.compareTo(second.name) }
         val snapshots = ordered.map { family ->
             familyOf(family, byFamily[family.name.value].orEmpty())
@@ -60,7 +60,7 @@ internal object IngestSnapshots {
             labelKeys = listOf(PointChecks.SOURCE_KEY) + family.keys,
             bounds = family.bounds?.let(ExplicitBounds::of),
         )
-        val points = groups.map { (id, series) ->
+        val points = groups.map { [id, series] ->
             pointOf(
                 family.kind,
                 Labels(descriptor.labelKeys, listOf(id.instance) + id.values),

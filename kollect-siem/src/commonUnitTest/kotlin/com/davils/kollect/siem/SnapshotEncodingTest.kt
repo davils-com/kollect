@@ -128,8 +128,8 @@ private val CEF_GAUGE_KEYS: List<String> = listOf(
 )
 
 private fun labelsOf(vararg pairs: Pair<String, String>): Labels {
-    val keys = pairs.map { (key, _) -> LabelKey.of(key) }
-    return Labels(keys, pairs.map { (_, value) -> value })
+    val keys = pairs.map { [key, _] -> LabelKey.of(key) }
+    return Labels(keys, pairs.map { [_, value] -> value })
 }
 
 private fun descriptorOf(
