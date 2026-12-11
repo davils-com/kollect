@@ -44,6 +44,16 @@ private fun MetricsSnapshot.pointsNamed(name: String): List<Point> {
     return family.shouldNotBeNull().points
 }
 
+private fun MetricsSnapshot.latency(): HistogramPoint {
+    val point = pointsNamed(LATENCY).single()
+    return point.shouldBeInstanceOf<HistogramPoint>()
+}
+
+private fun MetricsSnapshot.requests(): SumPoint {
+    val point = pointsNamed(REQUESTS).single()
+    return point.shouldBeInstanceOf<SumPoint>()
+}
+
 private suspend fun onWorkers(work: (Int) -> Unit) {
     withContext(Dispatchers.Default) {
         coroutineScope { repeat(WORKERS) { worker -> launch { work(worker) } } }
@@ -55,8 +65,7 @@ class NativeConcurrencyTest : FunSpec({
         val registry = meterRegistry()
         val counter = registry.counter(REQUESTS).orThrow().meter
         onWorkers { repeat(RECORDS) { counter.increment() } }
-        val point = registry.snapshot().pointsNamed(REQUESTS).single()
-        point.shouldBeInstanceOf<SumPoint>().value shouldBe (WORKERS * RECORDS).toDouble()
+        registry.snapshot().requests().value shouldBe (WORKERS * RECORDS).toDouble()
     }
 
     test("a histogram stays consistent while many threads record") {
@@ -64,10 +73,10 @@ class NativeConcurrencyTest : FunSpec({
         val histogram = registry.histogram(LATENCY) { bounds = ExplicitBounds.of(1.0, 2.0) }.orThrow().meter
         onWorkers { worker ->
             repeat(RECORDS) { index -> histogram.record(((worker + index) % VALUES).toDouble()) }
-            val point = registry.snapshot().pointsNamed(LATENCY).single().shouldBeInstanceOf<HistogramPoint>()
+            val point = registry.snapshot().latency()
             point.bucketCounts.sum() shouldBe point.count
         }
-        val final = registry.snapshot().pointsNamed(LATENCY).single().shouldBeInstanceOf<HistogramPoint>()
+        val final = registry.snapshot().latency()
         final.count shouldBe (WORKERS * RECORDS).toLong()
         final.bucketCounts.sum() shouldBe final.count
     }
