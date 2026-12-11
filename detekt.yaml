@@ -32,6 +32,7 @@ comments:
       - '**/integrationTest/**'
       - '**/commonUnitTest/**'
       - '**/jvmUnitTest/**'
+      - '**/nativeTest/**'
       - '**/commonIntegrationTest/**'
       - '**/jvmIntegrationTest/**'
     searchInNestedClass: true
