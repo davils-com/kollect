@@ -24,11 +24,12 @@ import com.davils.kore.core.validation.ValidationScope
 import com.davils.kore.kheck.Logger
 
 /**
- * The validated logging settings of a registry, an exporter, an ingestion, a health registry or an exposition, built
- * by [metricLogging].
+ * The validated logging settings of a registry, an exporter, an ingestion, a health registry, an exposition or a span
+ * recorder, built by [metricLogging].
  *
  * A component writes what happens in it to the children of [logger]: `registry`, `binders`, `export`, `ingest`,
- * `health` and `exposition`. Values of meters, label values, payloads and the bodies of requests are never logged.
+ * `health`, `exposition` and `trace`. Values of meters, label values, spans, payloads and the bodies of requests are
+ * never logged.
  * The ids of ingestion sources and the messages of failures reach the log only when the matching setting asks for
  * them. Nothing is logged per measurement: the paths that record values only count, and one record per snapshot,
  * request, exposition or export cycle carries the counts.

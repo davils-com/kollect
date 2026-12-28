@@ -21,8 +21,9 @@ import com.davils.kollect.core.internal.trace.NoopSpan
 /**
  * Starts spans; the bridge to whatever tracing an application uses.
  *
- * kollect ships no exporter of traces: an application adapts its tracing library to this interface, and
- * [metered] adds a duration timer to any tracer. [None] traces nothing.
+ * [spanRecorder] creates a tracer that records spans for an exporter, such as the span exporter of `kollect-otlp`. An
+ * application that has a tracing library adapts it to this interface instead. [metered] adds a duration timer to any
+ * tracer. [None] traces nothing.
  *
  * @since 1.0.0
  */
@@ -36,6 +37,21 @@ public interface Tracer {
      * @since 1.0.0
      */
     public fun start(operation: String, kind: SpanKind = SpanKind.Internal): Span
+
+    /**
+     * Starts a span of [operation] as a child of [parent].
+     *
+     * A tracer that knows no trace contexts ignores [parent] and starts the span as if it had none, which is the
+     * default.
+     *
+     * @param operation the name of the operation, such as `checkout`.
+     * @param kind the role of the span.
+     * @param parent the [Span.context] of a span of this process, a context another service sent, read with
+     *   [SpanContext.parse], or null to begin a new trace.
+     * @return the span.
+     * @since 3.1.0
+     */
+    public fun start(operation: String, kind: SpanKind, parent: SpanContext?): Span = start(operation, kind)
 
     /**
      * The tracer that traces nothing.

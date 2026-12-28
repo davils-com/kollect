@@ -45,6 +45,29 @@ public inline fun <T> Tracer.traced(operation: String, kind: SpanKind = SpanKind
 }
 
 /**
+ * Runs [block] in a span of [operation] that is a child of [parent] and ends it with [SpanOutcome.Ok], or with
+ * [SpanOutcome.Error] when [block] throws, which it rethrows.
+ *
+ * @receiver the tracer.
+ * @param T what [block] returns.
+ * @param operation the name of the operation.
+ * @param kind the role of the span.
+ * @param parent the parent, or null to begin a new trace.
+ * @param block the work, which receives the span.
+ * @return what [block] returns.
+ * @since 3.1.0
+ */
+public inline fun <T> Tracer.traced(operation: String, kind: SpanKind, parent: SpanContext?, block: (Span) -> T): T {
+    val span = start(operation, kind, parent)
+    var outcome = SpanOutcome.Error
+    try {
+        return block(span).also { outcome = SpanOutcome.Ok }
+    } finally {
+        span.end(outcome)
+    }
+}
+
+/**
  * Returns a tracer that starts spans with this tracer and records the duration of every span in the timer family
  * `span.duration` of [registry], labelled with `operation` and `outcome`.
  *

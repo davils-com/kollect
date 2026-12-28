@@ -16,8 +16,11 @@
 
 package com.davils.kollect.core.trace
 
+import com.davils.kollect.core.fixture.CancellingSpan
 import com.davils.kollect.core.fixture.RecordingTracer
 import com.davils.kollect.core.fixture.points
+import com.davils.kollect.core.fixture.recorderInto
+import com.davils.kollect.core.fixture.remoteParent
 import com.davils.kollect.core.fixture.testClock
 import com.davils.kollect.core.fixture.testRegistry
 import com.davils.kollect.core.snapshot.HistogramPoint
@@ -29,6 +32,7 @@ import kotlin.time.Duration.Companion.seconds
 
 private const val DURATION: String = "span.duration"
 private const val CHECKOUT: String = "checkout"
+private const val RETRY: String = "retry"
 
 class TraceTest : FunSpec({
     test("a metered tracer times every span by operation and outcome") {
@@ -49,6 +53,45 @@ class TraceTest : FunSpec({
         points.map { point -> point.labels.values } shouldContainExactly
             listOf(listOf(CHECKOUT, "error"), listOf(CHECKOUT, "ok"), listOf("payment", "ok"))
         points[1].sum shouldBe 1.0
+    }
+
+    test("a metered tracer passes the parent, the context and the events on") {
+        val registry = testRegistry()
+        val spans = mutableListOf<SpanRecord>()
+        val tracer = recorderInto(spans).metered(registry)
+        tracer.traced(CHECKOUT, SpanKind.Client, remoteParent()) { span ->
+            span.context?.traceId shouldBe remoteParent().traceId
+            span.event(RETRY, mapOf("attempt" to "2"))
+        }
+        spans.single().parent shouldBe remoteParent()
+        spans.single().events.map(SpanEvent::name) shouldContainExactly listOf(RETRY)
+        registry.points(DURATION).size shouldBe 1
+    }
+
+    test("a metered tracer contains a tracer and a span that fail with a parent") {
+        val registry = testRegistry()
+        val broken = object : Tracer {
+            override fun start(operation: String, kind: SpanKind): Span = error("broken")
+        }
+        broken.metered(registry).start(CHECKOUT, SpanKind.Client, remoteParent()).context shouldBe null
+        val cancelling = object : Tracer {
+            override fun start(operation: String, kind: SpanKind): Span = CancellingSpan
+        }
+        val span = cancelling.metered(registry).start(CHECKOUT, SpanKind.Client, remoteParent())
+        span.context shouldBe null
+        span.event(RETRY)
+        span.end(SpanOutcome.Ok)
+        registry.points(DURATION).size shouldBe 1
+    }
+
+    test("a tracer written before trace contexts starts its spans without them") {
+        val delegate = RecordingTracer()
+        val span = delegate.start(CHECKOUT, SpanKind.Client, remoteParent())
+        span.context shouldBe null
+        span.event(RETRY)
+        span.end(SpanOutcome.Ok)
+        delegate.ended shouldContainExactly listOf(SpanOutcome.Ok)
+        Tracer.start(CHECKOUT, SpanKind.Client, remoteParent()).context shouldBe null
     }
 
     test("a tracer that throws starts a span that does nothing") {

@@ -533,6 +533,11 @@ public final class com/davils/kollect/core/internal/text/Decimals {
 	public final fun text (D)Ljava/lang/String;
 }
 
+public final class com/davils/kollect/core/internal/text/SensitiveKeys {
+	public static final field INSTANCE Lcom/davils/kollect/core/internal/text/SensitiveKeys;
+	public final fun matches (Ljava/lang/String;)Z
+}
+
 public final class com/davils/kollect/core/internal/text/TextRules {
 	public static final field INSTANCE Lcom/davils/kollect/core/internal/text/TextRules;
 	public final fun firstInvalidIndex (Ljava/lang/CharSequence;)I
@@ -603,6 +608,8 @@ public final class com/davils/kollect/core/limit/LimitsDslKt {
 	public static synthetic fun healthLimits$default (Lcom/davils/kollect/core/limit/HealthLimits;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/kollect/core/limit/HealthLimits;
 	public static final fun registryLimits (Lcom/davils/kollect/core/limit/RegistryLimits;Lkotlin/jvm/functions/Function1;)Lcom/davils/kollect/core/limit/RegistryLimits;
 	public static synthetic fun registryLimits$default (Lcom/davils/kollect/core/limit/RegistryLimits;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/kollect/core/limit/RegistryLimits;
+	public static final fun spanLimits (Lcom/davils/kollect/core/limit/SpanLimits;Lkotlin/jvm/functions/Function1;)Lcom/davils/kollect/core/limit/SpanLimits;
+	public static synthetic fun spanLimits$default (Lcom/davils/kollect/core/limit/SpanLimits;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/kollect/core/limit/SpanLimits;
 }
 
 public final class com/davils/kollect/core/limit/RegistryLimits : com/davils/kore/core/validation/Validatable {
@@ -667,6 +674,42 @@ public final class com/davils/kollect/core/limit/RegistryLimitsBuilder : com/dav
 	public final fun setMaximumSeriesPerFamily (I)V
 	public final fun setMaximumSnapshotStall-LRDsOJo (J)V
 	public final fun setMaximumStates (I)V
+}
+
+public final class com/davils/kollect/core/limit/SpanLimits : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/kollect/core/limit/SpanLimits$Companion;
+	public static final field HARD_ATTRIBUTES I
+	public static final field HARD_ATTRIBUTES_PER_EVENT I
+	public static final field HARD_EVENTS I
+	public static final field HARD_NAME_LENGTH I
+	public static final field HARD_VALUE_LENGTH I
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaximumAttributes ()I
+	public final fun getMaximumAttributesPerEvent ()I
+	public final fun getMaximumEvents ()I
+	public final fun getMaximumNameLength ()I
+	public final fun getMaximumValueLength ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/kollect/core/limit/SpanLimits$Companion {
+	public final fun getDefault ()Lcom/davils/kollect/core/limit/SpanLimits;
+}
+
+public final class com/davils/kollect/core/limit/SpanLimitsBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getMaximumAttributes ()I
+	public final fun getMaximumAttributesPerEvent ()I
+	public final fun getMaximumEvents ()I
+	public final fun getMaximumNameLength ()I
+	public final fun getMaximumValueLength ()I
+	public final fun setMaximumAttributes (I)V
+	public final fun setMaximumAttributesPerEvent (I)V
+	public final fun setMaximumEvents (I)V
+	public final fun setMaximumNameLength (I)V
+	public final fun setMaximumValueLength (I)V
 }
 
 public final class com/davils/kollect/core/log/FailureLogging : java/lang/Enum {
@@ -1145,9 +1188,82 @@ public final class com/davils/kollect/core/snapshot/Unreadable {
 	public fun toString ()Ljava/lang/String;
 }
 
+public abstract interface class com/davils/kollect/core/trace/AttributeRedaction {
+	public static final field Companion Lcom/davils/kollect/core/trace/AttributeRedaction$Companion;
+	public abstract fun redacts-CR_CoHg (Ljava/lang/String;)Z
+}
+
+public final class com/davils/kollect/core/trace/AttributeRedaction$Companion {
+	public final fun getNone ()Lcom/davils/kollect/core/trace/AttributeRedaction;
+	public final fun getSensitive ()Lcom/davils/kollect/core/trace/AttributeRedaction;
+}
+
+public abstract interface class com/davils/kollect/core/trace/Sampler {
+	public static final field Companion Lcom/davils/kollect/core/trace/Sampler$Companion;
+	public abstract fun isSampled-2bgbTh4 (Ljava/lang/String;Ljava/lang/String;Lcom/davils/kollect/core/trace/SpanKind;)Z
+}
+
+public final class com/davils/kollect/core/trace/Sampler$Companion {
+	public final fun getAlways ()Lcom/davils/kollect/core/trace/Sampler;
+	public final fun getNever ()Lcom/davils/kollect/core/trace/Sampler;
+	public final fun ratio (D)Lcom/davils/kollect/core/trace/Sampler;
+}
+
 public abstract interface class com/davils/kollect/core/trace/Span {
 	public abstract fun attribute (Ljava/lang/String;Ljava/lang/String;)V
 	public abstract fun end (Lcom/davils/kollect/core/trace/SpanOutcome;)V
+	public fun event (Ljava/lang/String;Ljava/util/Map;)V
+	public static synthetic fun event$default (Lcom/davils/kollect/core/trace/Span;Ljava/lang/String;Ljava/util/Map;ILjava/lang/Object;)V
+	public fun getContext ()Lcom/davils/kollect/core/trace/SpanContext;
+}
+
+public final class com/davils/kollect/core/trace/SpanContext {
+	public static final field Companion Lcom/davils/kollect/core/trace/SpanContext$Companion;
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZZLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getSpanId-yh56S2s ()Ljava/lang/String;
+	public final fun getTraceId-pi0s1n0 ()Ljava/lang/String;
+	public final fun getTraceparent ()Ljava/lang/String;
+	public fun hashCode ()I
+	public final fun isRemote ()Z
+	public final fun isSampled ()Z
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kollect/core/trace/SpanContext$Companion {
+	public final fun parse (Ljava/lang/String;)Lcom/davils/kollect/core/trace/SpanContext;
+}
+
+public final class com/davils/kollect/core/trace/SpanEvent {
+	public fun <init> (Ljava/lang/String;Lkotlin/time/Instant;Ljava/util/List;I)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttributes ()Ljava/util/List;
+	public final fun getDroppedAttributes ()I
+	public final fun getName ()Ljava/lang/String;
+	public final fun getTime ()Lkotlin/time/Instant;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kollect/core/trace/SpanId {
+	public static final field Companion Lcom/davils/kollect/core/trace/SpanId$Companion;
+	public static final field LENGTH I
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/kollect/core/trace/SpanId;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/davils/kollect/core/trace/SpanId$Companion {
+	public final fun of-cGWZs-E (Ljava/lang/String;)Ljava/lang/String;
+	public final fun ofOrNull-qOKJHK8 (Ljava/lang/String;)Ljava/lang/String;
 }
 
 public final class com/davils/kollect/core/trace/SpanKind : java/lang/Enum {
@@ -1170,9 +1286,83 @@ public final class com/davils/kollect/core/trace/SpanOutcome : java/lang/Enum {
 	public static fun values ()[Lcom/davils/kollect/core/trace/SpanOutcome;
 }
 
+public final class com/davils/kollect/core/trace/SpanRecord {
+	public static final field Companion Lcom/davils/kollect/core/trace/SpanRecord$Companion;
+	public static final field INVALID_OPERATION Ljava/lang/String;
+	public fun <init> (Lcom/davils/kollect/core/trace/SpanContext;Lcom/davils/kollect/core/trace/SpanContext;Ljava/lang/String;Lcom/davils/kollect/core/trace/SpanKind;Lkotlin/ranges/ClosedRange;Lcom/davils/kollect/core/trace/SpanOutcome;Ljava/util/List;Ljava/util/List;II)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getAttributes ()Ljava/util/List;
+	public final fun getContext ()Lcom/davils/kollect/core/trace/SpanContext;
+	public final fun getDroppedAttributes ()I
+	public final fun getDroppedEvents ()I
+	public final fun getEnd ()Lkotlin/time/Instant;
+	public final fun getEvents ()Ljava/util/List;
+	public final fun getKind ()Lcom/davils/kollect/core/trace/SpanKind;
+	public final fun getOperation ()Ljava/lang/String;
+	public final fun getOutcome ()Lcom/davils/kollect/core/trace/SpanOutcome;
+	public final fun getParent ()Lcom/davils/kollect/core/trace/SpanContext;
+	public final fun getStart ()Lkotlin/time/Instant;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kollect/core/trace/SpanRecord$Companion {
+}
+
+public final class com/davils/kollect/core/trace/SpanRecorder : com/davils/kollect/core/trace/Tracer {
+	public final fun getFailures ()J
+	public final fun getLoggingFailures ()J
+	public fun start (Ljava/lang/String;Lcom/davils/kollect/core/trace/SpanKind;)Lcom/davils/kollect/core/trace/Span;
+	public fun start (Ljava/lang/String;Lcom/davils/kollect/core/trace/SpanKind;Lcom/davils/kollect/core/trace/SpanContext;)Lcom/davils/kollect/core/trace/Span;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kollect/core/trace/SpanRecorderBuilder {
+	public final fun getEntropy ()Lcom/davils/kore/core/random/Entropy;
+	public final fun getLimits ()Lcom/davils/kollect/core/limit/SpanLimits;
+	public final fun getLogging ()Lcom/davils/kollect/core/log/MetricLogging;
+	public final fun getRedaction ()Lcom/davils/kollect/core/trace/AttributeRedaction;
+	public final fun getSampler ()Lcom/davils/kollect/core/trace/Sampler;
+	public final fun setEntropy (Lcom/davils/kore/core/random/Entropy;)V
+	public final fun setLimits (Lcom/davils/kollect/core/limit/SpanLimits;)V
+	public final fun setLogging (Lcom/davils/kollect/core/log/MetricLogging;)V
+	public final fun setRedaction (Lcom/davils/kollect/core/trace/AttributeRedaction;)V
+	public final fun setSampler (Lcom/davils/kollect/core/trace/Sampler;)V
+}
+
+public final class com/davils/kollect/core/trace/SpanRecordersKt {
+	public static final fun spanRecorder (Lcom/davils/kollect/core/trace/SpanSink;Lkotlin/time/Clock;Lkotlin/time/TimeSource;Lkotlin/jvm/functions/Function1;)Lcom/davils/kollect/core/trace/SpanRecorder;
+	public static synthetic fun spanRecorder$default (Lcom/davils/kollect/core/trace/SpanSink;Lkotlin/time/Clock;Lkotlin/time/TimeSource;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/kollect/core/trace/SpanRecorder;
+}
+
+public abstract interface class com/davils/kollect/core/trace/SpanSink {
+	public abstract fun accept (Lcom/davils/kollect/core/trace/SpanRecord;)V
+}
+
+public final class com/davils/kollect/core/trace/TraceId {
+	public static final field Companion Lcom/davils/kollect/core/trace/TraceId$Companion;
+	public static final field LENGTH I
+	public static final synthetic fun box-impl (Ljava/lang/String;)Lcom/davils/kollect/core/trace/TraceId;
+	public fun equals (Ljava/lang/Object;)Z
+	public static fun equals-impl (Ljava/lang/String;Ljava/lang/Object;)Z
+	public static final fun equals-impl0 (Ljava/lang/String;Ljava/lang/String;)Z
+	public final fun getValue ()Ljava/lang/String;
+	public fun hashCode ()I
+	public static fun hashCode-impl (Ljava/lang/String;)I
+	public fun toString ()Ljava/lang/String;
+	public static fun toString-impl (Ljava/lang/String;)Ljava/lang/String;
+	public final synthetic fun unbox-impl ()Ljava/lang/String;
+}
+
+public final class com/davils/kollect/core/trace/TraceId$Companion {
+	public final fun of-HP5Rf_o (Ljava/lang/String;)Ljava/lang/String;
+	public final fun ofOrNull-ehsFQ_A (Ljava/lang/String;)Ljava/lang/String;
+}
+
 public abstract interface class com/davils/kollect/core/trace/Tracer {
 	public static final field None Lcom/davils/kollect/core/trace/Tracer$None;
 	public abstract fun start (Ljava/lang/String;Lcom/davils/kollect/core/trace/SpanKind;)Lcom/davils/kollect/core/trace/Span;
+	public fun start (Ljava/lang/String;Lcom/davils/kollect/core/trace/SpanKind;Lcom/davils/kollect/core/trace/SpanContext;)Lcom/davils/kollect/core/trace/Span;
 	public static synthetic fun start$default (Lcom/davils/kollect/core/trace/Tracer;Ljava/lang/String;Lcom/davils/kollect/core/trace/SpanKind;ILjava/lang/Object;)Lcom/davils/kollect/core/trace/Span;
 }
 
@@ -1183,6 +1373,7 @@ public final class com/davils/kollect/core/trace/Tracer$None : com/davils/kollec
 public final class com/davils/kollect/core/trace/TracingKt {
 	public static final fun metered (Lcom/davils/kollect/core/trace/Tracer;Lcom/davils/kollect/core/MeterRegistry;Lcom/davils/kollect/core/meter/ExplicitBounds;)Lcom/davils/kollect/core/trace/Tracer;
 	public static synthetic fun metered$default (Lcom/davils/kollect/core/trace/Tracer;Lcom/davils/kollect/core/MeterRegistry;Lcom/davils/kollect/core/meter/ExplicitBounds;ILjava/lang/Object;)Lcom/davils/kollect/core/trace/Tracer;
+	public static final fun traced (Lcom/davils/kollect/core/trace/Tracer;Ljava/lang/String;Lcom/davils/kollect/core/trace/SpanKind;Lcom/davils/kollect/core/trace/SpanContext;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
 	public static final fun traced (Lcom/davils/kollect/core/trace/Tracer;Ljava/lang/String;Lcom/davils/kollect/core/trace/SpanKind;Lkotlin/jvm/functions/Function1;)Ljava/lang/Object;
 	public static synthetic fun traced$default (Lcom/davils/kollect/core/trace/Tracer;Ljava/lang/String;Lcom/davils/kollect/core/trace/SpanKind;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Ljava/lang/Object;
 }

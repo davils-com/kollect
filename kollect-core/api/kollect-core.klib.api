@@ -187,6 +187,34 @@ abstract fun interface com.davils.kollect.core.health/HealthIndicator { // com.d
     abstract suspend fun check(): com.davils.kollect.core.health/Health // com.davils.kollect.core.health/HealthIndicator.check|check(){}[0]
 }
 
+abstract fun interface com.davils.kollect.core.trace/AttributeRedaction { // com.davils.kollect.core.trace/AttributeRedaction|null[0]
+    abstract fun redacts(com.davils.kollect.core.name/LabelKey): kotlin/Boolean // com.davils.kollect.core.trace/AttributeRedaction.redacts|redacts(com.davils.kollect.core.name.LabelKey){}[0]
+
+    final object Companion { // com.davils.kollect.core.trace/AttributeRedaction.Companion|null[0]
+        final val None // com.davils.kollect.core.trace/AttributeRedaction.Companion.None|{}None[0]
+            final fun <get-None>(): com.davils.kollect.core.trace/AttributeRedaction // com.davils.kollect.core.trace/AttributeRedaction.Companion.None.<get-None>|<get-None>(){}[0]
+        final val Sensitive // com.davils.kollect.core.trace/AttributeRedaction.Companion.Sensitive|{}Sensitive[0]
+            final fun <get-Sensitive>(): com.davils.kollect.core.trace/AttributeRedaction // com.davils.kollect.core.trace/AttributeRedaction.Companion.Sensitive.<get-Sensitive>|<get-Sensitive>(){}[0]
+    }
+}
+
+abstract fun interface com.davils.kollect.core.trace/Sampler { // com.davils.kollect.core.trace/Sampler|null[0]
+    abstract fun isSampled(com.davils.kollect.core.trace/TraceId, kotlin/String, com.davils.kollect.core.trace/SpanKind): kotlin/Boolean // com.davils.kollect.core.trace/Sampler.isSampled|isSampled(com.davils.kollect.core.trace.TraceId;kotlin.String;com.davils.kollect.core.trace.SpanKind){}[0]
+
+    final object Companion { // com.davils.kollect.core.trace/Sampler.Companion|null[0]
+        final val Always // com.davils.kollect.core.trace/Sampler.Companion.Always|{}Always[0]
+            final fun <get-Always>(): com.davils.kollect.core.trace/Sampler // com.davils.kollect.core.trace/Sampler.Companion.Always.<get-Always>|<get-Always>(){}[0]
+        final val Never // com.davils.kollect.core.trace/Sampler.Companion.Never|{}Never[0]
+            final fun <get-Never>(): com.davils.kollect.core.trace/Sampler // com.davils.kollect.core.trace/Sampler.Companion.Never.<get-Never>|<get-Never>(){}[0]
+
+        final fun ratio(kotlin/Double): com.davils.kollect.core.trace/Sampler // com.davils.kollect.core.trace/Sampler.Companion.ratio|ratio(kotlin.Double){}[0]
+    }
+}
+
+abstract fun interface com.davils.kollect.core.trace/SpanSink { // com.davils.kollect.core.trace/SpanSink|null[0]
+    abstract fun accept(com.davils.kollect.core.trace/SpanRecord) // com.davils.kollect.core.trace/SpanSink.accept|accept(com.davils.kollect.core.trace.SpanRecord){}[0]
+}
+
 abstract interface <#A: kotlin/Enum<#A>> com.davils.kollect.core.meter/StateSet : com.davils.kollect.core.meter/Meter { // com.davils.kollect.core.meter/StateSet|null[0]
     abstract fun set(#A) // com.davils.kollect.core.meter/StateSet.set|set(1:0){}[0]
 }
@@ -239,12 +267,17 @@ abstract interface com.davils.kollect.core.meter/UpDownCounter : com.davils.koll
 }
 
 abstract interface com.davils.kollect.core.trace/Span { // com.davils.kollect.core.trace/Span|null[0]
+    open val context // com.davils.kollect.core.trace/Span.context|{}context[0]
+        open fun <get-context>(): com.davils.kollect.core.trace/SpanContext? // com.davils.kollect.core.trace/Span.context.<get-context>|<get-context>(){}[0]
+
     abstract fun attribute(kotlin/String, kotlin/String) // com.davils.kollect.core.trace/Span.attribute|attribute(kotlin.String;kotlin.String){}[0]
     abstract fun end(com.davils.kollect.core.trace/SpanOutcome) // com.davils.kollect.core.trace/Span.end|end(com.davils.kollect.core.trace.SpanOutcome){}[0]
+    open fun event(kotlin/String, kotlin.collections/Map<kotlin/String, kotlin/String> = ...) // com.davils.kollect.core.trace/Span.event|event(kotlin.String;kotlin.collections.Map<kotlin.String,kotlin.String>){}[0]
 }
 
 abstract interface com.davils.kollect.core.trace/Tracer { // com.davils.kollect.core.trace/Tracer|null[0]
     abstract fun start(kotlin/String, com.davils.kollect.core.trace/SpanKind = ...): com.davils.kollect.core.trace/Span // com.davils.kollect.core.trace/Tracer.start|start(kotlin.String;com.davils.kollect.core.trace.SpanKind){}[0]
+    open fun start(kotlin/String, com.davils.kollect.core.trace/SpanKind, com.davils.kollect.core.trace/SpanContext?): com.davils.kollect.core.trace/Span // com.davils.kollect.core.trace/Tracer.start|start(kotlin.String;com.davils.kollect.core.trace.SpanKind;com.davils.kollect.core.trace.SpanContext?){}[0]
 
     final object None : com.davils.kollect.core.trace/Tracer { // com.davils.kollect.core.trace/Tracer.None|null[0]
         final fun start(kotlin/String, com.davils.kollect.core.trace/SpanKind): com.davils.kollect.core.trace/Span // com.davils.kollect.core.trace/Tracer.None.start|start(kotlin.String;com.davils.kollect.core.trace.SpanKind){}[0]
@@ -868,6 +901,58 @@ final class com.davils.kollect.core.limit/RegistryLimitsBuilder : com.davils.kor
         final fun <set-maximumStates>(kotlin/Int) // com.davils.kollect.core.limit/RegistryLimitsBuilder.maximumStates.<set-maximumStates>|<set-maximumStates>(kotlin.Int){}[0]
 }
 
+final class com.davils.kollect.core.limit/SpanLimits : com.davils.kore.core.validation/Validatable { // com.davils.kollect.core.limit/SpanLimits|null[0]
+    final val maximumAttributes // com.davils.kollect.core.limit/SpanLimits.maximumAttributes|{}maximumAttributes[0]
+        final fun <get-maximumAttributes>(): kotlin/Int // com.davils.kollect.core.limit/SpanLimits.maximumAttributes.<get-maximumAttributes>|<get-maximumAttributes>(){}[0]
+    final val maximumAttributesPerEvent // com.davils.kollect.core.limit/SpanLimits.maximumAttributesPerEvent|{}maximumAttributesPerEvent[0]
+        final fun <get-maximumAttributesPerEvent>(): kotlin/Int // com.davils.kollect.core.limit/SpanLimits.maximumAttributesPerEvent.<get-maximumAttributesPerEvent>|<get-maximumAttributesPerEvent>(){}[0]
+    final val maximumEvents // com.davils.kollect.core.limit/SpanLimits.maximumEvents|{}maximumEvents[0]
+        final fun <get-maximumEvents>(): kotlin/Int // com.davils.kollect.core.limit/SpanLimits.maximumEvents.<get-maximumEvents>|<get-maximumEvents>(){}[0]
+    final val maximumNameLength // com.davils.kollect.core.limit/SpanLimits.maximumNameLength|{}maximumNameLength[0]
+        final fun <get-maximumNameLength>(): kotlin/Int // com.davils.kollect.core.limit/SpanLimits.maximumNameLength.<get-maximumNameLength>|<get-maximumNameLength>(){}[0]
+    final val maximumValueLength // com.davils.kollect.core.limit/SpanLimits.maximumValueLength|{}maximumValueLength[0]
+        final fun <get-maximumValueLength>(): kotlin/Int // com.davils.kollect.core.limit/SpanLimits.maximumValueLength.<get-maximumValueLength>|<get-maximumValueLength>(){}[0]
+
+    final fun (com.davils.kore.core.validation/ValidationScope).validate() // com.davils.kollect.core.limit/SpanLimits.validate|validate@com.davils.kore.core.validation.ValidationScope(){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kollect.core.limit/SpanLimits.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kollect.core.limit/SpanLimits.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kollect.core.limit/SpanLimits.toString|toString(){}[0]
+
+    final object Companion { // com.davils.kollect.core.limit/SpanLimits.Companion|null[0]
+        final const val HARD_ATTRIBUTES // com.davils.kollect.core.limit/SpanLimits.Companion.HARD_ATTRIBUTES|{}HARD_ATTRIBUTES[0]
+            final fun <get-HARD_ATTRIBUTES>(): kotlin/Int // com.davils.kollect.core.limit/SpanLimits.Companion.HARD_ATTRIBUTES.<get-HARD_ATTRIBUTES>|<get-HARD_ATTRIBUTES>(){}[0]
+        final const val HARD_ATTRIBUTES_PER_EVENT // com.davils.kollect.core.limit/SpanLimits.Companion.HARD_ATTRIBUTES_PER_EVENT|{}HARD_ATTRIBUTES_PER_EVENT[0]
+            final fun <get-HARD_ATTRIBUTES_PER_EVENT>(): kotlin/Int // com.davils.kollect.core.limit/SpanLimits.Companion.HARD_ATTRIBUTES_PER_EVENT.<get-HARD_ATTRIBUTES_PER_EVENT>|<get-HARD_ATTRIBUTES_PER_EVENT>(){}[0]
+        final const val HARD_EVENTS // com.davils.kollect.core.limit/SpanLimits.Companion.HARD_EVENTS|{}HARD_EVENTS[0]
+            final fun <get-HARD_EVENTS>(): kotlin/Int // com.davils.kollect.core.limit/SpanLimits.Companion.HARD_EVENTS.<get-HARD_EVENTS>|<get-HARD_EVENTS>(){}[0]
+        final const val HARD_NAME_LENGTH // com.davils.kollect.core.limit/SpanLimits.Companion.HARD_NAME_LENGTH|{}HARD_NAME_LENGTH[0]
+            final fun <get-HARD_NAME_LENGTH>(): kotlin/Int // com.davils.kollect.core.limit/SpanLimits.Companion.HARD_NAME_LENGTH.<get-HARD_NAME_LENGTH>|<get-HARD_NAME_LENGTH>(){}[0]
+        final const val HARD_VALUE_LENGTH // com.davils.kollect.core.limit/SpanLimits.Companion.HARD_VALUE_LENGTH|{}HARD_VALUE_LENGTH[0]
+            final fun <get-HARD_VALUE_LENGTH>(): kotlin/Int // com.davils.kollect.core.limit/SpanLimits.Companion.HARD_VALUE_LENGTH.<get-HARD_VALUE_LENGTH>|<get-HARD_VALUE_LENGTH>(){}[0]
+
+        final val Default // com.davils.kollect.core.limit/SpanLimits.Companion.Default|{}Default[0]
+            final fun <get-Default>(): com.davils.kollect.core.limit/SpanLimits // com.davils.kollect.core.limit/SpanLimits.Companion.Default.<get-Default>|<get-Default>(){}[0]
+    }
+}
+
+final class com.davils.kollect.core.limit/SpanLimitsBuilder : com.davils.kore.core.dsl/ValidatingBuilder<com.davils.kollect.core.limit/SpanLimits> { // com.davils.kollect.core.limit/SpanLimitsBuilder|null[0]
+    final var maximumAttributes // com.davils.kollect.core.limit/SpanLimitsBuilder.maximumAttributes|{}maximumAttributes[0]
+        final fun <get-maximumAttributes>(): kotlin/Int // com.davils.kollect.core.limit/SpanLimitsBuilder.maximumAttributes.<get-maximumAttributes>|<get-maximumAttributes>(){}[0]
+        final fun <set-maximumAttributes>(kotlin/Int) // com.davils.kollect.core.limit/SpanLimitsBuilder.maximumAttributes.<set-maximumAttributes>|<set-maximumAttributes>(kotlin.Int){}[0]
+    final var maximumAttributesPerEvent // com.davils.kollect.core.limit/SpanLimitsBuilder.maximumAttributesPerEvent|{}maximumAttributesPerEvent[0]
+        final fun <get-maximumAttributesPerEvent>(): kotlin/Int // com.davils.kollect.core.limit/SpanLimitsBuilder.maximumAttributesPerEvent.<get-maximumAttributesPerEvent>|<get-maximumAttributesPerEvent>(){}[0]
+        final fun <set-maximumAttributesPerEvent>(kotlin/Int) // com.davils.kollect.core.limit/SpanLimitsBuilder.maximumAttributesPerEvent.<set-maximumAttributesPerEvent>|<set-maximumAttributesPerEvent>(kotlin.Int){}[0]
+    final var maximumEvents // com.davils.kollect.core.limit/SpanLimitsBuilder.maximumEvents|{}maximumEvents[0]
+        final fun <get-maximumEvents>(): kotlin/Int // com.davils.kollect.core.limit/SpanLimitsBuilder.maximumEvents.<get-maximumEvents>|<get-maximumEvents>(){}[0]
+        final fun <set-maximumEvents>(kotlin/Int) // com.davils.kollect.core.limit/SpanLimitsBuilder.maximumEvents.<set-maximumEvents>|<set-maximumEvents>(kotlin.Int){}[0]
+    final var maximumNameLength // com.davils.kollect.core.limit/SpanLimitsBuilder.maximumNameLength|{}maximumNameLength[0]
+        final fun <get-maximumNameLength>(): kotlin/Int // com.davils.kollect.core.limit/SpanLimitsBuilder.maximumNameLength.<get-maximumNameLength>|<get-maximumNameLength>(){}[0]
+        final fun <set-maximumNameLength>(kotlin/Int) // com.davils.kollect.core.limit/SpanLimitsBuilder.maximumNameLength.<set-maximumNameLength>|<set-maximumNameLength>(kotlin.Int){}[0]
+    final var maximumValueLength // com.davils.kollect.core.limit/SpanLimitsBuilder.maximumValueLength|{}maximumValueLength[0]
+        final fun <get-maximumValueLength>(): kotlin/Int // com.davils.kollect.core.limit/SpanLimitsBuilder.maximumValueLength.<get-maximumValueLength>|<get-maximumValueLength>(){}[0]
+        final fun <set-maximumValueLength>(kotlin/Int) // com.davils.kollect.core.limit/SpanLimitsBuilder.maximumValueLength.<set-maximumValueLength>|<set-maximumValueLength>(kotlin.Int){}[0]
+}
+
 final class com.davils.kollect.core.log/MetricLogging : com.davils.kore.core.validation/Validatable { // com.davils.kollect.core.log/MetricLogging|null[0]
     final val areSourcesLogged // com.davils.kollect.core.log/MetricLogging.areSourcesLogged|{}areSourcesLogged[0]
         final fun <get-areSourcesLogged>(): kotlin/Boolean // com.davils.kollect.core.log/MetricLogging.areSourcesLogged.<get-areSourcesLogged>|<get-areSourcesLogged>(){}[0]
@@ -1250,6 +1335,111 @@ final class com.davils.kollect.core.snapshot/Unreadable { // com.davils.kollect.
     final fun toString(): kotlin/String // com.davils.kollect.core.snapshot/Unreadable.toString|toString(){}[0]
 }
 
+final class com.davils.kollect.core.trace/SpanContext { // com.davils.kollect.core.trace/SpanContext|null[0]
+    constructor <init>(com.davils.kollect.core.trace/TraceId, com.davils.kollect.core.trace/SpanId, kotlin/Boolean, kotlin/Boolean = ...) // com.davils.kollect.core.trace/SpanContext.<init>|<init>(com.davils.kollect.core.trace.TraceId;com.davils.kollect.core.trace.SpanId;kotlin.Boolean;kotlin.Boolean){}[0]
+
+    final val isRemote // com.davils.kollect.core.trace/SpanContext.isRemote|{}isRemote[0]
+        final fun <get-isRemote>(): kotlin/Boolean // com.davils.kollect.core.trace/SpanContext.isRemote.<get-isRemote>|<get-isRemote>(){}[0]
+    final val isSampled // com.davils.kollect.core.trace/SpanContext.isSampled|{}isSampled[0]
+        final fun <get-isSampled>(): kotlin/Boolean // com.davils.kollect.core.trace/SpanContext.isSampled.<get-isSampled>|<get-isSampled>(){}[0]
+    final val spanId // com.davils.kollect.core.trace/SpanContext.spanId|{}spanId[0]
+        final fun <get-spanId>(): com.davils.kollect.core.trace/SpanId // com.davils.kollect.core.trace/SpanContext.spanId.<get-spanId>|<get-spanId>(){}[0]
+    final val traceId // com.davils.kollect.core.trace/SpanContext.traceId|{}traceId[0]
+        final fun <get-traceId>(): com.davils.kollect.core.trace/TraceId // com.davils.kollect.core.trace/SpanContext.traceId.<get-traceId>|<get-traceId>(){}[0]
+    final val traceparent // com.davils.kollect.core.trace/SpanContext.traceparent|{}traceparent[0]
+        final fun <get-traceparent>(): kotlin/String // com.davils.kollect.core.trace/SpanContext.traceparent.<get-traceparent>|<get-traceparent>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kollect.core.trace/SpanContext.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kollect.core.trace/SpanContext.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kollect.core.trace/SpanContext.toString|toString(){}[0]
+
+    final object Companion { // com.davils.kollect.core.trace/SpanContext.Companion|null[0]
+        final fun parse(kotlin/String): com.davils.kollect.core.trace/SpanContext? // com.davils.kollect.core.trace/SpanContext.Companion.parse|parse(kotlin.String){}[0]
+    }
+}
+
+final class com.davils.kollect.core.trace/SpanEvent { // com.davils.kollect.core.trace/SpanEvent|null[0]
+    constructor <init>(kotlin/String, kotlin.time/Instant, kotlin.collections/List<kotlin/Pair<kotlin/String, kotlin/String>>, kotlin/Int) // com.davils.kollect.core.trace/SpanEvent.<init>|<init>(kotlin.String;kotlin.time.Instant;kotlin.collections.List<kotlin.Pair<kotlin.String,kotlin.String>>;kotlin.Int){}[0]
+
+    final val attributes // com.davils.kollect.core.trace/SpanEvent.attributes|{}attributes[0]
+        final fun <get-attributes>(): kotlin.collections/List<kotlin/Pair<kotlin/String, kotlin/String>> // com.davils.kollect.core.trace/SpanEvent.attributes.<get-attributes>|<get-attributes>(){}[0]
+    final val droppedAttributes // com.davils.kollect.core.trace/SpanEvent.droppedAttributes|{}droppedAttributes[0]
+        final fun <get-droppedAttributes>(): kotlin/Int // com.davils.kollect.core.trace/SpanEvent.droppedAttributes.<get-droppedAttributes>|<get-droppedAttributes>(){}[0]
+    final val name // com.davils.kollect.core.trace/SpanEvent.name|{}name[0]
+        final fun <get-name>(): kotlin/String // com.davils.kollect.core.trace/SpanEvent.name.<get-name>|<get-name>(){}[0]
+    final val time // com.davils.kollect.core.trace/SpanEvent.time|{}time[0]
+        final fun <get-time>(): kotlin.time/Instant // com.davils.kollect.core.trace/SpanEvent.time.<get-time>|<get-time>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kollect.core.trace/SpanEvent.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kollect.core.trace/SpanEvent.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kollect.core.trace/SpanEvent.toString|toString(){}[0]
+}
+
+final class com.davils.kollect.core.trace/SpanRecord { // com.davils.kollect.core.trace/SpanRecord|null[0]
+    constructor <init>(com.davils.kollect.core.trace/SpanContext, com.davils.kollect.core.trace/SpanContext?, kotlin/String, com.davils.kollect.core.trace/SpanKind, kotlin.ranges/ClosedRange<kotlin.time/Instant>, com.davils.kollect.core.trace/SpanOutcome, kotlin.collections/List<kotlin/Pair<kotlin/String, kotlin/String>>, kotlin.collections/List<com.davils.kollect.core.trace/SpanEvent>, kotlin/Int, kotlin/Int) // com.davils.kollect.core.trace/SpanRecord.<init>|<init>(com.davils.kollect.core.trace.SpanContext;com.davils.kollect.core.trace.SpanContext?;kotlin.String;com.davils.kollect.core.trace.SpanKind;kotlin.ranges.ClosedRange<kotlin.time.Instant>;com.davils.kollect.core.trace.SpanOutcome;kotlin.collections.List<kotlin.Pair<kotlin.String,kotlin.String>>;kotlin.collections.List<com.davils.kollect.core.trace.SpanEvent>;kotlin.Int;kotlin.Int){}[0]
+
+    final val attributes // com.davils.kollect.core.trace/SpanRecord.attributes|{}attributes[0]
+        final fun <get-attributes>(): kotlin.collections/List<kotlin/Pair<kotlin/String, kotlin/String>> // com.davils.kollect.core.trace/SpanRecord.attributes.<get-attributes>|<get-attributes>(){}[0]
+    final val context // com.davils.kollect.core.trace/SpanRecord.context|{}context[0]
+        final fun <get-context>(): com.davils.kollect.core.trace/SpanContext // com.davils.kollect.core.trace/SpanRecord.context.<get-context>|<get-context>(){}[0]
+    final val droppedAttributes // com.davils.kollect.core.trace/SpanRecord.droppedAttributes|{}droppedAttributes[0]
+        final fun <get-droppedAttributes>(): kotlin/Int // com.davils.kollect.core.trace/SpanRecord.droppedAttributes.<get-droppedAttributes>|<get-droppedAttributes>(){}[0]
+    final val droppedEvents // com.davils.kollect.core.trace/SpanRecord.droppedEvents|{}droppedEvents[0]
+        final fun <get-droppedEvents>(): kotlin/Int // com.davils.kollect.core.trace/SpanRecord.droppedEvents.<get-droppedEvents>|<get-droppedEvents>(){}[0]
+    final val end // com.davils.kollect.core.trace/SpanRecord.end|{}end[0]
+        final fun <get-end>(): kotlin.time/Instant // com.davils.kollect.core.trace/SpanRecord.end.<get-end>|<get-end>(){}[0]
+    final val events // com.davils.kollect.core.trace/SpanRecord.events|{}events[0]
+        final fun <get-events>(): kotlin.collections/List<com.davils.kollect.core.trace/SpanEvent> // com.davils.kollect.core.trace/SpanRecord.events.<get-events>|<get-events>(){}[0]
+    final val kind // com.davils.kollect.core.trace/SpanRecord.kind|{}kind[0]
+        final fun <get-kind>(): com.davils.kollect.core.trace/SpanKind // com.davils.kollect.core.trace/SpanRecord.kind.<get-kind>|<get-kind>(){}[0]
+    final val operation // com.davils.kollect.core.trace/SpanRecord.operation|{}operation[0]
+        final fun <get-operation>(): kotlin/String // com.davils.kollect.core.trace/SpanRecord.operation.<get-operation>|<get-operation>(){}[0]
+    final val outcome // com.davils.kollect.core.trace/SpanRecord.outcome|{}outcome[0]
+        final fun <get-outcome>(): com.davils.kollect.core.trace/SpanOutcome // com.davils.kollect.core.trace/SpanRecord.outcome.<get-outcome>|<get-outcome>(){}[0]
+    final val parent // com.davils.kollect.core.trace/SpanRecord.parent|{}parent[0]
+        final fun <get-parent>(): com.davils.kollect.core.trace/SpanContext? // com.davils.kollect.core.trace/SpanRecord.parent.<get-parent>|<get-parent>(){}[0]
+    final val start // com.davils.kollect.core.trace/SpanRecord.start|{}start[0]
+        final fun <get-start>(): kotlin.time/Instant // com.davils.kollect.core.trace/SpanRecord.start.<get-start>|<get-start>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kollect.core.trace/SpanRecord.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kollect.core.trace/SpanRecord.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kollect.core.trace/SpanRecord.toString|toString(){}[0]
+
+    final object Companion { // com.davils.kollect.core.trace/SpanRecord.Companion|null[0]
+        final const val INVALID_OPERATION // com.davils.kollect.core.trace/SpanRecord.Companion.INVALID_OPERATION|{}INVALID_OPERATION[0]
+            final fun <get-INVALID_OPERATION>(): kotlin/String // com.davils.kollect.core.trace/SpanRecord.Companion.INVALID_OPERATION.<get-INVALID_OPERATION>|<get-INVALID_OPERATION>(){}[0]
+    }
+}
+
+final class com.davils.kollect.core.trace/SpanRecorder : com.davils.kollect.core.trace/Tracer { // com.davils.kollect.core.trace/SpanRecorder|null[0]
+    final val failures // com.davils.kollect.core.trace/SpanRecorder.failures|{}failures[0]
+        final fun <get-failures>(): kotlin/Long // com.davils.kollect.core.trace/SpanRecorder.failures.<get-failures>|<get-failures>(){}[0]
+    final val loggingFailures // com.davils.kollect.core.trace/SpanRecorder.loggingFailures|{}loggingFailures[0]
+        final fun <get-loggingFailures>(): kotlin/Long // com.davils.kollect.core.trace/SpanRecorder.loggingFailures.<get-loggingFailures>|<get-loggingFailures>(){}[0]
+
+    final fun start(kotlin/String, com.davils.kollect.core.trace/SpanKind): com.davils.kollect.core.trace/Span // com.davils.kollect.core.trace/SpanRecorder.start|start(kotlin.String;com.davils.kollect.core.trace.SpanKind){}[0]
+    final fun start(kotlin/String, com.davils.kollect.core.trace/SpanKind, com.davils.kollect.core.trace/SpanContext?): com.davils.kollect.core.trace/Span // com.davils.kollect.core.trace/SpanRecorder.start|start(kotlin.String;com.davils.kollect.core.trace.SpanKind;com.davils.kollect.core.trace.SpanContext?){}[0]
+    final fun toString(): kotlin/String // com.davils.kollect.core.trace/SpanRecorder.toString|toString(){}[0]
+}
+
+final class com.davils.kollect.core.trace/SpanRecorderBuilder { // com.davils.kollect.core.trace/SpanRecorderBuilder|null[0]
+    final var entropy // com.davils.kollect.core.trace/SpanRecorderBuilder.entropy|{}entropy[0]
+        final fun <get-entropy>(): com.davils.kore.core.random/Entropy // com.davils.kollect.core.trace/SpanRecorderBuilder.entropy.<get-entropy>|<get-entropy>(){}[0]
+        final fun <set-entropy>(com.davils.kore.core.random/Entropy) // com.davils.kollect.core.trace/SpanRecorderBuilder.entropy.<set-entropy>|<set-entropy>(com.davils.kore.core.random.Entropy){}[0]
+    final var limits // com.davils.kollect.core.trace/SpanRecorderBuilder.limits|{}limits[0]
+        final fun <get-limits>(): com.davils.kollect.core.limit/SpanLimits // com.davils.kollect.core.trace/SpanRecorderBuilder.limits.<get-limits>|<get-limits>(){}[0]
+        final fun <set-limits>(com.davils.kollect.core.limit/SpanLimits) // com.davils.kollect.core.trace/SpanRecorderBuilder.limits.<set-limits>|<set-limits>(com.davils.kollect.core.limit.SpanLimits){}[0]
+    final var logging // com.davils.kollect.core.trace/SpanRecorderBuilder.logging|{}logging[0]
+        final fun <get-logging>(): com.davils.kollect.core.log/MetricLogging // com.davils.kollect.core.trace/SpanRecorderBuilder.logging.<get-logging>|<get-logging>(){}[0]
+        final fun <set-logging>(com.davils.kollect.core.log/MetricLogging) // com.davils.kollect.core.trace/SpanRecorderBuilder.logging.<set-logging>|<set-logging>(com.davils.kollect.core.log.MetricLogging){}[0]
+    final var redaction // com.davils.kollect.core.trace/SpanRecorderBuilder.redaction|{}redaction[0]
+        final fun <get-redaction>(): com.davils.kollect.core.trace/AttributeRedaction // com.davils.kollect.core.trace/SpanRecorderBuilder.redaction.<get-redaction>|<get-redaction>(){}[0]
+        final fun <set-redaction>(com.davils.kollect.core.trace/AttributeRedaction) // com.davils.kollect.core.trace/SpanRecorderBuilder.redaction.<set-redaction>|<set-redaction>(com.davils.kollect.core.trace.AttributeRedaction){}[0]
+    final var sampler // com.davils.kollect.core.trace/SpanRecorderBuilder.sampler|{}sampler[0]
+        final fun <get-sampler>(): com.davils.kollect.core.trace/Sampler // com.davils.kollect.core.trace/SpanRecorderBuilder.sampler.<get-sampler>|<get-sampler>(){}[0]
+        final fun <set-sampler>(com.davils.kollect.core.trace/Sampler) // com.davils.kollect.core.trace/SpanRecorderBuilder.sampler.<set-sampler>|<set-sampler>(com.davils.kollect.core.trace.Sampler){}[0]
+}
+
 final class com.davils.kollect.core/MeterRegistry { // com.davils.kollect.core/MeterRegistry|null[0]
     final val limits // com.davils.kollect.core/MeterRegistry.limits|{}limits[0]
         final fun <get-limits>(): com.davils.kollect.core.limit/RegistryLimits // com.davils.kollect.core/MeterRegistry.limits.<get-limits>|<get-limits>(){}[0]
@@ -1345,6 +1535,40 @@ final value class com.davils.kollect.core.name/MetricName : kotlin/Comparable<co
     }
 }
 
+final value class com.davils.kollect.core.trace/SpanId { // com.davils.kollect.core.trace/SpanId|null[0]
+    final val value // com.davils.kollect.core.trace/SpanId.value|{}value[0]
+        final fun <get-value>(): kotlin/String // com.davils.kollect.core.trace/SpanId.value.<get-value>|<get-value>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kollect.core.trace/SpanId.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kollect.core.trace/SpanId.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kollect.core.trace/SpanId.toString|toString(){}[0]
+
+    final object Companion { // com.davils.kollect.core.trace/SpanId.Companion|null[0]
+        final const val LENGTH // com.davils.kollect.core.trace/SpanId.Companion.LENGTH|{}LENGTH[0]
+            final fun <get-LENGTH>(): kotlin/Int // com.davils.kollect.core.trace/SpanId.Companion.LENGTH.<get-LENGTH>|<get-LENGTH>(){}[0]
+
+        final fun of(kotlin/String): com.davils.kollect.core.trace/SpanId // com.davils.kollect.core.trace/SpanId.Companion.of|of(kotlin.String){}[0]
+        final fun ofOrNull(kotlin/String): com.davils.kollect.core.trace/SpanId? // com.davils.kollect.core.trace/SpanId.Companion.ofOrNull|ofOrNull(kotlin.String){}[0]
+    }
+}
+
+final value class com.davils.kollect.core.trace/TraceId { // com.davils.kollect.core.trace/TraceId|null[0]
+    final val value // com.davils.kollect.core.trace/TraceId.value|{}value[0]
+        final fun <get-value>(): kotlin/String // com.davils.kollect.core.trace/TraceId.value.<get-value>|<get-value>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.davils.kollect.core.trace/TraceId.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.davils.kollect.core.trace/TraceId.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.davils.kollect.core.trace/TraceId.toString|toString(){}[0]
+
+    final object Companion { // com.davils.kollect.core.trace/TraceId.Companion|null[0]
+        final const val LENGTH // com.davils.kollect.core.trace/TraceId.Companion.LENGTH|{}LENGTH[0]
+            final fun <get-LENGTH>(): kotlin/Int // com.davils.kollect.core.trace/TraceId.Companion.LENGTH.<get-LENGTH>|<get-LENGTH>(){}[0]
+
+        final fun of(kotlin/String): com.davils.kollect.core.trace/TraceId // com.davils.kollect.core.trace/TraceId.Companion.of|of(kotlin.String){}[0]
+        final fun ofOrNull(kotlin/String): com.davils.kollect.core.trace/TraceId? // com.davils.kollect.core.trace/TraceId.Companion.ofOrNull|ofOrNull(kotlin.String){}[0]
+    }
+}
+
 open class com.davils.kollect.core.declare/FamilyBuilder { // com.davils.kollect.core.declare/FamilyBuilder|null[0]
     final var description // com.davils.kollect.core.declare/FamilyBuilder.description|{}description[0]
         final fun <get-description>(): kotlin/String // com.davils.kollect.core.declare/FamilyBuilder.description.<get-description>|<get-description>(){}[0]
@@ -1373,6 +1597,10 @@ final object com.davils.kollect.core.event/MetricTopics { // com.davils.kollect.
 final object com.davils.kollect.core.internal.text/Decimals { // com.davils.kollect.core.internal.text/Decimals|null[0]
     final fun boundText(kotlin/Double): kotlin/String // com.davils.kollect.core.internal.text/Decimals.boundText|boundText(kotlin.Double){}[0]
     final fun text(kotlin/Double): kotlin/String // com.davils.kollect.core.internal.text/Decimals.text|text(kotlin.Double){}[0]
+}
+
+final object com.davils.kollect.core.internal.text/SensitiveKeys { // com.davils.kollect.core.internal.text/SensitiveKeys|null[0]
+    final fun matches(kotlin/String): kotlin/Boolean // com.davils.kollect.core.internal.text/SensitiveKeys.matches|matches(kotlin.String){}[0]
 }
 
 final object com.davils.kollect.core.internal.text/TextRules { // com.davils.kollect.core.internal.text/TextRules|null[0]
@@ -1444,8 +1672,11 @@ final fun com.davils.kollect.core.internal.limit/sameBounds(kotlin.collections/L
 final fun com.davils.kollect.core.internal.limit/showBounds(kotlin/String, kotlin.collections/List<com.davils.kollect.core.internal.limit/Bound>, kotlin.collections/List<com.davils.kollect.core.internal.limit/DurationBound>): kotlin/String // com.davils.kollect.core.internal.limit/showBounds|showBounds(kotlin.String;kotlin.collections.List<com.davils.kollect.core.internal.limit.Bound>;kotlin.collections.List<com.davils.kollect.core.internal.limit.DurationBound>){}[0]
 final fun com.davils.kollect.core.limit/healthLimits(com.davils.kollect.core.limit/HealthLimits = ..., kotlin/Function1<com.davils.kollect.core.limit/HealthLimitsBuilder, kotlin/Unit>): com.davils.kollect.core.limit/HealthLimits // com.davils.kollect.core.limit/healthLimits|healthLimits(com.davils.kollect.core.limit.HealthLimits;kotlin.Function1<com.davils.kollect.core.limit.HealthLimitsBuilder,kotlin.Unit>){}[0]
 final fun com.davils.kollect.core.limit/registryLimits(com.davils.kollect.core.limit/RegistryLimits = ..., kotlin/Function1<com.davils.kollect.core.limit/RegistryLimitsBuilder, kotlin/Unit>): com.davils.kollect.core.limit/RegistryLimits // com.davils.kollect.core.limit/registryLimits|registryLimits(com.davils.kollect.core.limit.RegistryLimits;kotlin.Function1<com.davils.kollect.core.limit.RegistryLimitsBuilder,kotlin.Unit>){}[0]
+final fun com.davils.kollect.core.limit/spanLimits(com.davils.kollect.core.limit/SpanLimits = ..., kotlin/Function1<com.davils.kollect.core.limit/SpanLimitsBuilder, kotlin/Unit>): com.davils.kollect.core.limit/SpanLimits // com.davils.kollect.core.limit/spanLimits|spanLimits(com.davils.kollect.core.limit.SpanLimits;kotlin.Function1<com.davils.kollect.core.limit.SpanLimitsBuilder,kotlin.Unit>){}[0]
 final fun com.davils.kollect.core.log/metricLogging(kotlin/Function1<com.davils.kollect.core.log/MetricLoggingBuilder, kotlin/Unit>): com.davils.kollect.core.log/MetricLogging // com.davils.kollect.core.log/metricLogging|metricLogging(kotlin.Function1<com.davils.kollect.core.log.MetricLoggingBuilder,kotlin.Unit>){}[0]
 final fun com.davils.kollect.core.slo/objective(kotlin/Function1<com.davils.kollect.core.slo/ObjectiveBuilder, kotlin/Unit>): com.davils.kollect.core.slo/Objective // com.davils.kollect.core.slo/objective|objective(kotlin.Function1<com.davils.kollect.core.slo.ObjectiveBuilder,kotlin.Unit>){}[0]
+final fun com.davils.kollect.core.trace/spanRecorder(com.davils.kollect.core.trace/SpanSink, kotlin.time/Clock = ..., kotlin.time/TimeSource = ..., kotlin/Function1<com.davils.kollect.core.trace/SpanRecorderBuilder, kotlin/Unit> = ...): com.davils.kollect.core.trace/SpanRecorder // com.davils.kollect.core.trace/spanRecorder|spanRecorder(com.davils.kollect.core.trace.SpanSink;kotlin.time.Clock;kotlin.time.TimeSource;kotlin.Function1<com.davils.kollect.core.trace.SpanRecorderBuilder,kotlin.Unit>){}[0]
 final fun com.davils.kollect.core/meterRegistry(kotlin.time/Clock = ..., kotlin.time/TimeSource.WithComparableMarks = ..., kotlin/Function1<com.davils.kollect.core/MeterRegistryBuilder, kotlin/Unit> = ...): com.davils.kollect.core/MeterRegistry // com.davils.kollect.core/meterRegistry|meterRegistry(kotlin.time.Clock;kotlin.time.TimeSource.WithComparableMarks;kotlin.Function1<com.davils.kollect.core.MeterRegistryBuilder,kotlin.Unit>){}[0]
 final inline fun <#A: kotlin/Any?> (com.davils.kollect.core.meter/Timer).com.davils.kollect.core.meter/time(kotlin/Function0<#A>): #A // com.davils.kollect.core.meter/time|time@com.davils.kollect.core.meter.Timer(kotlin.Function0<0:0>){0§<kotlin.Any?>}[0]
 final inline fun <#A: kotlin/Any?> (com.davils.kollect.core.trace/Tracer).com.davils.kollect.core.trace/traced(kotlin/String, com.davils.kollect.core.trace/SpanKind = ..., kotlin/Function1<com.davils.kollect.core.trace/Span, #A>): #A // com.davils.kollect.core.trace/traced|traced@com.davils.kollect.core.trace.Tracer(kotlin.String;com.davils.kollect.core.trace.SpanKind;kotlin.Function1<com.davils.kollect.core.trace.Span,0:0>){0§<kotlin.Any?>}[0]
+final inline fun <#A: kotlin/Any?> (com.davils.kollect.core.trace/Tracer).com.davils.kollect.core.trace/traced(kotlin/String, com.davils.kollect.core.trace/SpanKind, com.davils.kollect.core.trace/SpanContext?, kotlin/Function1<com.davils.kollect.core.trace/Span, #A>): #A // com.davils.kollect.core.trace/traced|traced@com.davils.kollect.core.trace.Tracer(kotlin.String;com.davils.kollect.core.trace.SpanKind;com.davils.kollect.core.trace.SpanContext?;kotlin.Function1<com.davils.kollect.core.trace.Span,0:0>){0§<kotlin.Any?>}[0]

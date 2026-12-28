@@ -26,6 +26,15 @@ package com.davils.kollect.core.trace
  */
 public interface Span {
     /**
+     * The identity of the span, the parent of the spans that belong to it and, as [SpanContext.traceparent], what an
+     * outgoing request carries; null when the tracer knows no trace contexts, which is the default. A caller that finds
+     * null passes on the context it was called with.
+     *
+     * @since 3.1.0
+     */
+    public val context: SpanContext? get() = null
+
+    /**
      * Adds the attribute [key] with [value].
      *
      * @param key the key, such as `http.request.method`.
@@ -33,6 +42,16 @@ public interface Span {
      * @since 1.0.0
      */
     public fun attribute(key: String, value: String)
+
+    /**
+     * Adds an event that happens now; a tracer that records no events ignores it, which is the default.
+     *
+     * @param name the name of the event, such as `retry`.
+     * @param attributes the attributes of the event.
+     * @since 3.1.0
+     */
+    public fun event(name: String, attributes: Map<String, String> = emptyMap()) {
+    }
 
     /**
      * Ends the span with [outcome].

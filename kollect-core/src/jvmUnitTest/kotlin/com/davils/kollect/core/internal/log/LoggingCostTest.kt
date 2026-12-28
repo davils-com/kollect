@@ -22,6 +22,7 @@ import com.davils.kollect.core.fixture.DisabledLogger
 import com.davils.kollect.core.fixture.counterOf
 import com.davils.kollect.core.fixture.loggingTo
 import com.davils.kollect.core.fixture.testRegistry
+import com.davils.kollect.core.internal.trace.RecorderHook
 import com.davils.kollect.core.snapshot.MetricsSnapshot
 import com.davils.kore.core.annotation.DavilsInternal
 import io.kotest.core.spec.style.FunSpec
@@ -35,7 +36,7 @@ import com.sun.management.ThreadMXBean as AllocationBean
 private const val WARM_UP: Int = 20_000
 private const val CALLS: Int = 200_000
 private const val BUDGET_BYTES: Long = 64L * 1024L
-private const val RECORDS_PER_CALL: Long = 5L
+private const val RECORDS_PER_CALL: Long = 6L
 private const val SERIES: Int = 3
 
 private fun allocatedBy(run: (Int) -> Unit): Long {
@@ -54,6 +55,7 @@ class LoggingCostTest : FunSpec({
         val registry = RegistryLog(writer)
         val binders = BinderLog(writer)
         val health = HealthLog(writer)
+        val trace = TraceLog(writer)
         val snapshot = MetricsSnapshot(Instant.fromEpochSeconds(0L), emptyList())
         val cause = IllegalStateException("failed")
         val tick = 1.milliseconds
@@ -62,6 +64,7 @@ class LoggingCostTest : FunSpec({
                 binders.jobEnded(monitor = "imports", outcome = "completed")
                 binders.refused("io")
                 binders.spanFailed(span = cause, cause = cause)
+                trace.failed(hook = RecorderHook.Sink, instance = cause, cause = cause)
                 registry.snapshot(snapshot, SERIES)
                 health.indicatorTimedOut(path = "db", timeout = tick)
             }

@@ -29,6 +29,14 @@ import kotlin.time.Duration.Companion.seconds
 private const val VALIDATED: String = "validate, compare and show"
 private const val CHANGED: Int = 2
 
+private val spanCeilings: List<Pair<Int, SpanLimitsBuilder.(Int) -> Unit>> = listOf(
+    SpanLimits.HARD_ATTRIBUTES to { value -> maximumAttributes = value },
+    SpanLimits.HARD_EVENTS to { value -> maximumEvents = value },
+    SpanLimits.HARD_ATTRIBUTES_PER_EVENT to { value -> maximumAttributesPerEvent = value },
+    SpanLimits.HARD_NAME_LENGTH to { value -> maximumNameLength = value },
+    SpanLimits.HARD_VALUE_LENGTH to { value -> maximumValueLength = value },
+)
+
 class LimitsTest : FunSpec({
     context("registry limits") {
         test("start from the documented defaults") {
@@ -64,6 +72,26 @@ class LimitsTest : FunSpec({
         test("start from their base") {
             val base = registryLimits { maximumLabels = CHANGED }
             registryLimits(base) { maximumFamilies = CHANGED }.maximumLabels shouldBe CHANGED
+        }
+    }
+
+    context("span limits") {
+        test(VALIDATED) {
+            val limits = spanLimits { maximumEvents = CHANGED }
+            spanLimits(limits) { maximumAttributes = CHANGED }.maximumEvents shouldBe CHANGED
+            limits shouldNotBe SpanLimits.Default
+            SpanLimits.Default.equals(1) shouldBe false
+            spanLimits { } shouldBe SpanLimits.Default
+            spanLimits { }.hashCode() shouldBe SpanLimits.Default.hashCode()
+            limits.toString() shouldContain "events=$CHANGED"
+        }
+
+        test("accept every hard ceiling and refuse one more and none") {
+            spanCeilings.forEach { [ceiling, set] ->
+                spanLimits { set(ceiling) } shouldNotBe SpanLimits.Default
+                shouldThrow<ValidationException> { spanLimits { set(ceiling + 1) } }
+                shouldThrow<ValidationException> { spanLimits { set(0) } }
+            }
         }
     }
 

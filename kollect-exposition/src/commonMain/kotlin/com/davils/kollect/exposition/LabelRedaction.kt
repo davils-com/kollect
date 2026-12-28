@@ -14,19 +14,13 @@
  * limitations under the License.
  */
 
+@file:OptIn(DavilsInternal::class)
+
 package com.davils.kollect.exposition
 
+import com.davils.kollect.core.internal.text.SensitiveKeys
 import com.davils.kollect.core.name.LabelKey
-
-private val SENSITIVE: List<String> = listOf(
-    "password",
-    "secret",
-    "token",
-    "authorization",
-    "cookie",
-    "session",
-    "api_key",
-)
+import com.davils.kore.core.annotation.DavilsInternal
 
 /**
  * Decides which label values an exposition replaces with the redaction marker of Kore, `****`, so a secret that
@@ -56,7 +50,7 @@ public fun interface LabelRedaction {
          *
          * @since 1.0.0
          */
-        public val Sensitive: LabelRedaction = LabelRedaction { key -> SENSITIVE.any(key.value::contains) }
+        public val Sensitive: LabelRedaction = LabelRedaction { key -> SensitiveKeys.matches(key.value) }
 
         /**
          * Redacts nothing.

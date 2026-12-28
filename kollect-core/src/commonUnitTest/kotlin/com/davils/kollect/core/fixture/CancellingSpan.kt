@@ -16,12 +16,17 @@
 package com.davils.kollect.core.fixture
 
 import com.davils.kollect.core.trace.Span
+import com.davils.kollect.core.trace.SpanContext
 import com.davils.kollect.core.trace.SpanOutcome
 import kotlin.coroutines.cancellation.CancellationException
 
 private const val CANCELLED: String = "The span was cancelled"
 
 internal object CancellingSpan : Span {
+    override val context: SpanContext get() = throw CancellationException(CANCELLED)
+
+    override fun event(name: String, attributes: Map<String, String>): Unit = throw CancellationException(CANCELLED)
+
     override fun attribute(key: String, value: String): Unit = throw CancellationException(CANCELLED)
 
     override fun end(outcome: SpanOutcome): Unit = throw CancellationException(CANCELLED)

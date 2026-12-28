@@ -20,6 +20,7 @@ import com.davils.kollect.core.Family
 import com.davils.kollect.core.internal.log.BinderLog
 import com.davils.kollect.core.meter.Timer
 import com.davils.kollect.core.trace.Span
+import com.davils.kollect.core.trace.SpanContext
 import com.davils.kollect.core.trace.SpanKind
 import com.davils.kollect.core.trace.Tracer
 import com.davils.kore.core.failure.isolated
@@ -33,8 +34,13 @@ internal class MeteredTracer(
 ) : Tracer {
     private val failures: TraceFailures = TraceFailures(log)
 
-    override fun start(operation: String, kind: SpanKind): Span {
-        val started = isolated { delegate.start(operation, kind) }
+    override fun start(operation: String, kind: SpanKind): Span =
+        metered(operation, isolated { delegate.start(operation, kind) })
+
+    override fun start(operation: String, kind: SpanKind, parent: SpanContext?): Span =
+        metered(operation, isolated { delegate.start(operation, kind, parent) })
+
+    private fun metered(operation: String, started: Result<Span>): Span {
         started.onFailure { cause -> failures.tracerFailed(delegate, cause) }
         return MeteredSpan(
             delegate = started.getOrNull() ?: NoopSpan,

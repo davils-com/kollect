@@ -21,7 +21,7 @@ plugins {
 kreate {
     project {
         description = "The metrics library of Davils: counters, gauges, histograms and timers with bounded " +
-            "cardinality, consistent snapshots, fail-closed health, service level objectives and minimal tracing, " +
+            "cardinality, consistent snapshots, fail-closed health, service level objectives and distributed tracing, " +
             "for the JVM, WebAssembly and Kotlin/Native."
     }
 }

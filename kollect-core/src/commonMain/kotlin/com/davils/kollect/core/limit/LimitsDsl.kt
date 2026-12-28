@@ -37,6 +37,22 @@ public fun registryLimits(
 }
 
 /**
+ * Builds validated span limits that start from [base] and change what [configure] sets.
+ *
+ * @param base the limits every property starts from; [SpanLimits.Default] by default.
+ * @param configure sets the limits that differ from [base].
+ * @return the limits.
+ * @throws com.davils.kore.core.validation.report.ValidationException if a limit is below 1 or above its hard ceiling.
+ * @since 3.1.0
+ */
+public fun spanLimits(base: SpanLimits = SpanLimits.Default, configure: SpanLimitsBuilder.() -> Unit): SpanLimits {
+    val builder = SpanLimitsBuilder()
+    builder.from(base)
+    builder.configure()
+    return builder.build()
+}
+
+/**
  * Builds validated limits that start from [base] and change what [configure] sets.
  *
  * @param base the limits every property starts from; [HealthLimits.Default] by default.

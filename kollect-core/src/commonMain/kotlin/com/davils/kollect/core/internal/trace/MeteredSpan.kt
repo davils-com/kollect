@@ -21,6 +21,7 @@ package com.davils.kollect.core.internal.trace
 import com.davils.kollect.core.Family
 import com.davils.kollect.core.meter.Timer
 import com.davils.kollect.core.trace.Span
+import com.davils.kollect.core.trace.SpanContext
 import com.davils.kollect.core.trace.SpanOutcome
 import com.davils.kore.core.failure.isolated
 import kotlin.concurrent.atomics.AtomicBoolean
@@ -36,8 +37,18 @@ internal class MeteredSpan(
 ) : Span {
     private val ended: AtomicBoolean = AtomicBoolean(false)
 
+    override val context: SpanContext?
+        get() {
+            val context = isolated { delegate.context }
+            return context.onFailure(::failed).getOrNull()
+        }
+
     override fun attribute(key: String, value: String) {
         isolated { delegate.attribute(key, value) }.onFailure(::failed)
+    }
+
+    override fun event(name: String, attributes: Map<String, String>) {
+        isolated { delegate.event(name, attributes) }.onFailure(::failed)
     }
 
     override fun end(outcome: SpanOutcome) {
