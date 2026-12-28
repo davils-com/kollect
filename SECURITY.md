@@ -29,14 +29,17 @@ that an attacker controls:
 - **label values** an application records, such as paths, user agents or tenant names,
 - the **bodies of OTLP requests** an application passes to an ingestion, every byte of them,
 - the **`Accept` header** of a scrape,
+- the **`traceparent` header** of a request an application parses,
+- the **operations, attributes and events of spans**, such as paths or identifiers a caller sent,
 - **names** that come from configuration, such as the names of meters, label keys and health members,
-- the **failures** that filters, callbacks, indicators, tracers and transports throw, including their messages.
+- the **failures** that filters, callbacks, indicators, tracers, samplers, redactions, span sinks and transports throw,
+  including their messages.
 
 Each input arrives at one module, so an application carries only the surface of the formats it uses:
 
 | Module | Untrusted input it handles |
 |---|---|
-| `kollect-core` | Label values, names from configuration and the failures of foreign code |
+| `kollect-core` | Label values, span operations, attributes and events, the `traceparent` header, names from configuration and the failures of foreign code |
 | `kollect-exposition` | The `Accept` header of a scrape and the label values it escapes |
 | `kollect-otlp` | Every byte of an OTLP request handed to an ingestion; the only decoder of untrusted bytes in kollect |
 | `kollect-siem` | The label values, names and sources it escapes into ECS and CEF |
@@ -47,9 +50,10 @@ ingestion, and the availability of the registry, the ingestion and the exporter.
 
 kollect defends against this attacker with limits that are checked before any work, a protobuf reader that checks every
 length before it allocates and charges every step to a work budget, a source label that only the application sets,
-ordered instead of hashed structures for input, containment of every callback, escaping and refusal at every text
-sink, and redaction of sensitive labels. The limits are the properties of `RegistryLimits`, `ExpositionLimits`,
-`ExportLimits`, `IngestLimits` and `HealthLimits`; their KDoc lists every default and every hard ceiling.
+ordered instead of hashed structures for input, containment of every callback, escaping and refusal at every text sink,
+and redaction of sensitive labels. The limits are the properties of `RegistryLimits`, `ExpositionLimits`,
+`ExportLimits`, `SpanLimits`, `SpanExportLimits`, `IngestLimits` and `HealthLimits`; their KDoc lists every default and
+every hard ceiling.
 
 ### What the application is responsible for
 
@@ -63,18 +67,24 @@ kollect speaks no HTTP, so these belong to the application:
   port or behind authentication.
 - **Protection of detailed probes.** `ProbeDetail.Checks` shows every health member; serve it only to authenticated
   callers. The default `StatusOnly` is safe for anybody.
+- **Trust in trace contexts.** The sampled flag and the trace id of a `traceparent` are the word of the caller. A
+  service that does not trust its callers starts its spans without their context, or they decide what it records and
+  which trace its spans join.
+- **What a span carries.** Redaction knows keys, not values. Record no personal data and no secret under a harmless key.
 - **TLS** for every transport and every route.
 
 ## Guarantees
 
 - A histogram point always satisfies `count == sum of buckets`, and its sum, minimum and maximum belong to the same
   observations, also under concurrent recording.
-- Every exported point is accounted for exactly once: delivered, rejected by the receiver, dropped with a reason or
-  pending. Nothing disappears silently.
+- Every exported point and span is accounted for exactly once: delivered, rejected by the receiver, dropped with a
+  reason or pending. Nothing disappears silently.
+- Starting and ending a span never waits for a receiver, and a receiver that is slow or gone never makes the queue of
+  spans grow beyond `SpanExportLimits`.
 - A series of one ingestion source never carries the points of another, and a counter of a source never decreases
   because one of its instances falls silent.
-- A failing filter, callback, indicator, tracer, observer, transport or logger never disturbs the registry or its
-  callers.
+- A failing filter, callback, indicator, tracer, sampler, redaction, span sink, observer, transport or logger never
+  disturbs the registry or its callers.
 - Log records carry text from callers only as field values, never in a message, and never carry label values.
 - Health is Down when kollect cannot tell, unless a rule loosens it to Degraded.
 
@@ -87,7 +97,9 @@ The following are **in scope**:
 - a sender that can write into the series of another source, or set the label `kollect.source`,
 - untrusted text that reaches an exposition, a probe, a `toString` or an exception message unescaped, or that breaks
   the format of an exposition,
-- a sensitive label value that leaves the process although its key matches the active `LabelRedaction`,
+- a sensitive label value that leaves the process although its key matches the active `LabelRedaction`, or a sensitive
+  attribute of a span although its key matches the active `AttributeRedaction`,
+- a `traceparent` that makes `SpanContext.parse` throw, work beyond its length or return ids that break the format,
 - a torn histogram point, a counter that decreases, or an export accounting that does not add up,
 - a structure that grows beyond its limit, or a limit beyond its hard ceiling,
 - health that reports Up for a member without data, with stale data or with a failing check.
@@ -98,15 +110,17 @@ The following are **not** vulnerabilities in kollect:
 - an application that raises a limit to its hard ceiling and runs out of memory within it,
 - an application that hands an unauthenticated value to an ingestion as its `Source`,
 - an application that serves `/metrics` or detailed probes to the public,
-- a secret recorded under a label key that the active `LabelRedaction` does not match,
+- a secret recorded under a label or attribute key that the active redaction does not match,
 - a callback that blocks its thread, since callbacks run on the caller's coroutines.
 
 ## Known Limitations
 
-- **In memory only.** The registry, the export queue and the ingestion keep their state in memory; what is not
+- **In memory only.** The registry, the export queues and the ingestion keep their state in memory; what is not
   delivered when the process ends is lost. Every loss before that is counted.
 - **Cumulative by default.** A cumulative exporter replaces an unsent request by a newer one, so a receiver sees fewer
   but correct samples during an outage. Delta temporality is opt-in and drops data when its queue is full.
+- **Spans are dropped, not delayed.** A full queue drops the span that just ended. A span that never ends is never
+  exported and not counted. Spans carry string attributes and no links, and `tracestate` is left to the application.
 - **No exponential histograms, no summaries, no exemplars.** Ingestion rejects the points of exponential histograms
   and summaries as `UnsupportedType` and ignores exemplars.
 - **A snapshot may stall.** A reader waits at most `maximumSnapshotStall` for the writers of a histogram; a family that

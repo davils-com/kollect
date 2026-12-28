@@ -5,6 +5,43 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 3.1.0 - 2026-12-28
+
+### Added
+
+- **Distributed traces.** `spanRecorder(sink)` of `kollect-core` builds a `SpanRecorder`, a `Tracer` that gives every
+  span an id, links it to its parent, decides at the root of a trace whether it is recorded and hands every recorded
+  span to a `SpanSink` once it ended.
+  - `SpanContext` holds the `TraceId`, the `SpanId` and the sampling decision. `SpanContext.parse` reads the W3C header
+    `traceparent` of another service as a remote parent, or returns null if it breaks the format, and
+    `SpanContext.traceparent` writes it.
+  - `Tracer.start(operation, kind, parent)` and `traced(operation, kind, parent)` start a child, `Span.context` is the
+    context to pass on and `Span.event` records something that happened during the span. All of them have defaults, so
+    a `Tracer` or `Span` written for an earlier version compiles, links and works as before, without contexts.
+    `metered(registry)` passes them on.
+  - `Sampler.Always`, `Sampler.Never` and `Sampler.ratio(fraction)` decide about new traces; children inherit the
+    decision, also from a remote parent.
+  - `SpanLimits` bounds a span: 64 attributes, 32 events, 16 attributes per event, names of 128 and values of 256
+    characters by default. What does not fit or is invalid is left out and counted in the `SpanRecord`, never cut.
+  - Values of attributes whose key looks sensitive are stored as `****`; `AttributeRedaction` changes that.
+  - A sampler, redaction, entropy or sink that throws never makes a span fail. It is counted in
+    `SpanRecorder.failures` and logged once to the new child logger `trace`.
+- **OTLP export of traces** in `kollect-otlp`. `spanExporter(scope, resource, transport)` builds a `SpanExporter`, a
+  `SpanSink` that sends ended spans in batches through the same `Transport` as the metrics, as OTLP 1.12.0 in protobuf
+  for `/v1/traces`.
+  - Ending a span never waits: `SpanExportLimits` bounds the queue to 2,048 spans and an estimated 16 MiB by default,
+    and a full queue drops the span that just ended with `DropReason.QueueFull`. A batch is sent when 512 spans wait
+    and at the latest after 5 seconds, with the retries, backoff and `Retry-After` of the metrics.
+  - `accounting()` counts every span as delivered, rejected, dropped by reason or pending; `flush(timeout)` and
+    `shutdown(timeout)` send what waits.
+  - `encodeOtlp(spans, resource)` encodes spans without an exporter and returns an `OtlpSpanBatch`.
+
+### Fixed
+
+- `MetricExporter.accounting()` holds `produced = delivered + rejected + dropped + pending` at every moment, also while
+  another coroutine settles a request. The counters were read one after the other, so an account taken in that moment
+  could be off by the points of that request.
+
 ## 3.0.0 - 2026-12-11
 
 ### Added

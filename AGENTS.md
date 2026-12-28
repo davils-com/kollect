@@ -2,18 +2,18 @@
 
 Binding rules for every agent and every person working in this repository. kollect is the metrics library of Davils:
 meters with bounded cardinality, consistent snapshots, Prometheus and OpenMetrics exposition for Grafana, OTLP/HTTP
-protobuf export and ingestion, SIEM records (ECS JSON lines and CEF), fail-closed health and binders for the JVM,
-coroutines and [konfetti](https://github.com/davils-com/konfetti), for Kotlin on the JVM, on WebAssembly (`wasmJs`) and
-on Kotlin/Native, built on [Kore](https://github.com/davils-com/kore). It is published under the Apache License 2.0 and
-is built for critical infrastructure, with security and correctness first.
+protobuf export and ingestion, distributed traces, SIEM records (ECS JSON lines and CEF), fail-closed health and binders
+for the JVM, coroutines and [konfetti](https://github.com/davils-com/konfetti), for Kotlin on the JVM, on WebAssembly
+(`wasmJs`) and on Kotlin/Native, built on [Kore](https://github.com/davils-com/kore). It is published under the Apache
+License 2.0 and is built for critical infrastructure, with security and correctness first.
 
 ## Repository
 
 | Module | Artifact | Purpose |
 |---|---|---|
-| `kollect-core` | `com.davils:kollect-core` | Registry, meters, filters, snapshots, health, service level objectives, tracing, events, logging and the binders |
+| `kollect-core` | `com.davils:kollect-core` | Registry, meters, filters, snapshots, health, service level objectives, tracing with the span recorder and W3C trace contexts, events, logging and the binders |
 | `kollect-exposition` | `com.davils:kollect-exposition` | Prometheus and OpenMetrics exposition and `ExpositionLimits` |
-| `kollect-otlp` | `com.davils:kollect-otlp` | OTLP encoding and ingestion, the protobuf codec, `IngestLimits` and, in `otlp.export`, the export pipeline and `ExportLimits` |
+| `kollect-otlp` | `com.davils:kollect-otlp` | OTLP encoding of snapshots and spans, the ingestion, the protobuf codec, `IngestLimits` and, in `otlp.export`, the export pipelines, `ExportLimits` and `SpanExportLimits` |
 | `kollect-siem` | `com.davils:kollect-siem` | SIEM records (ECS JSON lines and CEF) of snapshots, events and ingestions |
 | `build-logic` | - | One convention plugin per concern, composed by `kollect.kotlin-library` for every module and `kollect.root` for the root project; they hold nothing but `plugins { }` and `kreate { }` |
 
@@ -138,6 +138,9 @@ baseline, for main and test sources alike. Build scripts and `build-logic` follo
 - **Every exported point is accounted for.** `produced = delivered + rejected + dropped + pending` holds for every
   exporter under retries, throttling, cancellation and shutdown. A change to the export pipeline ships with a test of
   this identity.
+  The points of a `SpanExporter` are spans.
+- **Traces never slow the traced work.** Ending a span never waits, suspends or logs per span; a full queue drops the
+  span that just ended and counts it. The sampling decision is made once, at the root, and inherited by every child.
 - **Numbers print the same everywhere.** Every number in text goes through `ShortestDecimal` of Kore, so the JVM and
   Wasm write identical expositions.
 
@@ -147,9 +150,9 @@ Every input of kollect may come from an attacker: label values, OTLP request bod
 from configuration and the text of failures. kollect is built so that a mistake of a caller fails closed.
 
 - **Limits before work.** Families, series, labels, lengths, buckets, states, tasks, filters, exposition size, export
-  queue and payloads, ingestion sources, series, rates and time windows and the health tree are bounded by
-  `RegistryLimits`, `ExpositionLimits`, `ExportLimits`, `IngestLimits` and `HealthLimits`, whose hard ceilings no
-  configuration exceeds. Nothing is truncated silently.
+  queues and payloads, spans with their attributes and events, ingestion sources, series, rates and time windows and the
+  health tree are bounded by `RegistryLimits`, `ExpositionLimits`, `ExportLimits`, `SpanLimits`, `SpanExportLimits`,
+  `IngestLimits` and `HealthLimits`, whose hard ceilings no configuration exceeds. Nothing is truncated silently.
 - **Hostile bytes are decoded within a budget.** The protobuf reader checks every length before it allocates, reads at
   most ten bytes of a varint, refuses groups, decodes UTF-8 strictly, never recurses and charges every step to a
   `WorkBudget`. A malformed request ends in `IngestVerdict.Malformed`, never in an exception.
@@ -161,14 +164,15 @@ from configuration and the text of failures. kollect is built so that a mistake 
 - **Escape untrusted text exactly once, at the sink.** Exposition escapes label values by the specification and refuses
   a family with control characters or lone surrogates instead of changing it. Every `toString` and exception message
   that shows text from a caller writes it through `SafeText` of Kore.
-- **Secrets never leak.** Labels whose key looks sensitive are written as `****` in every exposition by default. A
-  resource carries only attributes the application set; kollect detects nothing about the host.
-- **Foreign code is contained.** Filters, observed callbacks, health indicators, tracers, transports, observers and the
-  entropy run inside `isolated` of Kore when they do not suspend and inside `attempted` when they do, never inside
-  `contained`, which lets a foreign `CancellationException` through. Their failure becomes a refusal, an unreadable
-  family, a Down member or a counted failure, never an exception in the caller.
-- **Randomness is secure by default.** The jitter of retries comes from the `Entropy` of konfetti, which defaults to
-  `SecureEntropy` of Kore.
+- **Secrets never leak.** Labels whose key looks sensitive are written as `****` in every exposition by default, and
+  attributes of spans are replaced by it before they are stored; both use the words of `SensitiveKeys`. A resource
+  carries only attributes the application set; kollect detects nothing about the host.
+- **Foreign code is contained.** Filters, observed callbacks, health indicators, tracers, samplers, redactions, span
+  sinks, transports, observers and the entropy run inside `isolated` of Kore when they do not suspend and inside
+  `attempted` when they do, never inside `contained`, which lets a foreign `CancellationException` through. Their
+  failure becomes a refusal, an unreadable family, a Down member or a counted failure, never an exception in the caller.
+- **Randomness is secure by default.** The jitter of retries comes from the `Entropy` of konfetti and the ids of traces
+  and spans from the `Entropy` of Kore; both default to `SecureEntropy` of Kore.
 - **Hide what Java must not reach.** The runtime lives in `internal` packages that `module-info.java` never exports,
   except through a qualified export to another kollect module.
 - **Every sink has an injection test** with hostile text, and every limit has a test at the limit and one past it.

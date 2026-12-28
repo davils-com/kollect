@@ -1,16 +1,17 @@
 # kollect
 
 kollect is the metrics library of Davils: meters with bounded cardinality and consistent snapshots, Prometheus and
-OpenMetrics exposition for Grafana, OTLP/HTTP export and ingestion, SIEM records in ECS and CEF, fail-closed health
-checks and binders for the JVM, coroutines and [konfetti](https://github.com/davils-com/konfetti), for Kotlin on the
-JVM, on WebAssembly (`wasmJs`) and on Kotlin/Native, built on [Kore](https://github.com/davils-com/kore) for use in
-critical infrastructure. It is published under the [Apache License 2.0](LICENSE).
+OpenMetrics exposition for Grafana, OTLP/HTTP export and ingestion, distributed traces, SIEM records in ECS and CEF,
+fail-closed health checks and binders for the JVM, coroutines and [konfetti](https://github.com/davils-com/konfetti),
+for Kotlin on the JVM, on WebAssembly (`wasmJs`) and on Kotlin/Native, built on
+[Kore](https://github.com/davils-com/kore) for use in critical infrastructure. It is published under the
+[Apache License 2.0](LICENSE).
 
 | Module | Artifact | What it holds |
 |---|---|---|
-| `kollect-core` | `com.davils:kollect-core` | The registry and its meters, filters, snapshots, health, service level objectives, tracing, events on konfetti topics, structured logging through kore-kheck and the binders for konfetti, coroutines and the JVM |
+| `kollect-core` | `com.davils:kollect-core` | The registry and its meters, filters, snapshots, health, service level objectives, distributed tracing with W3C trace contexts, events on konfetti topics, structured logging through kore-kheck and the binders for konfetti, coroutines and the JVM |
 | `kollect-exposition` | `com.davils:kollect-exposition` | Prometheus 0.0.4 and OpenMetrics 1.0 exposition for Grafana, bounded by `ExpositionLimits` |
-| `kollect-otlp` | `com.davils:kollect-otlp` | OTLP/HTTP protobuf: the encoding and export of snapshots and the bounded ingestion of requests from other senders |
+| `kollect-otlp` | `com.davils:kollect-otlp` | OTLP/HTTP protobuf: the encoding and export of snapshots and of spans and the bounded ingestion of requests from other senders |
 | `kollect-siem` | `com.davils:kollect-siem` | SIEM records of snapshots, events and ingestions as ECS JSON lines and CEF |
 
 Depend on `kollect-core` and on the formats you serve, nothing more: an application that is only scraped by Prometheus
@@ -105,6 +106,68 @@ val exporter = metricExporter(
     },
 )
 ```
+
+## Distributed traces
+
+A `Tracer` starts spans. `Tracer.None` records nothing, an application can adapt a tracing library to it, and
+`spanRecorder` of `kollect-core` is a tracer of kollect's own: it gives every span an id, links it to its parent,
+decides at the root of a trace whether the trace is recorded and hands every recorded span to a `SpanSink` once it
+ended. The `spanExporter` of `kollect-otlp` is such a sink and sends the spans in batches to an OpenTelemetry Collector
+or any other OTLP receiver:
+
+```kotlin
+val exporter = spanExporter(
+    scope = applicationScope,
+    resource = resource("checkout") { attribute("deployment.environment.name", "production") },
+    transport = Transport { payload ->
+        val answer = httpClient.post(tracesUrl, payload.contentType, payload.copyBytes())  // …/v1/traces
+        OtlpResponses.deliveryOf(answer.status, answer.body, answer.retryAfter)
+    },
+)
+val tracer = spanRecorder(exporter) { sampler = Sampler.ratio(0.1) }.metered(registry)
+```
+
+The context of a span travels to its children as a `SpanContext`. Within a process, pass it on as the parent; between
+services, write it into the header `traceparent` of the W3C Trace Context and read it back with `SpanContext.parse`,
+which returns null for anything that breaks the format:
+
+```kotlin
+suspend fun handle(request: Request): Response {
+    val caller = request.header("traceparent")?.let(SpanContext::parse)
+    return tracer.traced("checkout", SpanKind.Server, caller) { server ->
+        tracer.traced("payment", SpanKind.Client, server.context) { client ->
+            client.attribute("peer.service", "payment")
+            client.event("retry", mapOf("attempt" to "2"))
+            paymentClient.pay(request, traceparent = client.context?.traceparent)
+        }
+    }
+}
+```
+
+- **Sampling.** The sampler decides once, at the root. Every child inherits the decision, across services too, and a
+  span of a trace that is not recorded keeps its context, so the decision travels on. `Sampler.Always` is the default;
+  `Sampler.ratio` decides by the trace id alone, so services with the same fraction decide alike. The sampled flag of a
+  caller is the word of that caller: pass no parent for callers you do not trust.
+- **Limits.** `SpanLimits` bounds the attributes and events of a span and the length of its names and values. What does
+  not fit or breaks the rules is left out and counted in the span, never cut, and the counts are exported.
+- **Redaction.** The values of attributes whose key looks sensitive are replaced by `****` before they are stored, by
+  the words the expositions redact labels by; `redaction` changes that. A span is recorded with the attributes you give
+  it and nothing else: no message of a failure, no detail of the host.
+- **A slow or dead receiver costs spans, never time or memory.** Ending a span only puts it into a queue bounded by
+  `SpanExportLimits`, in spans and in estimated bytes. When the queue is full, the span that just ended is dropped and
+  counted. Call `shutdown(timeout)` when the application stops, to send what still waits.
+- **Every span is accounted for.** `exporter.accounting()` tells how many spans were delivered, rejected, dropped by
+  reason or are pending. Publish it with the metrics:
+
+  ```kotlin
+  registry.observedCounter("app.spans.dropped", { labelKeys("reason") }) {
+      exporter.accounting().dropped.forEach { [reason, spans] -> observe(spans.toDouble(), reason.name) }
+  }
+  ```
+
+Do not trace the calls of the transport with the tracer it exports for, or every export causes another. Attributes are
+strings; kollect writes no links and leaves `tracestate` to the application. `encodeOtlp(spans, resource)` encodes spans
+without an exporter, for an application that ships them another way.
 
 ## SIEM records
 
@@ -234,10 +297,11 @@ burn rate checks at most eight windows, and a quantile is determined for points 
 
 ## Logging
 
-kollect writes what happens to its registry, exporters, ingestions, health registries and expositions as structured
-records to a `Logger` of `com.davils:kore-kheck`, the logging API of [Kore](https://github.com/davils-com/kore).
-Every module of kollect logs through `kore-kheck` alone; the application takes the logger from its own
-[kheck](https://github.com/davils-com/kheck) engine. Without a `logging` setting nothing is logged.
+kollect writes what happens to its registry, exporters, span recorders, ingestions, health registries and expositions as
+structured records to a `Logger` of `com.davils:kore-kheck`, the logging API of
+[Kore](https://github.com/davils-com/kore). Every module of kollect logs through `kore-kheck` alone; the application
+takes the logger from its own [kheck](https://github.com/davils-com/kheck) engine. Without a `logging` setting nothing
+is logged.
 
 ```kotlin
 val metricLogs = metricLogging {
@@ -254,15 +318,17 @@ val health = healthRegistry(registry) {
 }
 ```
 
-`MeterRegistryBuilder`, `ExporterBuilder`, `OtlpIngestionBuilder`, `HealthRegistryBuilder` and `ExpositionBuilder`
-each take a `logging` setting. The binders and the metered tracer write to the logger of the registry they are bound
-to. Records go to children of the logger, so each category gets its own level in the configuration of kheck:
+`MeterRegistryBuilder`, `ExporterBuilder`, `SpanRecorderBuilder`, `SpanExporterBuilder`, `OtlpIngestionBuilder`,
+`HealthRegistryBuilder` and `ExpositionBuilder` each take a `logging` setting. The binders and the metered tracer write
+to the logger of the registry they are bound to. Records go to children of the logger, so each category gets its own
+level in the configuration of kheck:
 
 | Logger | Records |
 |---|---|
 | `<logger>.registry` | Created (Debug), closed (Info), families declared and removed (Debug), refused declarations (Warn, Info once closed), families that overflow (Warn, once), unreadable families and failing filters (Warn), rejected measurements and events (Warn, one record per snapshot with the counts per reason), snapshots (Trace) |
 | `<logger>.binders` | Binders bound and closed (Info), refused dispatches (Warn), the first failure of a tracer and of its spans (Warn), ended jobs (Trace, Debug when failed) |
-| `<logger>.export` | Started (Info), encoded snapshots and deliveries (Debug), partial deliveries, failing transports, observers and entropy and an entropy other than the secure default (Warn), retries (Info), drops (Warn, Info when a newer snapshot replaced them), flush timeouts (Warn), shutdowns (Info, Warn when points were dropped) |
+| `<logger>.trace` | An entropy other than the secure default (Warn), the first failure of the sampler, the redaction, the entropy and the sink of a span recorder each (Warn) |
+| `<logger>.export` | Started (Info), encoded snapshots or spans and deliveries (Debug), partial deliveries, failing transports, observers and entropy and an entropy other than the secure default (Warn), retries (Info), drops (Warn, Info when a newer snapshot replaced them), flush timeouts (Warn), shutdowns (Info, Warn when points or spans were dropped); spans a full queue dropped are one record per cycle with their number |
 | `<logger>.ingest` | Created and accepted requests (Debug), partially accepted and refused requests (Warn, with the counts per reason), forgotten and expired sources (Info) |
 | `<logger>.health` | Built and evaluated (Debug), status changes (Info to Up, Warn to Degraded, Error to Down), members that are not up (Debug), failing and slow indicators (Warn) |
 | `<logger>.exposition` | Written expositions (Debug), one record for the families left out, with their count per problem and the first eight names (Warn), expositions refused by a limit (Warn) |
@@ -272,19 +338,20 @@ codes with `http.response.status_code`; the rest start with `kollect.`, such as 
 `kollect.refusal`, `kollect.rejections`, `kollect.export.drop_reason`, `kollect.ingest.verdict` and
 `kollect.health.status`.
 
-Nothing is logged per measurement, per series or per point: meters, snapshots and the OTLP and exposition loops only
-count, and one record per snapshot, request, exposition or export cycle carries the counts. A disabled level costs one
-level check and allocates nothing. The registry writes its records after it releases its locks and keeps at most 1,024
-of them between two writes; the rest are counted in one warning. Label values are never logged, and ingestion sources
-only on opt-in; span operations are label values and are never logged either. A request, a declaration or a refused
-dispatch writes at most one record; limit a storm of them with the sampling of kheck. A logger that throws is
+Nothing is logged per measurement, per series, per point or per span: meters, snapshots and the OTLP and exposition
+loops only count, and one record per snapshot, request, exposition or export cycle carries the counts. A disabled level
+costs one level check and allocates nothing. The registry writes its records after it releases its locks and keeps at
+most 1,024 of them between two writes; the rest are counted in one warning. Label values are never logged, and ingestion
+sources only on opt-in; span operations are label values and are never logged either. A request, a declaration or a
+refused dispatch writes at most one record; limit a storm of them with the sampling of kheck. A logger that throws is
 contained and counted in `loggingFailures` of every component, and the registry reports it in its own family
-`kollect.logging.failures`. The prefix `kheck.logging` is silenced by default, so a registry that carries the
-telemetry of kheck never logs about it; `unsilence("kheck.logging")` turns that off.
+`kollect.logging.failures`. The prefix `kheck.logging` is silenced by default, so a registry that carries the telemetry
+of kheck never logs about it; `unsilence("kheck.logging")` turns that off.
 
 ## Security
 
-kollect assumes that label values, OTLP requests, `Accept` headers and the text of failures may come from an attacker.
+kollect assumes that label values, span attributes, OTLP requests, the headers `Accept` and `traceparent` and the text
+of failures may come from an attacker.
 Every structure is bounded by a limits class with hard ceilings, hostile bytes are decoded within a work budget, every
 source of ingested metrics is fenced into its own series, sensitive labels are redacted, foreign code runs contained,
 health fails closed, and logs carry no label values and no text from callers in their messages.
