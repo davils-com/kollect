@@ -35,6 +35,7 @@ private const val FIELD: Int = 3
 private const val LARGE: Long = 1L shl 62
 private const val BUDGET: Long = 10_000L
 private const val LIMIT: Int = 64
+private const val FIXED32_VALUE: Int = 0x81020304.toInt()
 private const val MAXIMUM_FUZZ_LENGTH: Int = 64
 private const val RATIO: Double = 1.5
 private const val GROUP_START: Byte = 0x0B
@@ -96,10 +97,17 @@ class WireTest : FunSpec({
         reader.hasMore shouldBe false
     }
 
+    test("a fixed32 is four bytes, least significant first, and skipped by the reader") {
+        val bytes = written { fixed32(field = FIELD, value = FIXED32_VALUE) }
+        bytes.toHexString() shouldBe "1d04030281"
+        readerOf(bytes).skipAll()
+    }
+
     test("defaults are left out") {
         written {
             uint64(FIELD, 0L)
             fixed64(FIELD, 0L)
+            fixed32(field = FIELD, value = 0)
             string(FIELD, "")
             bool(FIELD, false)
             packedFixed64(FIELD, emptyList())

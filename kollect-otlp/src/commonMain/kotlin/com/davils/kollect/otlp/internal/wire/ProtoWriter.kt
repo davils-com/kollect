@@ -22,6 +22,7 @@ private const val CONTINUATION: Int = 0x80
 private const val BYTE_MASK: Long = 0xFFL
 private const val BITS_PER_BYTE: Int = 8
 private const val BYTES_PER_LONG: Int = 8
+private const val BYTES_PER_INT: Int = 4
 private const val SEVEN: Int = 7
 private const val TAG_SHIFT: Int = 3
 
@@ -46,6 +47,12 @@ internal class ProtoWriter {
         if (value == 0L) return
         tag(field, WireType.FIXED64)
         rawFixed64(value)
+    }
+
+    fun fixed32(field: Int, value: Int) {
+        if (value == 0) return
+        tag(field, WireType.FIXED32)
+        raw(value.toLong(), BYTES_PER_INT)
     }
 
     fun double(field: Int, value: Double) {
@@ -97,7 +104,11 @@ internal class ProtoWriter {
     }
 
     private fun rawFixed64(value: Long) {
-        for (shift in 0 until BYTES_PER_LONG) byte((value ushr shift * BITS_PER_BYTE and BYTE_MASK).toByte())
+        raw(value, BYTES_PER_LONG)
+    }
+
+    private fun raw(value: Long, count: Int) {
+        for (shift in 0 until count) byte((value ushr shift * BITS_PER_BYTE and BYTE_MASK).toByte())
     }
 
     private fun raw(value: ByteArray) {
