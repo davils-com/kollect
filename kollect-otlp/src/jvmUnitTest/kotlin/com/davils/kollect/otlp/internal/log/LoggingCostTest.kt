@@ -22,6 +22,7 @@ import com.davils.kollect.core.internal.log.LogWriter
 import com.davils.kollect.otlp.export.DropReason
 import com.davils.kollect.otlp.fixture.DisabledLogger
 import com.davils.kollect.otlp.fixture.loggingTo
+import com.davils.kollect.otlp.internal.export.ExportSignal
 import com.davils.kore.core.annotation.DavilsInternal
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.comparables.shouldBeLessThan
@@ -49,7 +50,7 @@ class LoggingCostTest : FunSpec({
     test("a disabled level costs one level check per record and allocates nothing") {
         val logger = DisabledLogger()
         val writer = LogWriter(loggingTo(logger))
-        val export = ExportLog(writer)
+        val export = ExportLog(writer, ExportSignal.Metrics)
         val ingest = IngestLog(writer)
         val cause = IllegalStateException("failed")
         val tick = 1.milliseconds

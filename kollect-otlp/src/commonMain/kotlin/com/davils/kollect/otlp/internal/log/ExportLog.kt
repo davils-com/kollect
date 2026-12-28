@@ -25,41 +25,38 @@ import com.davils.kollect.core.internal.log.hookFailure
 import com.davils.kollect.core.internal.log.logName
 import com.davils.kollect.core.snapshot.Temporality
 import com.davils.kollect.otlp.export.DropReason
+import com.davils.kollect.otlp.internal.export.ExportSignal
 import com.davils.kore.core.annotation.DavilsInternal
 import com.davils.kore.kheck.LogLevel
 import com.davils.kore.kheck.Logger
 import kotlin.time.Duration
 
 private const val STARTED: String = "An exporter started"
-private const val EXPORTED: String = "An exporter encoded a snapshot"
 private const val DELIVERED: String = "An exporter delivered a request"
-private const val PARTIALLY_DELIVERED: String = "The receiver accepted a request and rejected some of its points"
 private const val RETRYING: String = "An exporter retries a request"
 private const val TRANSPORT_FAILED: String = "The transport of an exporter failed"
-private const val DROPPED: String = "An exporter dropped points"
 private const val FLUSH_TIMED_OUT: String = "A flush of an exporter timed out"
 private const val SHUT_DOWN: String = "An exporter shut down"
-private const val SHUT_DOWN_WITH_LOSS: String = "An exporter shut down and dropped points"
 private const val OBSERVER_FAILED: String = "The observer of an exporter failed"
 private const val ENTROPY_FAILED: String = "The entropy of an exporter failed"
 private const val INSECURE_ENTROPY: String = "An exporter does not use the secure entropy of the platform"
 
-internal class ExportLog(val writer: LogWriter) {
+internal class ExportLog(val writer: LogWriter, private val signal: ExportSignal) {
     private val export: Logger = writer.child("export")
 
-    fun started(interval: Duration, temporality: Temporality) {
+    fun started(interval: Duration, temporality: Temporality?) {
         writer.write(export, LogLevel.Info) {
             duration(name = INTERVAL_KEY, value = interval)
-            field(name = TEMPORALITY_KEY, value = temporality.name)
+            temporality?.let { chosen -> field(name = TEMPORALITY_KEY, value = chosen.name) }
             STARTED
         }
     }
 
     fun exported(points: Long, requests: Int) {
         writer.write(export, LogLevel.Debug) {
-            field(name = POINTS_KEY, value = points)
+            field(name = signal.countKey, value = points)
             field(name = REQUESTS_KEY, value = requests)
-            EXPORTED
+            signal.encoded
         }
     }
 
@@ -67,9 +64,9 @@ internal class ExportLog(val writer: LogWriter) {
         val isPartial = rejectedPoints > 0L
         val level = LogLevel.Warn.takeIf { isPartial } ?: LogLevel.Debug
         writer.write(export, level) {
-            field(name = POINTS_KEY, value = points)
-            field(name = REJECTED_POINTS_KEY, value = rejectedPoints)
-            PARTIALLY_DELIVERED.takeIf { isPartial } ?: DELIVERED
+            field(name = signal.countKey, value = points)
+            field(name = signal.rejectedKey, value = rejectedPoints)
+            signal.partiallyDelivered.takeIf { isPartial } ?: DELIVERED
         }
     }
 
@@ -91,9 +88,9 @@ internal class ExportLog(val writer: LogWriter) {
 
     fun dropped(points: Long, reason: DropReason) {
         writer.write(export, levelOf(reason)) {
-            field(name = POINTS_KEY, value = points)
+            field(name = signal.countKey, value = points)
             field(name = DROP_REASON_KEY, value = reason.name)
-            DROPPED
+            signal.dropped
         }
     }
 
@@ -109,7 +106,7 @@ internal class ExportLog(val writer: LogWriter) {
         val level = LogLevel.Warn.takeIf { hasLoss } ?: LogLevel.Info
         writer.write(export, level) {
             field(name = PENDING_KEY, value = dropped)
-            SHUT_DOWN_WITH_LOSS.takeIf { hasLoss } ?: SHUT_DOWN
+            signal.shutDownWithLoss.takeIf { hasLoss } ?: SHUT_DOWN
         }
     }
 

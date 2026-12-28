@@ -27,12 +27,13 @@ import com.davils.kollect.otlp.internal.OtlpWriter
 import com.davils.kollect.otlp.internal.export.Backoff
 import com.davils.kollect.otlp.internal.export.DeltaConverter
 import com.davils.kollect.otlp.internal.export.ExportLedger
+import com.davils.kollect.otlp.internal.export.ExportSignal
 import com.davils.kollect.otlp.internal.export.QueuedRequest
+import com.davils.kollect.otlp.internal.export.RequestSender
+import com.davils.kollect.otlp.internal.export.RetryPolicy
 import com.davils.kollect.otlp.internal.export.SecureEntropy
 import com.davils.kollect.otlp.internal.log.ExportLog
 import com.davils.kore.core.annotation.DavilsInternal
-import com.davils.kore.core.failure.attempted
-import com.davils.kore.core.failure.isolated
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.cancelAndJoin
@@ -62,20 +63,29 @@ public class MetricExporter internal constructor(
     scope: CoroutineScope,
     private val registry: MeterRegistry,
     resource: Resource,
-    private val transport: Transport,
+    transport: Transport,
     builder: ExporterBuilder,
 ) {
     private val limits: ExportLimits = builder.limits
-    private val observer: ExportObserver = builder.observer
     private val writer: OtlpWriter = OtlpWriter(resource, limits)
     private val isDelta: Boolean = builder.temporality == Temporality.Delta
     private val convert: (MetricsSnapshot) -> MetricsSnapshot = DeltaConverter()::convert.takeIf { isDelta } ?: { it }
-    private val log: ExportLog = ExportLog(LogWriter(builder.logging))
-    private val backoff: Backoff = Backoff(limits.maximumBackoff, builder.entropy) { cause ->
-        log.entropyFailed(builder.entropy, cause)
-    }
+    private val log: ExportLog = ExportLog(LogWriter(builder.logging), ExportSignal.Metrics)
     private val interval: Duration = maxOf(a = builder.interval, b = 1.seconds)
     private val ledger: ExportLedger = ExportLedger()
+    private val sender: RequestSender = RequestSender(
+        transport = transport,
+        retries = RetryPolicy(
+            maximumAttempts = limits.maximumAttempts,
+            maximumRetryAfter = limits.maximumRetryAfter,
+            backoff = Backoff(limits.maximumBackoff, builder.entropy) { cause ->
+                log.entropyFailed(builder.entropy, cause)
+            },
+        ),
+        ledger = ledger,
+        log = log,
+        observer = builder.observer,
+    )
     private val mutex: Mutex = Mutex()
     private val queue: ArrayDeque<QueuedRequest> = ArrayDeque()
     private val worker: Job = scope.launch { exportPeriodically(this) }
@@ -160,7 +170,7 @@ public class MetricExporter internal constructor(
         val converted = convert(snapshot)
         val batch = writer.write(converted)
         ledger.produced((batch.points + batch.droppedPoints).toLong())
-        if (batch.droppedPoints > 0) drop(batch.droppedPoints.toLong(), DropReason.TooLarge)
+        if (batch.droppedPoints > 0) sender.drop(batch.droppedPoints.toLong(), DropReason.TooLarge)
         log.exported(batch.points.toLong(), batch.payloads.size)
         return batch.payloads.zip(batch.pointsPerPayload) { payload, points -> QueuedRequest(payload, points.toLong()) }
     }
@@ -168,74 +178,18 @@ public class MetricExporter internal constructor(
     private fun enqueue(requests: List<QueuedRequest>) {
         if (!isDelta) dropAll(DropReason.Superseded)
         queue.addAll(requests)
-        while (queue.size > limits.maximumQueuedBatches) drop(queue.removeFirst().points, DropReason.QueueFull)
+        while (queue.size > limits.maximumQueuedBatches) sender.drop(queue.removeFirst().points, DropReason.QueueFull)
     }
 
     private suspend fun drain() {
         while (queue.isNotEmpty()) {
-            sent(queue.first())
+            sender.send(queue.first())
             queue.removeFirst()
         }
     }
 
-    private suspend fun sent(request: QueuedRequest) {
-        var attempt = 0
-        var isSettled = false
-        while (!isSettled) {
-            attempt += 1
-            val sent = attempted { transport.send(request.payload) }
-            sent.onFailure { cause -> log.transportFailed(transport, attempt, cause) }
-            val delivery = sent.getOrNull() ?: Delivery.Retryable
-            isSettled = settled(request, delivery, attempt)
-        }
-    }
-
-    private suspend fun settled(request: QueuedRequest, delivery: Delivery, attempt: Int): Boolean {
-        val wait = when (delivery) {
-            is Delivery.Accepted -> null.also { deliver(request, delivery.rejectedPoints) }
-
-            is Delivery.Rejected -> null.also { drop(request.points, DropReason.Rejected) }
-
-            is Delivery.Retryable -> backoff.delayOf(attempt)
-
-            is Delivery.Throttled -> minOf(
-                a = delivery.retryAfter ?: backoff.delayOf(attempt),
-                b = limits.maximumRetryAfter,
-            )
-        }
-        if (wait == null) return true
-        return retried(request, attempt, wait)
-    }
-
-    private suspend fun retried(request: QueuedRequest, attempt: Int, wait: Duration): Boolean {
-        val isExhausted = attempt >= limits.maximumAttempts
-        if (isExhausted) drop(request.points, DropReason.RetriesExhausted)
-        if (isExhausted) return true
-        log.retrying(attempt, wait)
-        notify(ExportEvent.Retrying(attempt, wait))
-        delay(wait)
-        return false
-    }
-
-    private fun deliver(request: QueuedRequest, rejectedPoints: Long) {
-        ledger.delivered(request.points, rejectedPoints)
-        val refused = rejectedPoints.coerceIn(minimumValue = 0L, maximumValue = request.points)
-        log.delivered(points = request.points, rejectedPoints = refused)
-        notify(ExportEvent.Delivered(points = request.points, rejectedPoints = refused))
-    }
-
     private fun dropAll(reason: DropReason) {
-        queue.forEach { request -> drop(request.points, reason) }
+        queue.forEach { request -> sender.drop(request.points, reason) }
         queue.clear()
-    }
-
-    private fun drop(points: Long, reason: DropReason) {
-        ledger.dropped(points, reason)
-        log.dropped(points, reason)
-        notify(ExportEvent.Dropped(points, reason))
-    }
-
-    private fun notify(event: ExportEvent) {
-        isolated { observer.observe(event) }.onFailure { cause -> log.observerFailed(observer, cause) }
     }
 }
