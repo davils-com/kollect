@@ -21,8 +21,8 @@ plugins {
 
 kreate {
     project {
-        description = "OTLP/HTTP protobuf of kollect: encoding and export of snapshots and the bounded ingestion of hostile " +
-            "requests, for the JVM, WebAssembly and Kotlin/Native."
+        description = "OTLP/HTTP protobuf of kollect: encoding and export of snapshots and spans and the bounded " +
+            "ingestion of hostile requests, for the JVM, WebAssembly and Kotlin/Native."
     }
 }
 

@@ -25,7 +25,7 @@ import kotlin.time.Duration
  */
 public sealed interface Delivery {
     /**
-     * The receiver took the request; it may have rejected some of its points.
+     * The receiver took the request; it may have rejected some of its points, or spans.
      *
      * @property rejectedPoints the points the receiver reported as rejected in its partial success.
      * @since 1.0.0

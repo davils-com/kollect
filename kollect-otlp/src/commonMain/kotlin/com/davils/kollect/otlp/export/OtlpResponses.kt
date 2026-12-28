@@ -36,7 +36,8 @@ private const val MAXIMUM_BODY: Int = 65_536
 private val RETRYABLE: Set<Int> = setOf(REQUEST_TIMEOUT, TOO_MANY_REQUESTS, BAD_GATEWAY, UNAVAILABLE, GATEWAY_TIMEOUT)
 
 /**
- * Maps the answer of an OTLP/HTTP receiver to a [Delivery], following the OTLP/HTTP specification.
+ * Maps the answer of an OTLP/HTTP receiver to a [Delivery], following the OTLP/HTTP specification. The answers to
+ * metrics and to traces have the same form, so it serves the transports of both exporters.
  *
  * @since 1.0.0
  */

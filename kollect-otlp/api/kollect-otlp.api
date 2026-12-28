@@ -144,6 +144,18 @@ public final class com/davils/kollect/otlp/OtlpIngestionsKt {
 	public static synthetic fun otlpIngestion$default (Lkotlin/time/Clock;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/kollect/otlp/OtlpIngestion;
 }
 
+public final class com/davils/kollect/otlp/OtlpSpanBatch {
+	public final fun getDroppedSpans ()I
+	public final fun getPayloads ()Ljava/util/List;
+	public final fun getSpans ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kollect/otlp/OtlpSpanEncodingKt {
+	public static final fun encodeOtlp (Ljava/util/List;Lcom/davils/kollect/otlp/Resource;Lcom/davils/kollect/otlp/export/SpanExportLimits;)Lcom/davils/kollect/otlp/OtlpSpanBatch;
+	public static synthetic fun encodeOtlp$default (Ljava/util/List;Lcom/davils/kollect/otlp/Resource;Lcom/davils/kollect/otlp/export/SpanExportLimits;ILjava/lang/Object;)Lcom/davils/kollect/otlp/OtlpSpanBatch;
+}
+
 public final class com/davils/kollect/otlp/Resource {
 	public fun equals (Ljava/lang/Object;)Z
 	public final fun get (Ljava/lang/String;)Ljava/lang/String;
@@ -342,6 +354,81 @@ public final class com/davils/kollect/otlp/export/OtlpResponses {
 	public static final field INSTANCE Lcom/davils/kollect/otlp/export/OtlpResponses;
 	public final fun deliveryOf-moChb0s (I[BLkotlin/time/Duration;)Lcom/davils/kollect/otlp/export/Delivery;
 	public static synthetic fun deliveryOf-moChb0s$default (Lcom/davils/kollect/otlp/export/OtlpResponses;I[BLkotlin/time/Duration;ILjava/lang/Object;)Lcom/davils/kollect/otlp/export/Delivery;
+}
+
+public final class com/davils/kollect/otlp/export/SpanExportLimits : com/davils/kore/core/validation/Validatable {
+	public static final field Companion Lcom/davils/kollect/otlp/export/SpanExportLimits$Companion;
+	public static final field HARD_ATTEMPTS I
+	public static final field HARD_PAYLOAD_BYTES I
+	public static final field HARD_QUEUED_BYTES I
+	public static final field HARD_QUEUED_SPANS I
+	public static final field HARD_SPANS_PER_PAYLOAD I
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getMaximumAttempts ()I
+	public final fun getMaximumBackoff-UwyO8pc ()J
+	public final fun getMaximumPayloadBytes ()I
+	public final fun getMaximumQueuedBytes ()I
+	public final fun getMaximumQueuedSpans ()I
+	public final fun getMaximumRetryAfter-UwyO8pc ()J
+	public final fun getMaximumSpansPerPayload ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+	public fun validate (Lcom/davils/kore/core/validation/ValidationScope;)V
+}
+
+public final class com/davils/kollect/otlp/export/SpanExportLimits$Companion {
+	public final fun getDefault ()Lcom/davils/kollect/otlp/export/SpanExportLimits;
+	public final fun getHARD_BACKOFF-UwyO8pc ()J
+}
+
+public final class com/davils/kollect/otlp/export/SpanExportLimitsBuilder : com/davils/kore/core/dsl/ValidatingBuilder {
+	public synthetic fun assemble ()Lcom/davils/kore/core/validation/Validatable;
+	public final fun getMaximumAttempts ()I
+	public final fun getMaximumBackoff-UwyO8pc ()J
+	public final fun getMaximumPayloadBytes ()I
+	public final fun getMaximumQueuedBytes ()I
+	public final fun getMaximumQueuedSpans ()I
+	public final fun getMaximumRetryAfter-UwyO8pc ()J
+	public final fun getMaximumSpansPerPayload ()I
+	public final fun setMaximumAttempts (I)V
+	public final fun setMaximumBackoff-LRDsOJo (J)V
+	public final fun setMaximumPayloadBytes (I)V
+	public final fun setMaximumQueuedBytes (I)V
+	public final fun setMaximumQueuedSpans (I)V
+	public final fun setMaximumRetryAfter-LRDsOJo (J)V
+	public final fun setMaximumSpansPerPayload (I)V
+}
+
+public final class com/davils/kollect/otlp/export/SpanExportLimitsBuilderKt {
+	public static final fun spanExportLimits (Lcom/davils/kollect/otlp/export/SpanExportLimits;Lkotlin/jvm/functions/Function1;)Lcom/davils/kollect/otlp/export/SpanExportLimits;
+	public static synthetic fun spanExportLimits$default (Lcom/davils/kollect/otlp/export/SpanExportLimits;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/kollect/otlp/export/SpanExportLimits;
+}
+
+public final class com/davils/kollect/otlp/export/SpanExporter : com/davils/kollect/core/trace/SpanSink {
+	public fun accept (Lcom/davils/kollect/core/trace/SpanRecord;)V
+	public final fun accounting ()Lcom/davils/kollect/otlp/export/ExportAccounting;
+	public final fun flush-VtjQ1oo (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public final fun getLoggingFailures ()J
+	public final fun shutdown-VtjQ1oo (JLkotlin/coroutines/Continuation;)Ljava/lang/Object;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/davils/kollect/otlp/export/SpanExporterBuilder {
+	public final fun getEntropy ()Lcom/davils/konfetti/core/bus/Entropy;
+	public final fun getInterval-UwyO8pc ()J
+	public final fun getLimits ()Lcom/davils/kollect/otlp/export/SpanExportLimits;
+	public final fun getLogging ()Lcom/davils/kollect/core/log/MetricLogging;
+	public final fun getObserver ()Lcom/davils/kollect/otlp/export/ExportObserver;
+	public final fun setEntropy (Lcom/davils/konfetti/core/bus/Entropy;)V
+	public final fun setInterval-LRDsOJo (J)V
+	public final fun setLimits (Lcom/davils/kollect/otlp/export/SpanExportLimits;)V
+	public final fun setLogging (Lcom/davils/kollect/core/log/MetricLogging;)V
+	public final fun setObserver (Lcom/davils/kollect/otlp/export/ExportObserver;)V
+}
+
+public final class com/davils/kollect/otlp/export/SpanExportersKt {
+	public static final fun spanExporter (Lkotlinx/coroutines/CoroutineScope;Lcom/davils/kollect/otlp/Resource;Lcom/davils/kollect/otlp/export/Transport;Lkotlin/jvm/functions/Function1;)Lcom/davils/kollect/otlp/export/SpanExporter;
+	public static synthetic fun spanExporter$default (Lkotlinx/coroutines/CoroutineScope;Lcom/davils/kollect/otlp/Resource;Lcom/davils/kollect/otlp/export/Transport;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/davils/kollect/otlp/export/SpanExporter;
 }
 
 public abstract interface class com/davils/kollect/otlp/export/Transport {

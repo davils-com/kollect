@@ -17,13 +17,14 @@
 package com.davils.kollect.otlp.export
 
 /**
- * Why an exporter dropped points instead of delivering them.
+ * Why an exporter dropped points, or spans, instead of delivering them.
  *
  * @since 1.0.0
  */
 public enum class DropReason {
     /**
-     * The queue was full; the oldest request made room.
+     * The queue was full. The oldest request of a [MetricExporter] made room; a [SpanExporter] left out the span that
+     * just ended.
      *
      * @since 1.0.0
      */
@@ -52,14 +53,14 @@ public enum class DropReason {
     RetriesExhausted,
 
     /**
-     * The exporter shut down before the request was sent.
+     * The exporter shut down before the request was sent or, for a [SpanExporter], before the span ended.
      *
      * @since 1.0.0
      */
     ShutdownDeadline,
 
     /**
-     * A single metric would not fit into one request.
+     * A single metric or span would not fit into one request.
      *
      * @since 1.0.0
      */

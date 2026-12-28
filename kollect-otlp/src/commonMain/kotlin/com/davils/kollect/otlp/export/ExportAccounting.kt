@@ -23,7 +23,10 @@ private const val HASH_FACTOR: Int = 31
 
 /**
  * The account of every point an exporter produced: `produced = delivered + rejected + dropped + pending` holds at
- * every moment.
+ * every moment. The points of a [SpanExporter] are spans.
+ *
+ * While other threads end spans, [pending] may include spans that were settled while the account was taken, so it can
+ * briefly exceed the queue; [delivered], [rejected] and [dropped] never count a point that is not settled.
  *
  * @property produced the points the exporter encoded.
  * @property delivered the points receivers took.

@@ -19,7 +19,7 @@ package com.davils.kollect.otlp.export
 import kotlin.time.Duration
 
 /**
- * What an exporter reports to its [ExportObserver].
+ * What an exporter reports to its [ExportObserver]. The points of a [SpanExporter] are spans.
  *
  * @since 1.0.0
  */

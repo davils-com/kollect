@@ -19,12 +19,13 @@ package com.davils.kollect.otlp.export
 import com.davils.kollect.core.Payload
 
 /**
- * Sends one OTLP request to a receiver, with whatever the application chose: an HTTP client, `fetch` in a browser or a
- * message queue.
+ * Sends one OTLP request of metrics or of traces to a receiver, with whatever the application chose: an HTTP client,
+ * `fetch` in a browser or a message queue.
  *
  * kollect has no transport of its own. A transport sends the payload with its content type, maps the answer to a
  * [Delivery], for OTLP/HTTP with [OtlpResponses.deliveryOf], and adds the authentication and transport security the
- * receiver needs. A transport that throws is treated as [Delivery.Retryable].
+ * receiver needs. A transport that throws is treated as [Delivery.Retryable]. Metrics and traces have endpoints of
+ * their own, `/v1/metrics` and `/v1/traces`, so each exporter gets a transport of its own.
  *
  * @since 1.0.0
  */
