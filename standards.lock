@@ -28,6 +28,19 @@
             }
         },
         {
+            "id": "document:w3c-trace-context",
+            "reviewedOn": "2026-12-28",
+            "note": "SpanContext reads and writes traceparent: version 00 with exactly 55 characters, later versions with further fields ignored, ff, upper-case digits and ids of zeros refused, only the sampled flag read and written. tracestate is left to the application, and a new trace id is drawn from a secure random source.",
+            "snapshot": {
+                "title": "document:w3c-trace-context",
+                "withdrawn": false,
+                "replacedBy": [],
+                "updatedBy": [],
+                "errata": {},
+                "fingerprint": "sha256:9e7228d2a91c5aa4bef6e7f610366a2000274ee51699053e10c8ac3f0b8965be"
+            }
+        },
+        {
             "id": "draft:draft-inadarei-api-health-check",
             "reviewedOn": "2026-11-21",
             "note": "ProbeRenderer writes application/health+json with pass, warn and fail and, only with ProbeDetail.Checks, the checks of every member.",
@@ -58,8 +71,8 @@
         },
         {
             "id": "github:open-telemetry/opentelemetry-proto",
-            "reviewedOn": "2026-12-06",
-            "note": "kollect encodes and decodes the metrics messages of ExportMetricsServiceRequest and its response by hand; exponential histograms and summaries are rejected, exemplars ignored. Reviewed v1.12.0: OTLP/HTTP now lists 408 Request Timeout as retryable, so OtlpResponses.deliveryOf maps 408 to Delivery.Retryable since kollect 2.0.0 instead of dropping the export. The other changes do not reach kollect: the profiles development version and profiles.proto, the span type of trace.proto, and the wording on key and key_strindex of KeyValue, which only the profiling signal uses; the metrics messages are unchanged.",
+            "reviewedOn": "2026-12-28",
+            "note": "kollect encodes and decodes the metrics messages of ExportMetricsServiceRequest and its response by hand and, since 3.1.0, encodes the trace messages of ExportTraceServiceRequest; exponential histograms and summaries are rejected, exemplars ignored. Reviewed v1.12.0: OTLP/HTTP lists 408 Request Timeout as retryable, so OtlpResponses.deliveryOf maps 408 to Delivery.Retryable. Of trace.proto kollect writes ids, parent, flags with the remote bits, name, kind, times, attributes, events, dropped counts and the status code, and neither links, trace_state, a status message nor the span type, which is in development. ExportTraceServiceResponse has the layout of its metrics counterpart, so one reader serves both. Profiles and the key_strindex of KeyValue do not reach kollect.",
             "snapshot": {
                 "title": "open-telemetry/opentelemetry-proto",
                 "revision": "v1.12.0",
@@ -72,12 +85,12 @@
         },
         {
             "id": "github:open-telemetry/opentelemetry-specification",
-            "reviewedOn": "2026-11-26",
-            "note": "OTLP/HTTP status mapping and partial success, the overflow attribute otel.metric.overflow and the Prometheus compatibility of state sets and info. Reviewed v1.63.0: its Prometheus changes cover histograms without a sum, which kollect never writes, and the target info metric, which kollect does not expose; nothing changes for kollect.",
+            "reviewedOn": "2026-12-28",
+            "note": "OTLP/HTTP status mapping and partial success, the overflow attribute otel.metric.overflow and the Prometheus compatibility of state sets and info. Reviewed v1.64.0: metric start timestamps are stable and kollect writes them; non-finite measurements are already rejected and counted; the span type is in development and not written; the TraceState changes concern tracestate, which kollect leaves to the application; zstd belongs to the transport of the application; target info is not exposed. The canonical numbers now recommended for le are written for whole bounds, such as 1.0, while a bound below 0.0001 is written in plain digits, such as 0.00001 instead of 1e-05, as before, because changing it would rename existing series.",
             "snapshot": {
                 "title": "open-telemetry/opentelemetry-specification",
-                "revision": "v1.63.0",
-                "published": "2026-11-23",
+                "revision": "v1.64.0",
+                "published": "2026-12-18",
                 "withdrawn": false,
                 "replacedBy": [],
                 "updatedBy": [],
@@ -86,12 +99,12 @@
         },
         {
             "id": "github:open-telemetry/semantic-conventions",
-            "reviewedOn": "2026-11-21",
-            "note": "The JVM binder names jvm.memory, jvm.gc, jvm.thread, jvm.class, jvm.cpu and jvm.file_descriptor metrics and the resource service and telemetry.sdk attributes after these conventions.",
+            "reviewedOn": "2026-12-28",
+            "note": "The JVM binder names jvm.memory, jvm.gc, jvm.thread, jvm.class, jvm.cpu and jvm.file_descriptor metrics and the resource service and telemetry.sdk attributes after these conventions. Reviewed v1.46.0: none of these names changes; the renamed and removed entities concern aspnetcore, aws, browser, cloud, device, faas, heroku and k8s, which kollect does not write. Queue-full drops of a span exporter are counted at once in its accounting, as the conventions now ask of otel.sdk.processor.span.processed.",
             "snapshot": {
                 "title": "open-telemetry/semantic-conventions",
-                "revision": "v1.45.0",
-                "published": "2026-11-02",
+                "revision": "v1.46.0",
+                "published": "2026-12-14",
                 "withdrawn": false,
                 "replacedBy": [],
                 "updatedBy": [],

@@ -38,7 +38,7 @@ kreate {
                 note = "The Prometheus text exposition format 0.0.4, the default exposition of kollect."
             }
             github("open-telemetry/opentelemetry-proto") {
-                note = "The OTLP metrics messages the encoder writes and the ingestion reads, and ExportMetricsServiceResponse."
+                note = "The OTLP metrics and trace messages the encoders write, the metrics the ingestion reads, and the responses."
                 tags = """^v\d+\.\d+\.\d+$"""
             }
             github("open-telemetry/opentelemetry-specification") {
@@ -48,6 +48,10 @@ kreate {
             github("open-telemetry/semantic-conventions") {
                 note = "The names, units and attributes of the JVM metrics, the resource and the telemetry SDK."
                 tags = """^v\d+\.\d+\.\d+$"""
+            }
+            document("W3C Trace Context") {
+                note = "The header traceparent that SpanContext reads and writes, and the ids of traces and spans."
+                url = "https://www.w3.org/TR/trace-context/"
             }
             document("Protocol Buffers encoding") {
                 note = "The wire format of the bounded protobuf writer and reader behind OTLP."
