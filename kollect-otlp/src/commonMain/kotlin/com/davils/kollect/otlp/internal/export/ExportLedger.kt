@@ -22,40 +22,39 @@ import com.davils.kollect.otlp.export.DropReason
 import com.davils.kollect.otlp.export.ExportAccounting
 import kotlin.concurrent.atomics.AtomicLong
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
-import kotlin.concurrent.atomics.minusAssign
 import kotlin.concurrent.atomics.plusAssign
 
 internal class ExportLedger {
     private val produced: AtomicLong = AtomicLong(0L)
     private val delivered: AtomicLong = AtomicLong(0L)
     private val rejected: AtomicLong = AtomicLong(0L)
-    private val pending: AtomicLong = AtomicLong(0L)
     private val dropped: List<AtomicLong> = DropReason.entries.map { AtomicLong(0L) }
 
     fun produced(points: Long) {
         produced += points
-        pending += points
     }
 
     fun delivered(points: Long, rejectedPoints: Long) {
         val refused = rejectedPoints.coerceIn(minimumValue = 0L, maximumValue = points)
-        pending -= points
         delivered += points - refused
         rejected += refused
     }
 
     fun dropped(points: Long, reason: DropReason) {
-        pending -= points
         dropped[reason.ordinal] += points
     }
 
-    fun accounting(): ExportAccounting = ExportAccounting(
-        produced = produced.load(),
-        delivered = delivered.load(),
-        rejected = rejected.load(),
-        dropped = DropReason.entries
-            .filter { reason -> dropped[reason.ordinal].load() > 0L }
-            .associateWith { reason -> dropped[reason.ordinal].load() },
-        pending = pending.load(),
-    )
+    fun accounting(): ExportAccounting {
+        val deliveredPoints = delivered.load()
+        val rejectedPoints = rejected.load()
+        val droppedPoints = DropReason.entries.associateWith { reason -> dropped[reason.ordinal].load() }
+        val producedPoints = produced.load()
+        return ExportAccounting(
+            produced = producedPoints,
+            delivered = deliveredPoints,
+            rejected = rejectedPoints,
+            dropped = droppedPoints.filterValues { points -> points > 0L },
+            pending = producedPoints - deliveredPoints - rejectedPoints - droppedPoints.values.sum(),
+        )
+    }
 }
