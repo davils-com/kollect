@@ -27,7 +27,8 @@ import kotlin.concurrent.atomics.ExperimentalAtomicApi
  * The JVM metrics [bindJvmMetrics] registered: observed families read while a snapshot is taken, and a listener of
  * garbage collections.
  *
- * Closing the binding removes the families and the listener.
+ * Closing the binding removes the families and the listener, the timer `jvm.gc.duration` included. A timer of that name
+ * that existed before the binding stays.
  *
  * @since 1.0.0
  */
@@ -39,14 +40,15 @@ public class JvmMetrics internal constructor(
     private val closed: AtomicBoolean = AtomicBoolean(false)
 
     /**
-     * The registration of every observed family.
+     * The registration of every observed family; the timer `jvm.gc.duration` is not among them.
      *
      * @since 1.0.0
      */
     public val registrations: List<Registration<ObservedFamily>> = registrations.immutableList()
 
     /**
-     * Removes the families and stops listening to garbage collections; a second call does nothing.
+     * Removes the families, stops listening to garbage collections and removes the timer `jvm.gc.duration` this binding
+     * declared; a second call does nothing.
      *
      * @since 1.0.0
      */

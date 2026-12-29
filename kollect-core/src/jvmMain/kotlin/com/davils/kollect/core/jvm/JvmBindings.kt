@@ -31,6 +31,10 @@ import com.davils.kollect.core.internal.log.JVM_BINDER
  * family unreadable for that snapshot. Threads are counted without thread dumps, so a snapshot never stops the JVM.
  * Garbage collections are recorded as they are announced, on a thread of the JVM, into the timer `jvm.gc.duration`.
  *
+ * A family the registry refuses, such as one a filter denies or whose name another family took, is left out and
+ * counted in `kollect.declarations.refused`; the others are reported all the same. If `jvm.gc.duration` is refused, no
+ * listener is registered.
+ *
  * @receiver the registry.
  * @param groups the groups to report; all by default.
  * @return the binding, which removes the families and the listener when it is closed.

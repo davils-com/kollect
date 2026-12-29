@@ -361,6 +361,11 @@ public class MeterRegistry internal constructor(
      */
     public fun remove(name: MetricName): Boolean = core.remove(name)
 
+    internal fun remove(family: Family<*>): Boolean {
+        val name = family.descriptor?.name ?: return false
+        return core.remove(name) { member -> member.family === family }
+    }
+
     /**
      * Takes a snapshot of every family, ordered by name.
      *

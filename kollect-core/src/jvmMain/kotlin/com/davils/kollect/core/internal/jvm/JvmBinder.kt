@@ -16,6 +16,7 @@
 
 package com.davils.kollect.core.internal.jvm
 
+import com.davils.kollect.core.Family
 import com.davils.kollect.core.MeterRegistry
 import com.davils.kollect.core.ObservedFamily
 import com.davils.kollect.core.Registration
@@ -23,12 +24,13 @@ import com.davils.kollect.core.declare.FamilyBuilder
 import com.davils.kollect.core.jvm.JvmMetricGroup
 import com.davils.kollect.core.meter.ExplicitBounds
 import com.davils.kollect.core.meter.MeasureUnit
-import com.davils.kollect.core.orThrow
+import com.davils.kollect.core.meter.Timer
 import com.davils.kore.core.failure.isolated
 import kotlin.time.Duration.Companion.milliseconds
 
 private const val POOL_KEYS: String = "jvm.memory.pool.name"
 private const val TYPE_KEY: String = "jvm.memory.type"
+private val NOT_LISTENING: () -> Unit = {}
 private val GC_BOUNDS: ExplicitBounds = ExplicitBounds.of(0.01, 0.1, 1.0, 10.0)
 
 internal class JvmBinder(private val registry: MeterRegistry, private val readings: ManagementReadings) {
@@ -42,18 +44,29 @@ internal class JvmBinder(private val registry: MeterRegistry, private val readin
     }
 
     fun collections(groups: Set<JvmMetricGroup>): () -> Unit {
-        if (JvmMetricGroup.GarbageCollection !in groups) return {}
+        if (JvmMetricGroup.GarbageCollection !in groups) return NOT_LISTENING
         val registration = registry.timer("jvm.gc.duration") {
             description = "The duration of the pauses of the garbage collector."
             labelKeys("jvm.gc.name", "jvm.gc.action")
             bounds = GC_BOUNDS
         }
-        val family = registration.orThrow()
-        return readings.subscribeToCollections { collector, action, milliseconds ->
+        return when (registration) {
+            is Registration.Declared -> removing(registration.family, recordedInto(registration.family))
+            is Registration.Existing -> recordedInto(registration.family)
+            is Registration.Refused -> NOT_LISTENING
+        }
+    }
+
+    private fun removing(family: Family<Timer>, unsubscribe: () -> Unit): () -> Unit = {
+        unsubscribe()
+        registry.remove(family)
+    }
+
+    private fun recordedInto(family: Family<Timer>): () -> Unit =
+        readings.subscribeToCollections { collector, action, milliseconds ->
             val recorded = isolated { family.with(collector, action).record(milliseconds.milliseconds) }
             recorded.onFailure(registry.binders::collectionFailed)
         }
-    }
 
     private fun memory(): List<Registration<ObservedFamily>> = listOf(
         pools(name = "jvm.memory.used", text = "The memory used, by pool.") { pool -> pool.used },

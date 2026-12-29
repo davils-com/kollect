@@ -16,6 +16,7 @@
 
 package com.davils.kollect.core.jvm
 
+import com.davils.kollect.core.Registration
 import com.davils.kollect.core.internal.jvm.JvmBinder
 import com.davils.kollect.core.internal.jvm.PlatformReadings
 import com.davils.kollect.core.meterRegistry
@@ -27,16 +28,27 @@ import com.davils.kollect.core.snapshot.Point
 import io.kotest.assertions.throwables.shouldNotThrowAny
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.collections.shouldBeEmpty
+import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.collections.shouldContainAll
+import io.kotest.matchers.collections.shouldNotContain
+import io.kotest.matchers.collections.shouldNotContainAnyOf
+import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
-import io.kotest.matchers.string.shouldContain
 import io.kotest.matchers.types.shouldBeInstanceOf
+import io.kotest.matchers.string.shouldContain as shouldContainText
 
 private const val MILLISECONDS: Long = 20L
 private const val EXPECTED_FAMILIES: Int = 11
 private const val GC_DURATION: String = "jvm.gc.duration"
 private const val FILE_DESCRIPTOR_LIMIT: String = "jvm.file_descriptor.limit"
+private val REPORTED: List<String> = listOf(
+    "jvm.memory.used",
+    "jvm.thread.count",
+    "jvm.class.loaded",
+    "jvm.cpu.count",
+    GC_DURATION,
+)
 
 private fun MetricsSnapshot.names(): List<String> = families.map { family -> family.descriptor.name.value }
 
@@ -50,23 +62,47 @@ class JvmMetricsTest : FunSpec({
         val registry = meterRegistry()
         registry.bindJvmMetrics().use { metrics ->
             System.gc()
-            registry.snapshot().names() shouldContainAll listOf(
-                "jvm.memory.used",
-                "jvm.thread.count",
-                "jvm.class.loaded",
-                "jvm.cpu.count",
-                GC_DURATION,
-            )
-            metrics.toString() shouldContain "JvmMetrics("
+            registry.snapshot().names() shouldContainAll REPORTED
+            metrics.toString() shouldContainText "JvmMetrics("
         }
-        registry.snapshot().names() shouldContainAll listOf(GC_DURATION)
+        registry.snapshot().names() shouldNotContainAnyOf REPORTED
         PlatformReadings.subscribeToCollections { _, _, _ -> }()
     }
 
     test("a binding closed twice stops listening once") {
         val registry = meterRegistry()
         shouldNotThrowAny { registry.bindJvmMetrics().use { metrics -> metrics.close() } }
-        registry.snapshot().names() shouldContainAll listOf(GC_DURATION)
+        registry.snapshot().names() shouldNotContain GC_DURATION
+    }
+
+    test("closing a binding keeps a timer that existed before it") {
+        val registry = meterRegistry()
+        registry.bindJvmMetrics(setOf(JvmMetricGroup.GarbageCollection)).use {
+            registry.bindJvmMetrics(setOf(JvmMetricGroup.GarbageCollection)).close()
+            registry.snapshot().names() shouldContain GC_DURATION
+        }
+        registry.snapshot().names() shouldNotContain GC_DURATION
+    }
+
+    test("closing a binding keeps a family that took the name of its timer since") {
+        val registry = meterRegistry()
+        val readings = FakeReadings(fileDescriptors = null)
+        val close = JvmBinder(registry, readings).collections(setOf(JvmMetricGroup.GarbageCollection))
+        registry.remove(MetricName.of(GC_DURATION)) shouldBe true
+        registry.counter(GC_DURATION).shouldBeInstanceOf<Registration.Declared<*>>()
+        close()
+        registry.snapshot().names() shouldContain GC_DURATION
+    }
+
+    test("a refused timer leaves the other families and registers no listener") {
+        val registry = meterRegistry()
+        registry.counter(GC_DURATION)
+        val readings = FakeReadings(fileDescriptors = null)
+        shouldNotThrowAny { JvmBinder(registry, readings).collections(setOf(JvmMetricGroup.GarbageCollection))() }
+        readings.listener.shouldBeNull()
+        val names = registry.bindJvmMetrics().use { registry.snapshot().names() }
+        names shouldContainAll listOf("jvm.memory.used", GC_DURATION)
+        registry.snapshot().names() shouldContain GC_DURATION
     }
 
     test("records collections and skips readings that are missing") {
@@ -76,9 +112,9 @@ class JvmMetricsTest : FunSpec({
         JvmMetricGroup.entries.sumOf { group -> binder.observed(group).size } shouldBe EXPECTED_FAMILIES
         val unsubscribe = binder.collections(JvmMetricGroup.entries.toSet())
         readings.listener.shouldNotBeNull().invoke("G1 Young", "end of minor GC", MILLISECONDS)
+        val snapshot = registry.snapshot()
         unsubscribe()
         readings.isUnsubscribed shouldBe true
-        val snapshot = registry.snapshot()
         val pauses = snapshot.pointsNamed(GC_DURATION).single()
         pauses.shouldBeInstanceOf<HistogramPoint>().count shouldBe 1L
         snapshot.pointsNamed("jvm.cpu.time").shouldBeEmpty()

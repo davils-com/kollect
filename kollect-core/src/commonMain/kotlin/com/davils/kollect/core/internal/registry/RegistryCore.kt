@@ -77,8 +77,13 @@ internal class RegistryCore(val context: RegistryContext, filters: List<MeterFil
         return registration
     }
 
-    fun remove(name: MetricName): Boolean {
-        val removed = guard.locked { members.remove(name)?.also(::forget) }
+    fun remove(name: MetricName, isRemoved: (Member) -> Boolean = { true }): Boolean {
+        val removed = guard.locked {
+            members[name]?.takeIf(isRemoved)?.also { member ->
+                members.remove(name)
+                forget(member)
+            }
+        }
         if (removed != null) context.listener.removed(name)
         context.listener.flush()
         return removed != null
@@ -153,8 +158,7 @@ internal class RegistryCore(val context: RegistryContext, filters: List<MeterFil
     }
 
     private fun closeObserved(name: MetricName, core: ObservedCore) {
-        val isCurrent = guard.locked { (members[name] as? ObservedMember)?.core === core }
-        if (isCurrent) remove(name)
+        remove(name) { member -> (member as? ObservedMember)?.core === core }
     }
 
     private fun blockingOf(checked: Checked, variant: Variant): Any? {
