@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## 3.1.0 - 2026-12-28
+## 3.1.0 - 2026-12-29
 
 ### Added
 
@@ -35,9 +35,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `accounting()` counts every span as delivered, rejected, dropped by reason or pending; `flush(timeout)` and
     `shutdown(timeout)` send what waits.
   - `encodeOtlp(spans, resource)` encodes spans without an exporter and returns an `OtlpSpanBatch`.
+- `ThresholdRuleBuilder.direction` tells whether a rule warns about values that are too high or too low.
+
+### Changed
+
+- **kollect builds on Kore 3.5.0, konfetti 2.1.2, Kreate 5.12.2 and the pipeline of kotlin-workflow 2.2.0.** The JVM
+  variants of every module now declare `org.gradle.jvm.version` 25, so Gradle refuses kollect on an older JDK when it
+  resolves the dependencies and not at run time.
+- `bindJvmMetrics` no longer throws an `IllegalStateException` when the registry refuses `jvm.gc.duration`, such as
+  because a filter denies it. The refusal is counted like that of every other family, and the other families are
+  reported.
 
 ### Fixed
 
+- **Closing the binding of the JVM metrics removes `jvm.gc.duration`.** The timer stayed declared and kept appearing in
+  snapshots. A timer that existed before the binding stays.
+- The documentation says what the code does: a timer with another unit than seconds is refused, a `LongTaskTimer`
+  reports no longest task, an equal family has the same kind of meter, a registry has the family
+  `kollect.events.rejected`, SIEM encoders log to the child `siem`, and the exporter logs its events and the failures of
+  its observer. The declarations of `kollect-siem` name 3.0.0 as their first version, and the types that moved in 3.0.0
+  name their former package.
 - `MetricExporter.accounting()` holds `produced = delivered + rejected + dropped + pending` at every moment, also while
   another coroutine settles a request. The counters were read one after the other, so an account taken in that moment
   could be off by the points of that request.

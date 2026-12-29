@@ -46,10 +46,10 @@ dependencyResolutionManagement {
 ```kotlin
 // build.gradle.kts
 dependencies {
-    implementation("com.davils:kollect-core:3.0.0")
-    implementation("com.davils:kollect-exposition:3.0.0")
-    implementation("com.davils:kollect-otlp:3.0.0")
-    implementation("com.davils:kollect-siem:3.0.0")
+    implementation("com.davils:kollect-core:3.1.0")
+    implementation("com.davils:kollect-exposition:3.1.0")
+    implementation("com.davils:kollect-otlp:3.1.0")
+    implementation("com.davils:kollect-siem:3.1.0")
 }
 ```
 
