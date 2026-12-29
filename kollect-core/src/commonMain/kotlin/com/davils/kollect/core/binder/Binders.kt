@@ -63,16 +63,22 @@ private fun keysOf(family: BusFamily): List<String> = when (family) {
 private fun ObservationSink.report(family: BusFamily, reader: BusReader) {
     val snapshot = reader.snapshot()
     when (family) {
-        is BusFamily.Topic -> snapshot.topics.forEach { topic ->
-            observe(family.read(topic.metrics).toDouble(), topic.name.value)
-        }
-
-        is BusFamily.Consumer -> snapshot.topics.forEach { topic ->
-            topic.consumers.forEach { [consumer, metrics] ->
-                observe(family.read(metrics).toDouble(), topic.name.value, consumer.value)
+        is BusFamily.Topic -> {
+            snapshot.topics.forEach { topic ->
+                observe(family.read(topic.metrics).toDouble(), topic.name.value)
             }
         }
 
-        is BusFamily.Bus -> observe(family.read(snapshot).toDouble())
+        is BusFamily.Consumer -> {
+            snapshot.topics.forEach { topic ->
+                topic.consumers.forEach { [consumer, metrics] ->
+                    observe(family.read(metrics).toDouble(), topic.name.value, consumer.value)
+                }
+            }
+        }
+
+        is BusFamily.Bus -> {
+            observe(family.read(snapshot).toDouble())
+        }
     }
 }

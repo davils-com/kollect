@@ -155,7 +155,7 @@ public class OtlpIngestion internal constructor(
     }
 
     private fun verdictOf(failure: Throwable?, counts: IngestCounts): IngestVerdict {
-        counts.malformation = (failure as? Malformed)?.reason
+        counts.malformation = (failure as? Malformed)?.message
         return IngestVerdict.TooLarge.takeIf { failure is Oversized } ?: IngestVerdict.Malformed
     }
 

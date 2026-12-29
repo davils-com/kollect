@@ -153,20 +153,28 @@ internal class OtlpWriter(private val resource: Resource, private val limits: Ex
     private fun ProtoWriter.numbers(descriptor: Descriptor, points: List<Point>, time: Long) {
         points.forEach { point ->
             when (point) {
-                is SumPoint -> number(labels = point.labels, start = point.start, time = time, value = point.value)
+                is SumPoint -> {
+                    number(labels = point.labels, start = point.start, time = time, value = point.value)
+                }
 
-                is GaugePoint -> number(
-                    labels = point.labels,
-                    start = point.start,
-                    time = nanosOf(point.observedAt),
-                    value = point.value,
-                )
+                is GaugePoint -> {
+                    number(
+                        labels = point.labels,
+                        start = point.start,
+                        time = nanosOf(point.observedAt),
+                        value = point.value,
+                    )
+                }
 
-                is StateSetPoint -> states(descriptor, point, time)
+                is StateSetPoint -> {
+                    states(descriptor, point, time)
+                }
 
-                is InfoPoint -> number(labels = point.labels, start = point.start, time = time, value = 1.0)
+                is InfoPoint -> {
+                    number(labels = point.labels, start = point.start, time = time, value = 1.0)
+                }
 
-                is HistogramPoint -> Unit
+                is HistogramPoint -> {}
             }
         }
     }

@@ -16,4 +16,4 @@
 
 package com.davils.kollect.otlp.internal.wire
 
-internal class Malformed(val reason: String) : RuntimeException(reason)
+internal class Malformed(reason: String) : RuntimeException(reason)

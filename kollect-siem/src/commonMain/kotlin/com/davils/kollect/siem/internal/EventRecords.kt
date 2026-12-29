@@ -44,71 +44,71 @@ private const val ALERT: Int = 8
 
 internal object EventRecords {
     fun of(event: RegistryEvent, at: Instant): SiemRecord = when (event) {
-        is RegistryEvent.FamilyDeclared -> registry(
-            at = at,
-            action = "family-declared",
-            title = "Family declared",
-            severity = INFORMATIONAL,
-            isSuccess = true,
-            fields = listOf(declaredMetric(event)),
-        )
+        is RegistryEvent.FamilyDeclared -> {
+            registry(
+                at = at,
+                action = "family-declared",
+                title = "Family declared",
+                severity = INFORMATIONAL,
+                isSuccess = true,
+                fields = listOf(declaredMetric(event)),
+            )
+        }
 
-        is RegistryEvent.FamilyRemoved -> registry(
-            at = at,
-            action = "family-removed",
-            title = "Family removed",
-            severity = INFORMATIONAL,
-            isSuccess = true,
-            fields = listOf(metric(name = event.name.value)),
-        )
+        is RegistryEvent.FamilyRemoved -> {
+            registry(
+                at = at,
+                action = "family-removed",
+                title = "Family removed",
+                severity = INFORMATIONAL,
+                isSuccess = true,
+                fields = listOf(metric(name = event.name.value)),
+            )
+        }
 
-        is RegistryEvent.DeclarationRefused -> registry(
-            at = at,
-            action = "declaration-refused",
-            title = "Declaration refused",
-            severity = NOTICE,
-            isSuccess = false,
-            fields = listOf(declaration(event), refusal(event.refusal)),
-        )
+        is RegistryEvent.DeclarationRefused -> {
+            refused(event, at)
+        }
 
-        is RegistryEvent.FamilyOverflowed -> registry(
-            at = at,
-            action = "family-overflowed",
-            title = "Family overflowed",
-            severity = ERROR,
-            isSuccess = false,
-            fields = listOf(metric(name = event.name.value)),
-        )
+        is RegistryEvent.FamilyOverflowed -> {
+            registry(
+                at = at,
+                action = "family-overflowed",
+                title = "Family overflowed",
+                severity = ERROR,
+                isSuccess = false,
+                fields = listOf(metric(name = event.name.value)),
+            )
+        }
 
-        is RegistryEvent.FamilyUnreadable -> registry(
-            at = at,
-            action = "family-unreadable",
-            title = "Family unreadable",
-            severity = ERROR,
-            isSuccess = false,
-            fields = listOf(unreadableMetric(event)),
-        )
+        is RegistryEvent.FamilyUnreadable -> {
+            registry(
+                at = at,
+                action = "family-unreadable",
+                title = "Family unreadable",
+                severity = ERROR,
+                isSuccess = false,
+                fields = listOf(unreadableMetric(event)),
+            )
+        }
 
-        is RegistryEvent.MeasurementsRejected -> registry(
-            at = at,
-            action = "measurements-rejected",
-            title = "Measurements rejected",
-            severity = NOTICE,
-            isSuccess = false,
-            fields = listOf(rejection(event)),
-        )
+        is RegistryEvent.MeasurementsRejected -> {
+            rejected(event, at)
+        }
     }
 
     fun of(event: HealthEvent, at: Instant): SiemRecord = when (event) {
-        is HealthEvent.StatusChanged -> record(
-            at = at,
-            dataset = HEALTH,
-            action = "health-status-changed",
-            title = "Health status changed",
-            severity = severityOf(event.to),
-            isSuccess = event.to == HealthStatus.Up,
-            fields = listOf(health(event)),
-        )
+        is HealthEvent.StatusChanged -> {
+            record(
+                at = at,
+                dataset = HEALTH,
+                action = "health-status-changed",
+                title = "Health status changed",
+                severity = severityOf(event.to),
+                isSuccess = event.to == HealthStatus.Up,
+                fields = listOf(health(event)),
+            )
+        }
     }
 
     fun of(ingestion: Ingestion, source: Source, at: Instant): SiemRecord = record(
@@ -119,6 +119,24 @@ internal object EventRecords {
         severity = severityOf(ingestion.verdict),
         isSuccess = ingestion.verdict == IngestVerdict.Accepted,
         fields = listOf(ingestionGroup(ingestion, source)),
+    )
+
+    private fun refused(event: RegistryEvent.DeclarationRefused, at: Instant): SiemRecord = registry(
+        at = at,
+        action = "declaration-refused",
+        title = "Declaration refused",
+        severity = NOTICE,
+        isSuccess = false,
+        fields = listOf(declaration(event), refusal(event.refusal)),
+    )
+
+    private fun rejected(event: RegistryEvent.MeasurementsRejected, at: Instant): SiemRecord = registry(
+        at = at,
+        action = "measurements-rejected",
+        title = "Measurements rejected",
+        severity = NOTICE,
+        isSuccess = false,
+        fields = listOf(rejection(event)),
     )
 
     private fun registry(

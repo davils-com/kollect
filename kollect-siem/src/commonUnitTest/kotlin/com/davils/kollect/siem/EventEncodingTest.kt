@@ -271,10 +271,14 @@ private fun checkHostile(case: HostileCase, format: SiemFormat, fragment: String
     leaves[case.leaf] shouldBe SafeText.text(fragment)
     leaves.keys.toList() shouldBe case.leaves
     when (format) {
-        SiemFormat.Ecs -> jsonKeyPaths(parseJson(line.removeSuffix("\n"))) shouldBe
-            ECS_COMMON_PATHS + groupedPaths(case.leaves)
+        SiemFormat.Ecs -> {
+            jsonKeyPaths(parseJson(line.removeSuffix("\n"))) shouldBe
+                ECS_COMMON_PATHS + groupedPaths(case.leaves)
+        }
 
-        SiemFormat.Cef -> cefFields(line).keys.toList() shouldBe listOf("rt") + case.leaves
+        SiemFormat.Cef -> {
+            cefFields(line).keys.toList() shouldBe listOf("rt") + case.leaves
+        }
     }
 }
 
