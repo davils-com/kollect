@@ -21,6 +21,8 @@ import kotlin.time.Clock
 /**
  * Creates an OTLP ingestion.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.otlp`.
+ *
  * @param clock the clock that checks the time of points, stamps snapshots and expires series; the system clock by
  *   default.
  * @param configure sets the limits and the families the ingestion accepts.

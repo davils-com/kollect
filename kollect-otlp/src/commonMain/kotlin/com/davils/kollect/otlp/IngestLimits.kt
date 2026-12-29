@@ -42,6 +42,8 @@ private const val SUBJECT: String = "ingest limits"
  * The ingestion checks a limit before it does the work. Every count is at least 1 and every duration is positive, and
  * none exceeds its hard ceiling.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.limit`.
+ *
  * @since 1.0.0
  */
 public class IngestLimits internal constructor(builder: IngestLimitsBuilder) : Validatable {

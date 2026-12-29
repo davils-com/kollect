@@ -31,6 +31,8 @@ private const val MAXIMUM_ATTRIBUTES: Int = 32
  * Only allowed keys may be added: `service.version`, `service.namespace` and `deployment.environment.name` are allowed
  * from the start, and [allow] allows another one, so an attribute never reaches a receiver by accident.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.otlp`.
+ *
  * @since 1.0.0
  */
 @DavilsDsl

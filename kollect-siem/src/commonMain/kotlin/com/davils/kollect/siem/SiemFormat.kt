@@ -20,20 +20,20 @@ package com.davils.kollect.siem
  * The wire format of SIEM records.
  *
  * @property contentType the content type to send with the encoded bytes.
- * @since 2.1.0
+ * @since 3.0.0
  */
 public enum class SiemFormat(public val contentType: String) {
     /**
      * Elastic Common Schema as JSON lines, one object per line.
      *
-     * @since 2.1.0
+     * @since 3.0.0
      */
     Ecs("application/x-ndjson"),
 
     /**
      * Common Event Format, one record per line.
      *
-     * @since 2.1.0
+     * @since 3.0.0
      */
     Cef("text/plain; charset=utf-8"),
 }

@@ -57,6 +57,8 @@ import kotlin.time.Duration.Companion.seconds
  * snapshot replaces requests that were not sent yet; with deltas the queue drops its oldest request when it is full.
  * Every point is accounted for in [accounting].
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.export`.
+ *
  * @since 1.0.0
  */
 public class MetricExporter internal constructor(

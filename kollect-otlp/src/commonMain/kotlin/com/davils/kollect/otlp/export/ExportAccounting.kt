@@ -28,6 +28,8 @@ private const val HASH_FACTOR: Int = 31
  * While other threads end spans, [pending] may include spans that were settled while the account was taken, so it can
  * briefly exceed the queue; [delivered], [rejected] and [dropped] never count a point that is not settled.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.export`.
+ *
  * @property produced the points the exporter encoded.
  * @property delivered the points receivers took.
  * @property rejected the points receivers took but reported as rejected.

@@ -53,6 +53,8 @@ private const val PARTIAL_MESSAGE: String = "some data points were rejected"
  *
  * An ingestion is safe to use from many threads; it starts no timer and expires series when it is used.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.otlp`.
+ *
  * @property limits the limits of the ingestion.
  * @since 1.0.0
  */

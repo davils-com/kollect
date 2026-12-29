@@ -19,6 +19,8 @@ package com.davils.kollect.otlp.export
 /**
  * Why an exporter dropped points, or spans, instead of delivering them.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.export`.
+ *
  * @since 1.0.0
  */
 public enum class DropReason {

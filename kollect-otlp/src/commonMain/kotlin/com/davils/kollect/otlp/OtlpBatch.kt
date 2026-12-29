@@ -23,6 +23,8 @@ import com.davils.kore.core.collection.immutableList
 /**
  * The OTLP requests one snapshot was encoded into.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.otlp`.
+ *
  * @param payloads the requests.
  * @property points the points the requests carry; a state set counts one point per state.
  * @property droppedPoints the points left out because a single metric would not fit into one request.

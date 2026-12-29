@@ -24,6 +24,8 @@ private const val HASH_FACTOR: Int = 31
 /**
  * A family an exposition left out, and why.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.exposition`.
+ *
  * @property name the name of the family.
  * @property problem why it was left out.
  * @since 1.0.0

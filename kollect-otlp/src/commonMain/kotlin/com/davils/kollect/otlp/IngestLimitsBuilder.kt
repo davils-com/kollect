@@ -23,6 +23,8 @@ import kotlin.time.Duration
 /**
  * Builds [IngestLimits]; every property starts from the limits [ingestLimits] starts from.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.limit`.
+ *
  * @since 1.0.0
  */
 @DavilsDsl
@@ -193,6 +195,8 @@ public class IngestLimitsBuilder internal constructor() : ValidatingBuilder<Inge
 
 /**
  * Builds validated ingest limits that start from [base] and change what [configure] sets.
+ *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.limit`.
  *
  * @param base the limits every property starts from; [IngestLimits.Default] by default.
  * @param configure sets the limits that differ from [base].

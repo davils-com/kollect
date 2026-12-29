@@ -27,6 +27,8 @@ import com.davils.kore.core.text.SafeText
  * kollect detects nothing on its own, neither the host, the operating system, a user agent, an address nor a user, so
  * nothing personal leaves the process unless the application adds it. A resource is immutable.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.otlp`.
+ *
  * @since 1.0.0
  */
 @OptIn(DavilsInternal::class)

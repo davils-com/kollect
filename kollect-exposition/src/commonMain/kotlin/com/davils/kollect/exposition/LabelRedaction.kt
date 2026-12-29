@@ -26,6 +26,8 @@ import com.davils.kore.core.annotation.DavilsInternal
  * Decides which label values an exposition replaces with the redaction marker of Kore, `****`, so a secret that
  * reached a label does not leave the process.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.exposition`.
+ *
  * @since 1.0.0
  */
 public fun interface LabelRedaction {

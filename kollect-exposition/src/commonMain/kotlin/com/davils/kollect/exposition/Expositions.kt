@@ -21,6 +21,8 @@ import com.davils.kollect.exposition.internal.AcceptParser
 /**
  * Creates an exposition.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.exposition`.
+ *
  * @param configure sets its limits and redaction.
  * @return the exposition.
  * @since 1.0.0
@@ -37,6 +39,8 @@ public fun exposition(configure: ExpositionBuilder.() -> Unit = {}): Exposition 
  * with a quality above 0 and at least that of any other media range; every other header, a missing one and one that
  * cannot be read give [ExpositionFormat.PrometheusText]. Only the first 4,096 characters and 32 media ranges are read.
  * The function never throws.
+ *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.exposition`.
  *
  * @param accept the value of the `Accept` header, or null if the request has none.
  * @return the format.

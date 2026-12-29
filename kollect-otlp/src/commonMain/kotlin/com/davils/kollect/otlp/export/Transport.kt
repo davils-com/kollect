@@ -27,6 +27,8 @@ import com.davils.kollect.core.Payload
  * receiver needs. A transport that throws is treated as [Delivery.Retryable]. Metrics and traces have endpoints of
  * their own, `/v1/metrics` and `/v1/traces`, so each exporter gets a transport of its own.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.export`.
+ *
  * @since 1.0.0
  */
 public fun interface Transport {

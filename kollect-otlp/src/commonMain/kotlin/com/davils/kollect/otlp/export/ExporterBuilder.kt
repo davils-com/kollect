@@ -27,6 +27,8 @@ import kotlin.time.Duration.Companion.seconds
 /**
  * Configures a [MetricExporter] while [metricExporter] builds it.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.export`.
+ *
  * @since 1.0.0
  */
 @DavilsDsl

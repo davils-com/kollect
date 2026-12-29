@@ -39,6 +39,8 @@ private val RETRYABLE: Set<Int> = setOf(REQUEST_TIMEOUT, TOO_MANY_REQUESTS, BAD_
  * Maps the answer of an OTLP/HTTP receiver to a [Delivery], following the OTLP/HTTP specification. The answers to
  * metrics and to traces have the same form, so it serves the transports of both exporters.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.export`.
+ *
  * @since 1.0.0
  */
 public object OtlpResponses {

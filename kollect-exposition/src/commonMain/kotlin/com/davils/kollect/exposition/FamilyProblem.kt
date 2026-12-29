@@ -19,6 +19,8 @@ package com.davils.kollect.exposition
 /**
  * Why an exposition left a family out.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.exposition`.
+ *
  * @since 1.0.0
  */
 public enum class FamilyProblem {

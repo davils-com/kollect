@@ -19,6 +19,8 @@ package com.davils.kollect.otlp
 /**
  * Why an OTLP ingestion rejected a point of an otherwise valid request.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.otlp`.
+ *
  * @since 1.0.0
  */
 public enum class IngestRejection {

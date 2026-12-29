@@ -22,6 +22,8 @@ import com.davils.kore.core.collection.immutableList
 /**
  * What an exposition wrote and what it left out.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.exposition`.
+ *
  * @property families the number of families written.
  * @property series the number of series written.
  * @param refused the families left out, with the reason for each.

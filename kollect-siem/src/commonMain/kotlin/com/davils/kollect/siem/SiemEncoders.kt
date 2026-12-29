@@ -22,7 +22,7 @@ package com.davils.kollect.siem
  * @param configure sets the device, which is required, and the limits, redaction and logging.
  * @return the encoder.
  * @throws IllegalStateException if [configure] sets no device.
- * @since 2.1.0
+ * @since 3.0.0
  */
 public fun siemEncoder(configure: SiemEncoderBuilder.() -> Unit): SiemEncoder {
     val builder = SiemEncoderBuilder().apply(configure)

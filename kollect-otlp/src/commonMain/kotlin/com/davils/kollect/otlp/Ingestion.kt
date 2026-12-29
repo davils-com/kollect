@@ -23,6 +23,8 @@ import com.davils.kore.core.collection.immutableMap
 /**
  * The result of ingesting one OTLP request: the verdict, the body to answer with and the account of its points.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.otlp`.
+ *
  * @property verdict what the ingestion made of the request; its status code is the HTTP status of the answer.
  * @property response the body of the answer, an `ExportMetricsServiceResponse` in Protocol Buffers; its partial
  *   success never echoes the request.

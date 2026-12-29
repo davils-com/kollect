@@ -25,6 +25,8 @@ private const val TOO_MANY_REQUESTS: Int = 429
 /**
  * What an OTLP ingestion made of a request, with the HTTP status an application answers it with.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.otlp`.
+ *
  * @property statusCode the HTTP status of the answer, as the OTLP/HTTP specification asks for it.
  * @since 1.0.0
  */

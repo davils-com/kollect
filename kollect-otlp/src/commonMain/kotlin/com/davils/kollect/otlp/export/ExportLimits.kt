@@ -41,6 +41,8 @@ private const val SUBJECT: String = "export limits"
  *
  * Every count is at least 1 and every duration is positive, and none exceeds its hard ceiling.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.limit`.
+ *
  * @since 1.0.0
  */
 public class ExportLimits internal constructor(builder: ExportLimitsBuilder) : Validatable {

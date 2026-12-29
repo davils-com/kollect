@@ -30,6 +30,8 @@ private const val MAXIMUM_LENGTH: Int = 128
  * caller cannot pose as another. Every series of a source carries it in the label `kollect.source`. A source has 1 to
  * 128 characters of ASCII letters, digits, `.`, `_` and `-`.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.otlp`.
+ *
  * @property id the source as text.
  * @since 1.0.0
  */

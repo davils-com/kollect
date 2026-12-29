@@ -30,6 +30,8 @@ import com.davils.kollect.otlp.internal.OtlpWriter
  * [ExportLimits.maximumPayloadBytes] and [ExportLimits.maximumPointsPerPayload]; a family with more points is split
  * over several requests. The encoding is deterministic.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.otlp`.
+ *
  * @param snapshot the snapshot.
  * @param resource the resource of the process.
  * @param limits the limits of the requests.

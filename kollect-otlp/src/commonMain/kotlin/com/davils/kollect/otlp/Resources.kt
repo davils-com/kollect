@@ -30,6 +30,8 @@ private const val MAXIMUM_NAME_LENGTH: Int = 256
  * `service.instance.id` is a random UUID version 4, new for every resource, so two processes of a service never mix
  * their series and the id says nothing about the machine.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.otlp`.
+ *
  * @param serviceName the name of the service, at most 256 characters without control characters.
  * @param configure adds allowed attributes.
  * @return the resource.

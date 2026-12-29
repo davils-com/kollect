@@ -53,7 +53,7 @@ import kotlin.time.Instant
  * @property device the device the records claim to come from.
  * @property limits the limits of every snapshot encoding; events and ingestions are bounded by construction.
  * @property redaction which label values are redacted.
- * @since 2.1.0
+ * @since 3.0.0
  */
 public class SiemEncoder internal constructor(
     public val device: Device,
@@ -66,7 +66,7 @@ public class SiemEncoder internal constructor(
     /**
      * The calls of the logger of [SiemEncoderBuilder.logging] that threw; such a call never disturbs an encoding.
      *
-     * @since 2.1.0
+     * @since 3.0.0
      */
     public val loggingFailures: Long get() = log.writer.failureCount
 
@@ -94,7 +94,7 @@ public class SiemEncoder internal constructor(
      * @param snapshot the snapshot.
      * @return [ExpositionResult.Written] with the payload in the content type of [format] and the report, or
      *   [ExpositionResult.Refused] that names the limit the call exceeded.
-     * @since 2.1.0
+     * @since 3.0.0
      */
     public fun encode(format: SiemFormat, snapshot: MetricsSnapshot): ExpositionResult {
         val writer = SiemSnapshotWriter(format = format, device = device, limits = limits, redaction = redaction)
@@ -114,7 +114,7 @@ public class SiemEncoder internal constructor(
      * @param event the event.
      * @param at the time of the event.
      * @return the payload with the content type of [format].
-     * @since 2.1.0
+     * @since 3.0.0
      */
     public fun encode(format: SiemFormat, event: RegistryEvent, at: Instant): Payload =
         payloadOf(format = format, record = EventRecords.of(event = event, at = at))
@@ -130,7 +130,7 @@ public class SiemEncoder internal constructor(
      * @param event the event.
      * @param at the time of the event.
      * @return the payload with the content type of [format].
-     * @since 2.1.0
+     * @since 3.0.0
      */
     public fun encode(format: SiemFormat, event: HealthEvent, at: Instant): Payload =
         payloadOf(format = format, record = EventRecords.of(event = event, at = at))
@@ -148,7 +148,7 @@ public class SiemEncoder internal constructor(
      * @param source the authenticated sender, which the record carries as `kollect.ingestion.source`.
      * @param at the time of the ingestion.
      * @return the payload with the content type of [format].
-     * @since 2.1.0
+     * @since 3.0.0
      */
     public fun encode(format: SiemFormat, ingestion: Ingestion, source: Source, at: Instant): Payload =
         payloadOf(format = format, record = EventRecords.of(ingestion = ingestion, source = source, at = at))
@@ -157,7 +157,7 @@ public class SiemEncoder internal constructor(
      * Shows the encoder, such as `SiemEncoder(Device(Acme, billing, 4.2.0))`.
      *
      * @return the encoder as text.
-     * @since 2.1.0
+     * @since 3.0.0
      */
     override fun toString(): String = "SiemEncoder($device)"
 

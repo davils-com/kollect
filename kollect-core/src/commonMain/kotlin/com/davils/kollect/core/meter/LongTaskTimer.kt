@@ -17,8 +17,8 @@
 package com.davils.kollect.core.meter
 
 /**
- * A meter of tasks that run for a long time, such as a running migration: it reports how many run, how long they ran
- * together and the longest one, while they still run.
+ * A meter of tasks that run for a long time, such as a running migration: while they still run, it reports the seconds
+ * they ran together and, in the gauge `<name>.active`, how many run.
  *
  * @since 1.0.0
  */

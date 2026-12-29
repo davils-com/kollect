@@ -38,6 +38,8 @@ private val INGESTED_KINDS: Set<MeterKind> = setOf(
  * An ingestion accepts no family unless one is declared with [acceptFamily] or opened with [acceptAnyFamily], so a
  * client cannot create families on a server it was not meant to.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.otlp`.
+ *
  * @since 1.0.0
  */
 @DavilsDsl

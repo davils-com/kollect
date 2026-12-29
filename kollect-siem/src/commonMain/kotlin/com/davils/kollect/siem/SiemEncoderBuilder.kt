@@ -24,7 +24,7 @@ import com.davils.kore.core.annotation.DavilsDsl
 /**
  * Configures a [SiemEncoder] while [siemEncoder] builds it.
  *
- * @since 2.1.0
+ * @since 3.0.0
  */
 @DavilsDsl
 public class SiemEncoderBuilder internal constructor() {
@@ -32,7 +32,7 @@ public class SiemEncoderBuilder internal constructor() {
      * The device the records claim to come from. It has no default: [siemEncoder] throws [IllegalStateException] while
      * it is null.
      *
-     * @since 2.1.0
+     * @since 3.0.0
      */
     public var device: Device? = null
 
@@ -40,14 +40,14 @@ public class SiemEncoderBuilder internal constructor() {
      * The limits of every snapshot encoding; [ExpositionLimits.Default] by default. They apply to snapshots only:
      * events and ingestions are bounded by construction, since their caller text is cut to 256 characters.
      *
-     * @since 2.1.0
+     * @since 3.0.0
      */
     public var limits: ExpositionLimits = ExpositionLimits.Default
 
     /**
      * Which label values are redacted; [LabelRedaction.Sensitive] by default.
      *
-     * @since 2.1.0
+     * @since 3.0.0
      */
     public var redaction: LabelRedaction = LabelRedaction.Sensitive
 
@@ -55,7 +55,7 @@ public class SiemEncoderBuilder internal constructor() {
      * Where the encoder logs, built with [com.davils.kollect.core.log.metricLogging]: [MetricLogging.None] by default,
      * which writes nothing. Label values never reach the log.
      *
-     * @since 2.1.0
+     * @since 3.0.0
      */
     public var logging: MetricLogging = MetricLogging.None
 }

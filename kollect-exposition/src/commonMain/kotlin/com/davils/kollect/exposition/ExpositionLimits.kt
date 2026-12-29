@@ -36,6 +36,8 @@ private const val SUBJECT: String = "exposition limits"
  * An exposition beyond a limit is refused as a whole, never cut off, because a scraper would take a cut body for a
  * complete one. Every limit is at least 1 and at most its hard ceiling.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.limit`.
+ *
  * @since 1.0.0
  */
 public class ExpositionLimits internal constructor(builder: ExpositionLimitsBuilder) : Validatable {

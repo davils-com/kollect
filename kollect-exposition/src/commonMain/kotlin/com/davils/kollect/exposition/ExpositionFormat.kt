@@ -19,6 +19,8 @@ package com.davils.kollect.exposition
 /**
  * The text formats a Prometheus server, Grafana Alloy or any other scraper reads.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.exposition`.
+ *
  * @property contentType the media type to answer a scrape with.
  * @since 1.0.0
  */

@@ -22,6 +22,8 @@ import com.davils.kore.core.annotation.DavilsDsl
 /**
  * Configures an [Exposition] while [exposition] builds it.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.exposition`.
+ *
  * @since 1.0.0
  */
 @DavilsDsl

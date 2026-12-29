@@ -23,6 +23,8 @@ import kotlinx.coroutines.CoroutineScope
 /**
  * Creates and starts an exporter that sends the snapshots of [registry] through [transport].
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.export`.
+ *
  * @param scope the scope the exporter runs on; cancelling it stops the exporter without sending.
  * @param registry the registry to export.
  * @param resource the resource of the process.

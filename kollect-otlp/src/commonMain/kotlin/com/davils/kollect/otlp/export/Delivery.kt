@@ -21,6 +21,8 @@ import kotlin.time.Duration
 /**
  * How a receiver answered one OTLP request.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.export`.
+ *
  * @since 1.0.0
  */
 public sealed interface Delivery {

@@ -22,6 +22,8 @@ import com.davils.kore.core.annotation.DavilsInternal
 /**
  * The result of writing an exposition: the bytes to answer a scrape with, or a refusal of the whole exposition.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.exposition`.
+ *
  * @since 1.0.0
  */
 public sealed interface ExpositionResult {

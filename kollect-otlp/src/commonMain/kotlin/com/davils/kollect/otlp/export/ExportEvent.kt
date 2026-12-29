@@ -21,6 +21,8 @@ import kotlin.time.Duration
 /**
  * What an exporter reports to its [ExportObserver]. The points of a [SpanExporter] are spans.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.export`.
+ *
  * @since 1.0.0
  */
 public sealed interface ExportEvent {

@@ -17,10 +17,13 @@
 package com.davils.kollect.otlp.export
 
 /**
- * Receives what an exporter does, for an application to map to its own logs or alerts; kollect logs nothing itself.
+ * Receives what an exporter does, for an application to map to its own metrics or alerts. The exporter logs the same
+ * events itself, to the child `export` of the logger it was given.
  *
- * The observer is called on the coroutine of the exporter and must return quickly. An observer that throws is
- * ignored.
+ * The observer is called on the coroutine of the exporter and must return quickly. An observer that throws never
+ * disturbs the export; its failure is logged as a warning.
+ *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.export`.
  *
  * @since 1.0.0
  */

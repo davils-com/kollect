@@ -23,6 +23,8 @@ import kotlin.time.Duration
 /**
  * Builds [ExportLimits]; every property starts from the limits [exportLimits] starts from.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.limit`.
+ *
  * @since 1.0.0
  */
 @DavilsDsl
@@ -109,6 +111,8 @@ public class ExportLimitsBuilder internal constructor() : ValidatingBuilder<Expo
 
 /**
  * Builds validated export limits that start from [base] and change what [configure] sets.
+ *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.limit`.
  *
  * @param base the limits every property starts from; [ExportLimits.Default] by default.
  * @param configure sets the limits that differ from [base].

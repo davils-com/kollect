@@ -68,14 +68,15 @@ import kotlin.time.TimeSource
  * [RegistryLimits] and takes consistent snapshots of them.
  *
  * Declaring a family returns a [Registration], which is never null and never throws: an invalid or conflicting
- * declaration is refused, and the family it returns records nothing. Declaring an equal family again returns the
- * existing one. A snapshot reads every family in the order of its name; a histogram whose recordings in flight do not
- * finish within [RegistryLimits.maximumSnapshotStall] and an observed family whose callback throws are reported as
- * unreadable instead of being shown with values the registry cannot vouch for.
+ * declaration is refused, and the family it returns records nothing. Declaring a family of the same kind of meter with
+ * an equal descriptor again returns the existing one; a timer and a histogram of one name conflict even if their
+ * descriptors are equal. A snapshot reads every family in the order of its name; a histogram whose recordings in
+ * flight do not finish within [RegistryLimits.maximumSnapshotStall] and an observed family whose callback throws are
+ * reported as unreadable instead of being shown with values the registry cannot vouch for.
  *
  * The registry counts what it rejects in its own families: `kollect.measurements.rejected`,
- * `kollect.declarations.refused`, `kollect.registry.families` and `kollect.registry.series`, and with a logger set in
- * [MeterRegistryBuilder.logging] also `kollect.logging.failures`.
+ * `kollect.declarations.refused`, `kollect.events.rejected`, `kollect.registry.families` and
+ * `kollect.registry.series`, and with a logger set in [MeterRegistryBuilder.logging] also `kollect.logging.failures`.
  *
  * A registry holds nothing global, starts no thread and is safe to use from many threads.
  *
@@ -201,7 +202,8 @@ public class MeterRegistry internal constructor(
      *
      * @param name the name of the family, following the grammar of [MetricName]; the unit adds `_seconds` to its
      *   Prometheus name.
-     * @param configure describes the family; its unit stays [MeasureUnit.SECONDS].
+     * @param configure describes the family; one that sets another unit than [MeasureUnit.SECONDS] is refused as
+     *   invalid.
      * @return the registration.
      * @since 1.0.0
      */
@@ -225,7 +227,8 @@ public class MeterRegistry internal constructor(
      * gauge `<name>.active` of how many run.
      *
      * @param name the name of the family, following the grammar of [MetricName].
-     * @param configure describes the family; its unit stays [MeasureUnit.SECONDS].
+     * @param configure describes the family; one that sets another unit than [MeasureUnit.SECONDS] is refused as
+     *   invalid.
      * @return the registration.
      * @since 1.0.0
      */

@@ -38,6 +38,8 @@ import com.davils.kore.core.annotation.DavilsInternal
  *
  * An exposition is immutable and safe to use from many threads.
  *
+ * Before 3.0.0 it was part of `kollect-core`, in the package `com.davils.kollect.core.exposition`.
+ *
  * @property limits the limits of every exposition.
  * @property redaction which label values are redacted.
  * @since 1.0.0

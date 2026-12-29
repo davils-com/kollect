@@ -40,7 +40,7 @@ private const val HASH_FACTOR: Int = 31
  * @property version the version of the application.
  * @throws IllegalArgumentException if the vendor or the product is empty or longer than 63 characters, the version is
  *   empty or longer than 31 characters, or any of them holds a control character, a lone surrogate, U+2028 or U+2029.
- * @since 2.1.0
+ * @since 3.0.0
  */
 public class Device(public val vendor: String, public val product: String, public val version: String) {
     init {
@@ -54,7 +54,7 @@ public class Device(public val vendor: String, public val product: String, publi
      *
      * @param other the object to compare with.
      * @return true if [other] is equal.
-     * @since 2.1.0
+     * @since 3.0.0
      */
     override fun equals(other: Any?): Boolean {
         if (other !is Device) return false
@@ -65,7 +65,7 @@ public class Device(public val vendor: String, public val product: String, publi
      * Returns a hash consistent with [equals].
      *
      * @return the hash.
-     * @since 2.1.0
+     * @since 3.0.0
      */
     override fun hashCode(): Int {
         val vendorAndProduct = HASH_FACTOR * vendor.hashCode() + product.hashCode()
@@ -76,7 +76,7 @@ public class Device(public val vendor: String, public val product: String, publi
      * Shows the device, such as `Device(Acme, billing, 4.2.0)`, with every value written through `SafeText`.
      *
      * @return the device as text.
-     * @since 2.1.0
+     * @since 3.0.0
      */
     @OptIn(DavilsInternal::class)
     override fun toString(): String =

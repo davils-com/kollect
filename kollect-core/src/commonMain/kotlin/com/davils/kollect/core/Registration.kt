@@ -50,7 +50,7 @@ public sealed interface Registration<out F> {
     }
 
     /**
-     * A family with an equal descriptor existed already.
+     * A family of the same kind of meter with an equal descriptor existed already.
      *
      * @param F the type of the family.
      * @property family the existing family.
