@@ -20,6 +20,7 @@ import com.davils.kollect.core.fixture.counterOf
 import com.davils.kollect.core.fixture.gaugeOf
 import com.davils.kollect.core.fixture.testClock
 import com.davils.kollect.core.fixture.testRegistry
+import com.davils.kollect.core.health.rule.Direction
 import com.davils.kollect.core.health.rule.Statistic
 import com.davils.kollect.core.health.rule.Undetermined
 import com.davils.kollect.core.internal.health.BuildState
@@ -53,6 +54,21 @@ class HealthEdgeTest : FunSpec({
         registry.evaluate().member("disk")?.status shouldBe HealthStatus.Degraded
         free.set(0.0)
         registry.evaluate().member("disk")?.status shouldBe HealthStatus.Down
+    }
+
+    test("a rule tells which direction its thresholds are crossed in") {
+        val directions = mutableListOf<Direction>()
+        healthRegistry(testRegistry()) {
+            threshold("disk") {
+                meter = FREE
+                directions += direction
+                below(down = CRITICAL)
+                directions += direction
+                above(down = LOW)
+                directions += direction
+            }
+        }
+        directions shouldBe listOf(Direction.Above, Direction.Below, Direction.Above)
     }
 
     test("a rule over a family the snapshot cannot read is undetermined") {

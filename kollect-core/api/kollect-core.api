@@ -447,6 +447,7 @@ public final class com/davils/kollect/core/health/rule/ThresholdRuleBuilder {
 	public static synthetic fun above$default (Lcom/davils/kollect/core/health/rule/ThresholdRuleBuilder;Ljava/lang/Double;Ljava/lang/Double;ILjava/lang/Object;)V
 	public final fun below (Ljava/lang/Double;Ljava/lang/Double;)V
 	public static synthetic fun below$default (Lcom/davils/kollect/core/health/rule/ThresholdRuleBuilder;Ljava/lang/Double;Ljava/lang/Double;ILjava/lang/Object;)V
+	public final fun getDirection ()Lcom/davils/kollect/core/health/rule/Direction;
 	public final fun getMaximumAge-FghU774 ()Lkotlin/time/Duration;
 	public final fun getMeter ()Ljava/lang/String;
 	public final fun getStatistic ()Lcom/davils/kollect/core/health/rule/Statistic;

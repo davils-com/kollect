@@ -598,6 +598,8 @@ final class com.davils.kollect.core.health.rule/StateRuleBuilder { // com.davils
 }
 
 final class com.davils.kollect.core.health.rule/ThresholdRuleBuilder { // com.davils.kollect.core.health.rule/ThresholdRuleBuilder|null[0]
+    final var direction // com.davils.kollect.core.health.rule/ThresholdRuleBuilder.direction|{}direction[0]
+        final fun <get-direction>(): com.davils.kollect.core.health.rule/Direction // com.davils.kollect.core.health.rule/ThresholdRuleBuilder.direction.<get-direction>|<get-direction>(){}[0]
     final var maximumAge // com.davils.kollect.core.health.rule/ThresholdRuleBuilder.maximumAge|{}maximumAge[0]
         final fun <get-maximumAge>(): kotlin.time/Duration? // com.davils.kollect.core.health.rule/ThresholdRuleBuilder.maximumAge.<get-maximumAge>|<get-maximumAge>(){}[0]
         final fun <set-maximumAge>(kotlin.time/Duration?) // com.davils.kollect.core.health.rule/ThresholdRuleBuilder.maximumAge.<set-maximumAge>|<set-maximumAge>(kotlin.time.Duration?){}[0]

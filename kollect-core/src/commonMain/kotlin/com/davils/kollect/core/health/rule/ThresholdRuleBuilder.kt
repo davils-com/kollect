@@ -55,7 +55,13 @@ public class ThresholdRuleBuilder internal constructor() {
      */
     public var maximumAge: Duration? = null
 
-    internal var direction: Direction = Direction.Above
+    /**
+     * Whether values at or above or at or below the thresholds cross them: [Direction.Above] until [below] is called.
+     * [above] and [below] set it together with the thresholds.
+     *
+     * @since 3.1.0
+     */
+    public var direction: Direction = Direction.Above
         private set
     internal var degraded: Double? = null
         private set
